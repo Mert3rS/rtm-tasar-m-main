@@ -95,12 +95,16 @@ tutarlılığını denetler; PostgreSQL/SMTP ağ erişimini, reCAPTCHA domain ka
 diskini uzaktan doğrulamaz.
 
 Vercel yayını mevcut sahip olunan Blob deposunu ve hosting secret yönetimindeki
-`BLOB_READ_WRITE_TOKEN` değerini kullanır. `vercel.json`, build öncesinde `pnpm check:vercel`
-çalıştırır. Bu kontrol yalnızca proje/yayın taslağı koordinat kolonları ve medya depolama
-kolonlarını salt okunur bir transaction içinde doğrular; migration, şema push veya içerik
-yazımı yapmaz. Eksik şemada build durur ve mevcut canlı deployment korunur. Yeniden denemeden
-önce production şemasını inceleyip yalnızca eksik, incelenmiş migration'ları kontrollü release
-adımında uygulayın; dolu veritabanına baseline zincirini körlemesine çalıştırmayın.
+`BLOB_READ_WRITE_TOKEN` değerini kullanır. `pnpm check:vercel` salt okunur şema kontrolüdür.
+`vercel.json`, build öncesinde `pnpm release:vercel` adlı kontrollü release adımını çalıştırır.
+Yalnızca `VERCEL_ENV=production` olduğunda, mevcut proje tabloları ve kolon tipleri incelendikten
+sonra `20261115_081057` değişikliğinin eksik dört nullable numeric koordinat kolonu transaction
+içinde eklenebilir. Advisory lock, lock timeout ve `IF NOT EXISTS` eşzamanlı tekrarları sınırlar.
+Mevcut değerler korunur; içerik/medya yazılmaz, şema push, baseline benimseme veya migration
+geçmişi yazımı yapılmaz. Migration'ın `up` işlemi daha sonraki kontrollü baseline benimsemesinde
+tekrarlanabilir; `down` otomatik çalıştırılmaz. Preview ve yerel koşular bu hazırlıkla şema yazmaz.
+Ardından proje/yayın taslağı ve medya kolonları salt okunur kontrol edilir; başarısızlıkta build
+durur ve mevcut canlı deployment korunur. Dolu DB'de baseline zincirini körlemesine çalıştırmayın.
 
 ## Geliştirme komutları
 

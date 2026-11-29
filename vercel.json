@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm check:vercel && pnpm build",
+  "buildCommand": "pnpm release:vercel && pnpm build",
   "crons": [
     {
       "path": "/api/cron/inquiry-retention",
