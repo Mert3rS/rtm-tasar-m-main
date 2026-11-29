@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "pnpm install --frozen-lockfile --prod=false",
-  "buildCommand": "pnpm release:vercel && pnpm build",
+  "buildCommand": "pnpm check:vercel && pnpm build",
   "crons": [
     {
       "path": "/api/cron/inquiry-retention",

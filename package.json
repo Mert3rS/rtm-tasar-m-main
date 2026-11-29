@@ -7,7 +7,6 @@
   "scripts": {
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
     "check:vercel": "cross-env NODE_ENV=production NODE_OPTIONS=--no-deprecation tsx scripts/check-vercel-readiness.ts",
-    "release:vercel": "cross-env NODE_ENV=production NODE_OPTIONS=--no-deprecation tsx scripts/check-vercel-readiness.ts --prepare-coordinates",
     "content:check": "tsx scripts/content-snapshot.ts check",
     "content:export": "tsx scripts/content-snapshot.ts export",
     "content:import": "tsx scripts/content-snapshot.ts import",
@@ -86,7 +85,7 @@
     "vitest": "4.0.18"
   },
   "engines": {
-    "node": "^22.23.4 || >=24.22.1",
+    "node": "^22.23.4",
     "pnpm": "^9 || ^10 || ^11"
   },
   "packageManager": "pnpm@11.28.6"
