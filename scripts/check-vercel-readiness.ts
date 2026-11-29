@@ -33,7 +33,6 @@ if (process.env.VERCEL !== '1') {
       ...payload.db.poolOptions,
       max: 1,
       connectionTimeoutMillis: 15000,
-      statement_timeout: 15000,
     })
     if (
       process.argv.includes('--prepare-coordinates') &&
@@ -42,6 +41,9 @@ if (process.env.VERCEL !== '1') {
       const client = await pool.connect()
       try {
         await client.query('BEGIN')
+        // Transaction-local settings also work through transaction poolers;
+        // do not send statement_timeout as an unsupported startup parameter.
+        await client.query("SET LOCAL statement_timeout = '15s'")
         await client.query("SET LOCAL lock_timeout = '5s'")
         await client.query(
           "SELECT pg_advisory_xact_lock(hashtext('rtm_project_coordinates_20261115'))",
@@ -100,6 +102,7 @@ if (process.env.VERCEL !== '1') {
     await pool.query({
       text: `
         BEGIN READ ONLY;
+        SET LOCAL statement_timeout = '15s';
         SELECT globe_latitude, globe_longitude FROM projects LIMIT 0;
         SELECT version_globe_latitude, version_globe_longitude FROM _projects_v LIMIT 0;
         SELECT prefix, _objectkey FROM media LIMIT 0;
