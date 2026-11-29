@@ -26,6 +26,8 @@ export const projectSummarySelect = {
   categories: true,
   featured: true,
   displayOrder: true,
+  globeLatitude: true,
+  globeLongitude: true,
 } satisfies ProjectsSelect
 
 export const getPublicPayload = cache(async () => {

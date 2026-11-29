@@ -7,6 +7,7 @@ import { MeshPhongMaterial } from 'three'
 import type { GlobeCity } from '@/types/globe'
 import { useTheme } from '@/components/theme/ThemeProvider'
 import { useHomeMotion } from '@/components/home/HomeMotion'
+import { ATLAS_CAMERA_DURATION_MS } from '@/lib/atlasMotion'
 
 const INITIAL_VIEW = {
   altitude: 1.95,
@@ -15,14 +16,10 @@ const INITIAL_VIEW = {
 }
 
 const ATLAS_VIEW = {
-  altitude: 1.78,
+  altitude: 2.05,
   lat: 18,
   lng: 18,
 }
-
-const ATLAS_CAMERA_DURATION = 1500
-const ATLAS_PIN_DELAY = 1450
-const ATLAS_ROUTE_DURATION = 2200
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
 
@@ -31,14 +28,7 @@ type GlobeCanvasProps = {
   onSelectCity: (cityId: string) => void
   selectedCityId: string | null
   variant?: 'default' | 'atlas'
-}
-
-type AtlasRoute = {
-  endLat: number
-  endLng: number
-  id: string
-  startLat: number
-  startLng: number
+  onReady?: () => void
 }
 
 function escapeHtml(value: string) {
@@ -67,6 +57,7 @@ export default function GlobeCanvas({
   onSelectCity,
   selectedCityId,
   variant = 'default',
+  onReady,
 }: GlobeCanvasProps) {
   const { theme } = useTheme()
   const homeMotion = useHomeMotion()
@@ -77,7 +68,6 @@ export default function GlobeCanvas({
   const [dimensions, setDimensions] = useState({ height: 0, width: 0 })
   const [isReady, setIsReady] = useState(false)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
-  const [atlasRoute, setAtlasRoute] = useState<AtlasRoute[]>([])
   const [visibleAtlasCityId, setVisibleAtlasCityId] = useState<string | null>(null)
 
   const globeMaterial = useMemo(
@@ -144,14 +134,21 @@ export default function GlobeCanvas({
     const globe = globeRef.current
     const controls = globe.controls()
 
-    controls.enableDamping = !prefersReducedMotion && homeMotion
+    // Orbit damping otherwise keeps moving the camera after the programmed arrival.
+    controls.enableDamping = variant !== 'atlas' && !prefersReducedMotion && homeMotion
     controls.dampingFactor = 0.08
     controls.autoRotateSpeed = 0.34
     controls.enablePan = false
-    controls.minDistance = globe.getGlobeRadius() * (variant === 'atlas' ? 1.55 : 2.4)
-    controls.maxDistance = globe.getGlobeRadius() * (variant === 'atlas' ? 2.65 : 4.5)
+    // The globe must never trap page scrolling when the pointer happens to be over it.
+    // Drag rotation remains available; zoom is handled by the programmed city camera moves.
+    controls.enableZoom = false
+    controls.minDistance = globe.getGlobeRadius() * (variant === 'atlas' ? 2.25 : 2.4)
+    // pointOfView altitude is measured above the surface, while these limits are
+    // measured from the centre. Leave room for the complete mobile camera view.
+    controls.maxDistance = globe.getGlobeRadius() * (variant === 'atlas' ? 4.2 : 4.5)
     globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
-    controls.autoRotate = variant !== 'atlas' && !selectedCityId && !prefersReducedMotion && homeMotion
+    controls.autoRotate =
+      variant !== 'atlas' && !selectedCityId && !prefersReducedMotion && homeMotion
 
     const stopAutomaticRotation = () => {
       controls.autoRotate = false
@@ -186,71 +183,29 @@ export default function GlobeCanvas({
       const previousCity = previousAtlasCityRef.current
       const reduced = prefersReducedMotion || !homeMotion
       previousAtlasCityRef.current = nextCity
-
-      if (!previousCity || previousCity.id === nextCity.id) {
-        const stateTimer = window.setTimeout(() => {
-          setAtlasRoute([])
-          setVisibleAtlasCityId(nextCity.id)
-        }, 0)
-        globeRef.current.pointOfView(
-          {
-            altitude: dimensions.width < 520 ? 2.05 : ATLAS_VIEW.altitude,
-            lat: nextCity.lat,
-            lng: nextCity.lng,
-          },
-          previousCity || reduced ? 0 : 1100,
-        )
-        return () => window.clearTimeout(stateTimer)
+      const duration =
+        reduced || !previousCity || previousCity.id === nextCity.id ? 0 : ATLAS_CAMERA_DURATION_MS
+      const destination = {
+        altitude: dimensions.width < 520 ? 2.35 : ATLAS_VIEW.altitude,
+        lat: nextCity.lat,
+        lng: nextCity.lng,
       }
-
-      if (reduced) {
-        const stateTimer = window.setTimeout(() => {
-          setAtlasRoute([])
-          setVisibleAtlasCityId(nextCity.id)
-        }, 0)
-        globeRef.current.pointOfView(
-          {
-            altitude: dimensions.width < 520 ? 2.05 : ATLAS_VIEW.altitude,
-            lat: nextCity.lat,
-            lng: nextCity.lng,
-          },
-          0,
-        )
-        return () => window.clearTimeout(stateTimer)
-      }
-
       const startTimer = window.setTimeout(() => {
-        setVisibleAtlasCityId(null)
-        setAtlasRoute([
-          {
-            id: `${previousCity.id}-${nextCity.id}`,
-            startLat: previousCity.lat,
-            startLng: previousCity.lng,
-            endLat: nextCity.lat,
-            endLng: nextCity.lng,
-          },
-        ])
+        if (duration) setVisibleAtlasCityId(null)
       }, 0)
-      globeRef.current.pointOfView(
-        {
-          altitude: dimensions.width < 520 ? 2.05 : ATLAS_VIEW.altitude,
-          lat: nextCity.lat,
-          lng: nextCity.lng,
+      globeRef.current.pointOfView(destination, duration)
+      const pinTimer = window.setTimeout(
+        () => {
+          // Finish at the exact destination before displaying its surface-anchored pin.
+          globeRef.current?.pointOfView(destination, 0)
+          setVisibleAtlasCityId(nextCity.id)
         },
-        ATLAS_CAMERA_DURATION,
+        duration ? duration + 120 : 0,
       )
-
-      const pinTimer = window.setTimeout(() => {
-        setVisibleAtlasCityId(nextCity.id)
-      }, ATLAS_PIN_DELAY)
-      const routeTimer = window.setTimeout(() => {
-        setAtlasRoute([])
-      }, ATLAS_ROUTE_DURATION)
 
       return () => {
         window.clearTimeout(startTimer)
         window.clearTimeout(pinTimer)
-        window.clearTimeout(routeTimer)
       }
     }
 
@@ -278,7 +233,8 @@ export default function GlobeCanvas({
 
   const handleGlobeReady = useCallback(() => {
     setIsReady(true)
-  }, [])
+    onReady?.()
+  }, [onReady])
 
   const handlePointClick = useCallback(
     (point: object) => {
@@ -293,7 +249,10 @@ export default function GlobeCanvas({
       const city = findCity(point, cities)
       if (!city) return ''
 
-      return `<div class="globe-tooltip"><strong>${escapeHtml(city.name)}</strong><span>${escapeHtml(city.countryName)} · ${city.projectCount} proje</span></div>`
+      const detail = city.projectCount
+        ? `${escapeHtml(city.countryName)} · ${city.projectCount} proje`
+        : 'Öne çıkan proje henüz yayınlanmadı'
+      return `<div class="globe-tooltip"><strong>${escapeHtml(city.name)}</strong><span>${detail}</span></div>`
     },
     [cities],
   )
@@ -314,8 +273,10 @@ export default function GlobeCanvas({
       marker.setAttribute('aria-pressed', String(city.id === selectedCityId))
       marker.setAttribute(
         'aria-label',
-        `${city.name}, ${city.countryName}: ${city.projectCount} proje`,
+        `${city.name === city.countryName ? city.name : `${city.name}, ${city.countryName}`}: ${city.projectCount} proje`,
       )
+      marker.dataset.latitude = String(city.lat)
+      marker.dataset.longitude = String(city.lng)
 
       const icon = document.createElement('span')
       icon.className = 'atlas-globe-location-icon'
@@ -336,8 +297,18 @@ export default function GlobeCanvas({
       center.setAttribute('r', '5')
       svg.append(pin, center)
       icon.append(svg)
-
-      marker.append(icon)
+      const target = document.createElement('span')
+      target.className = 'atlas-globe-location-target'
+      target.setAttribute('aria-hidden', 'true')
+      const label = document.createElement('span')
+      label.className = 'atlas-globe-location-label'
+      label.setAttribute('aria-hidden', 'true')
+      const title = document.createElement('strong')
+      title.textContent = city.name
+      const subtitle = document.createElement('span')
+      subtitle.textContent = city.name === city.countryName ? 'Ülke konumu' : city.countryName
+      label.append(title, subtitle)
+      marker.append(target, icon, label)
 
       marker.addEventListener('click', (event) => {
         event.stopPropagation()
@@ -352,43 +323,46 @@ export default function GlobeCanvas({
   return (
     <div
       ref={containerRef}
-      aria-label="Projelerin bulunduğu şehirleri gösteren etkileşimli dünya küresi"
+      aria-label="Konumları gösteren etkileşimli dünya küresi"
       className="globe-canvas w-full cursor-grab active:cursor-grabbing"
       data-atlas-city={variant === 'atlas' ? visibleAtlasCityId || undefined : undefined}
-      data-atlas-route={variant === 'atlas' && atlasRoute[0] ? atlasRoute[0].id : undefined}
+      data-atlas-travelling={
+        variant === 'atlas' ? String(visibleAtlasCityId !== selectedCityId) : undefined
+      }
+      aria-busy={variant === 'atlas' ? visibleAtlasCityId !== selectedCityId : undefined}
       role="img"
     >
       {dimensions.width > 0 && dimensions.height > 0 ? (
         <Globe
           ref={globeRef}
-          animateIn={!prefersReducedMotion && homeMotion}
-          arcAltitudeAutoScale={0.28}
-          arcColor={['#ffc08f', '#f07827']}
-          arcDashAnimateTime={prefersReducedMotion || !homeMotion ? 0 : 1250}
-          arcDashGap={0.08}
-          arcDashLength={0.34}
-          arcStroke={0.55}
-          arcsData={variant === 'atlas' ? atlasRoute : []}
-          arcsTransitionDuration={prefersReducedMotion || !homeMotion ? 0 : 260}
+          // Atlas markers must start on a full-size, unrotated globe. The library's
+          // entrance spin otherwise runs after onGlobeReady and offsets arrivals.
+          animateIn={variant !== 'atlas' && !prefersReducedMotion && homeMotion}
           atmosphereAltitude={variant === 'atlas' ? 0.11 : theme === 'dark' ? 0.11 : 0.075}
-          atmosphereColor={variant === 'atlas' ? '#8cb9dc' : theme === 'dark' ? '#c39a63' : '#b4aa91'}
+          atmosphereColor={
+            variant === 'atlas' ? '#8cb9dc' : theme === 'dark' ? '#c39a63' : '#b4aa91'
+          }
           backgroundColor="rgba(0,0,0,0)"
           globeImageUrl="/assets/globe/earth-blue-marble-2048.jpg"
           globeMaterial={globeMaterial}
           height={dimensions.height}
-          htmlAltitude={0.025}
+          htmlAltitude={variant === 'atlas' ? 0 : 0.025}
           htmlElement={atlasMarker}
           htmlElementsData={visibleAtlasCities}
           htmlLat="lat"
           htmlLng="lng"
-          htmlTransitionDuration={prefersReducedMotion || !homeMotion ? 0 : 500}
+          htmlTransitionDuration={0}
           onGlobeReady={handleGlobeReady}
           onPointClick={handlePointClick}
           pointAltitude={(point) => (findCity(point, cities)?.id === selectedCityId ? 0.12 : 0.075)}
           pointColor={(point) =>
             findCity(point, cities)?.id === selectedCityId
-              ? variant === 'atlas' ? '#f7f8f7' : '#f4d4a7'
-              : variant === 'atlas' ? '#8e9494' : '#c47f51'
+              ? variant === 'atlas'
+                ? '#f7f8f7'
+                : '#f4d4a7'
+              : variant === 'atlas'
+                ? '#8e9494'
+                : '#c47f51'
           }
           pointLabel={pointLabel}
           pointLat="lat"

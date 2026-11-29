@@ -26,7 +26,7 @@ describe('Kitchen plans', () => {
         inquiryType: 'quote',
         fullName: 'DEMO Test',
         email: 'demo@example.test',
-        phone: '+905551112233',
+        phone: '905551112233',
         message: 'Mutfak ön tasarımı.',
         projectCategory: 'general',
         projectCity: 'İstanbul',

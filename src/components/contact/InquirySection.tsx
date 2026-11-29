@@ -1,6 +1,7 @@
 import type { PublicSiteSettings } from '@/lib/siteSettings'
 import Link from 'next/link'
 import { InquiryForm } from './InquiryForm'
+import { EditableRegion } from '@/components/site/EditableRegion'
 
 export function InquirySection({
   settings,
@@ -15,12 +16,34 @@ export function InquirySection({
 }) {
   const enabled = type === 'quote' ? settings.quoteFormEnabled : settings.contactFormEnabled
   const privacyReady = Boolean(settings.privacyNoticeContent || settings.privacyNoticeUrl)
+  const projectInquiry = projectContact || type === 'quote'
   return (
-    <div className="inquiry-section">
-      <div className="inquiry-section-heading">
-        <p className="eyebrow">{type === 'quote' ? 'Proje başvurusu' : 'Bir mesajla başlayalım'}</p>
-        <h2>{type === 'quote' ? 'Her mekân bir fikirle başlar.' : 'Fikrinize yer açalım.'}</h2>
-      </div>
+    <div className="inquiry-section" id={projectInquiry ? 'proje-basvurusu' : undefined}>
+      <EditableRegion
+        as="div"
+        className="inquiry-section-heading"
+        data-rtm-edit={projectInquiry ? 'site-settings' : undefined}
+        data-rtm-field={projectInquiry ? 'siteCopy__quoteTitle' : undefined}
+        data-rtm-label={projectInquiry ? 'Proje başvurusu başlığı ve açıklaması' : undefined}
+      >
+        <p className="eyebrow">
+          {projectInquiry ? settings.siteCopy.quoteEyebrow : 'Bir mesajla başlayalım'}
+        </p>
+        <h2>
+          {projectInquiry ? (
+            <>
+              {settings.siteCopy.quoteTitle}
+              <br />
+              {settings.siteCopy.quoteTitleSecond}
+            </>
+          ) : (
+            'Fikrinize yer açalım.'
+          )}
+        </h2>
+        {projectInquiry ? (
+          <p className="section-intro">{settings.siteCopy.quoteDescription}</p>
+        ) : null}
+      </EditableRegion>
       {privacyReady ? (
         <details className="privacy-notice" id="aydinlatma-metni">
           <summary>Kişisel verilerin işlenmesine ilişkin aydınlatma metni</summary>

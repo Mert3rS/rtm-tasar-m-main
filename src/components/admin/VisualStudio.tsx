@@ -3,8 +3,18 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Dialog } from 'radix-ui'
-import { ExternalLink, Monitor, Pencil, RefreshCw, Smartphone, Tablet, X } from 'lucide-react'
+import {
+  AlertTriangle,
+  ExternalLink,
+  Monitor,
+  Pencil,
+  RefreshCw,
+  Smartphone,
+  Tablet,
+  X,
+} from 'lucide-react'
 import { useConfig } from '@payloadcms/ui'
+import toast, { Toaster } from 'react-hot-toast'
 import { HOMEPAGE_SECTIONS } from '@/lib/homepageContent'
 import { isPreviewPath, VISUAL_PAGES, visualEditorPath } from './visual-pages'
 import { HeroPhotoMap } from './HeroPhotoMap'
@@ -13,10 +23,14 @@ import { type PhotoSection } from '@/lib/photoPlacements'
 import { PhotoManager } from './PhotoManager'
 import { isNativeEditorField } from './nativeEditorFocus'
 
+import './admin-toast.scss'
+
 import type { HeroVariant } from '@/lib/heroSequence'
 
 type VisualPage = (typeof VISUAL_PAGES)[number]
 type Editor = { target: string; label: string; field?: string }
+const ADMIN_TOASTER_ID = 'rtm-admin'
+const UNSAVED_EDITOR_TOAST_ID = 'rtm-unsaved-editor'
 
 export function VisualStudio({
   guide,
@@ -138,6 +152,7 @@ function PageStudio({
       processing.current = data.processing
       setNativeProcessing(data.processing)
       if (wasModified.current && !data.modified && !data.processing) {
+        toast.dismiss(UNSAVED_EDITOR_TOAST_ID)
         setNotice(
           'Kayıt güncellendi. Önizleme yayınlanmış içeriği gösterir; taslağı görmek için önce yayınlayın.',
         )
@@ -158,22 +173,66 @@ function PageStudio({
     }
   }, [editor])
 
+  function finishClosingEditor() {
+    toast.dismiss(UNSAVED_EDITOR_TOAST_ID)
+    setEditor(null)
+    setNativeVisible(false)
+    refresh()
+    router.refresh()
+  }
+
   function closeEditor() {
     if (processing.current) {
       setNotice('Kaydetme işlemi tamamlanınca düzenleyiciyi kapatabilirsiniz.')
       return
     }
-    if (
-      modified.current &&
-      !window.confirm(
-        'Kaydedilmemiş değişiklikler var. Değişiklikleri bırakıp düzenleyiciyi kapatmak istiyor musunuz?',
+    if (modified.current) {
+      toast.custom(
+        (toastItem) => (
+          <div
+            aria-describedby="rtm-unsaved-toast-description"
+            aria-labelledby="rtm-unsaved-toast-title"
+            aria-modal="false"
+            className="rtm-admin-confirm-toast"
+            data-visible={toastItem.visible}
+            role="alertdialog"
+          >
+            <span className="rtm-admin-confirm-toast__icon" aria-hidden="true">
+              <AlertTriangle size={21} />
+            </span>
+            <div className="rtm-admin-confirm-toast__content">
+              <strong id="rtm-unsaved-toast-title">Kaydedilmemiş değişiklikler var</strong>
+              <p id="rtm-unsaved-toast-description">
+                Düzenleyiciyi kapatırsanız yaptığınız son değişiklikler kaybolacak.
+              </p>
+              <div className="rtm-admin-confirm-toast__actions">
+                <button type="button" autoFocus onClick={() => toast.dismiss(toastItem.id)}>
+                  Düzenlemeye devam et
+                </button>
+                <button
+                  type="button"
+                  data-variant="danger"
+                  onClick={() => {
+                    toast.dismiss(toastItem.id)
+                    modified.current = false
+                    finishClosingEditor()
+                  }}
+                >
+                  Değişiklikleri bırak
+                </button>
+              </div>
+            </div>
+          </div>
+        ),
+        {
+          duration: Number.POSITIVE_INFINITY,
+          id: UNSAVED_EDITOR_TOAST_ID,
+          toasterId: ADMIN_TOASTER_ID,
+        },
       )
-    )
       return
-    setEditor(null)
-    setNativeVisible(false)
-    refresh()
-    router.refresh()
+    }
+    finishClosingEditor()
   }
 
   function connectPreview() {
@@ -572,6 +631,17 @@ function PageStudio({
                 }}
               />
             ) : null}
+            <Toaster
+              containerClassName="rtm-admin-hot-toaster"
+              gutter={12}
+              position="top-center"
+              reverseOrder={false}
+              toasterId={ADMIN_TOASTER_ID}
+              toastOptions={{
+                duration: 5_000,
+                removeDelay: 300,
+              }}
+            />
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

@@ -4,7 +4,13 @@ import { Color, type HemisphereLight } from 'three'
 import { useSceneColors } from './SceneTheme'
 import { useReducedMotion } from '../useReducedMotion'
 
-export function StudioAtmosphere() {
+export function StudioAtmosphere({
+  night = false,
+  presentation = false,
+}: {
+  night?: boolean
+  presentation?: boolean
+}) {
   const colors = useSceneColors()
   const reduced = useReducedMotion()
   const invalidate = useThree((state) => state.invalidate)
@@ -12,11 +18,13 @@ export function StudioAtmosphere() {
   const light = useRef<HemisphereLight>(null)
   const targets = useMemo(
     () => ({
-      background: new Color(colors.viewport),
+      background: presentation
+        ? new Color(colors['review-backdrop'])
+        : new Color(colors.viewport).multiplyScalar(night ? 0.28 : 1),
       sky: new Color(colors.light),
       ground: new Color(colors['ground-light']),
     }),
-    [colors],
+    [colors, night, presentation],
   )
   useEffect(() => {
     invalidate()
@@ -40,8 +48,8 @@ export function StudioAtmosphere() {
   return (
     <>
       <primitive object={background} attach="background" />
-      <ambientLight intensity={0.6} />
-      <hemisphereLight ref={light} intensity={1.15} />
+      <ambientLight intensity={night ? (presentation ? 0.18 : 0.08) : 0.6} />
+      <hemisphereLight ref={light} intensity={night ? (presentation ? 0.45 : 0.18) : 1.15} />
     </>
   )
 }

@@ -1,0 +1,1553 @@
+{
+  "origin": "https://www.emsykapak.com.tr/",
+  "importedAt": "2026-11-28T18:35:33.564Z",
+  "records": [
+    {
+      "id": "emsy-1001-5883a2d1",
+      "code": "1001",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/438fa202b21376e9827da179c4506da6_fit.jpg",
+      "sha256": "deba560cff1b7c356421c071582a0ca3b938a060644436bc513c9cd761fd552a"
+    },
+    {
+      "id": "emsy-1002-a6dc6540",
+      "code": "1002",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/4aaac8930df6645690de6ca6b4bde17f_fit.jpg",
+      "sha256": "6fe77d1ab0fcaab71164da56f69d5cd0d5a47a0214c83104bcbae2087e243ea4"
+    },
+    {
+      "id": "emsy-1003-0ab018c6",
+      "code": "1003",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/fcfb78f291ca625e7973908d9998df60_fit.jpg",
+      "sha256": "dfcbda11806530fb886c8850004c40472a6221b7bf29ade65df78b41e1628478"
+    },
+    {
+      "id": "emsy-1004-f6ab902f",
+      "code": "1004",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7b26a570d11e2f42708d9f7c9eddad24_fit.jpg",
+      "sha256": "4b9e00361bfa045a64a55701f66360848e46a0baa0b932567acfbf7db8de6c38"
+    },
+    {
+      "id": "emsy-1005-07a362ef",
+      "code": "1005",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c9a7e8dd5b321078f9f2127e37ad05e2_fit.jpg",
+      "sha256": "88330d392a4104f3c71e53d96f6acd792b25e86c7607b85c19068a2269d83a26"
+    },
+    {
+      "id": "emsy-1006-4ca124a9",
+      "code": "1006",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0e367e16844d47e25a099a6a45f02651_fit.jpg",
+      "sha256": "f52f4993e8f5a18f311210fb5700dec404aa028bf18b7689d26ae348280f788f"
+    },
+    {
+      "id": "emsy-1007-535ec04f",
+      "code": "1007",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b5ae440398d82c93fd4681b55096cf28_fit.jpg",
+      "sha256": "01d51f9c019647d58a16cc362af18defc05674fe48db96868619d1ae3e2cf4f9"
+    },
+    {
+      "id": "emsy-1008-f4be4d24",
+      "code": "1008",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6603452579cd74f4828d06b6294fb7e4_fit.jpg",
+      "sha256": "5c7087af98204fe38261c8ada5f3759f5f7f6dfb7fff14f294f50254de098677"
+    },
+    {
+      "id": "emsy-1009-f713a6d3",
+      "code": "1009",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/4a4165b89530cc036c7c5fb33230f576_fit.jpg",
+      "sha256": "23dc29562545996c20089f8ffaf65e6733757f50e906c5a61ddd15382a970e12"
+    },
+    {
+      "id": "emsy-1010-09e2ac84",
+      "code": "1010",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/5886099966fc0188a7b897cc866e8620_fit.jpg",
+      "sha256": "7db6ee04a9b2ff430a57a43177c043501908b813f7ac3289e5b09a05fe27bc33"
+    },
+    {
+      "id": "emsy-1011-c3e38c82",
+      "code": "1011",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/dc6502b7e46ae00a6773459ec940ee31_fit.jpg",
+      "sha256": "c82c254d4c82592f54704f43b8bf5acc052ac274a8361812491b012b9b82b13c"
+    },
+    {
+      "id": "emsy-1012-892c3aa4",
+      "code": "1012",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6d94c85ba3f0b4c37fe2e2707e801aaa_fit.jpg",
+      "sha256": "d9154d49abca7cb8826c64f4850bd0c75ed67f102a494550a4d8c183f041e9d9"
+    },
+    {
+      "id": "emsy-1013-380aa4c6",
+      "code": "1013",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/02d500caf7874478bbf2516e63423f0a_fit.jpg",
+      "sha256": "5d53d757724266551d99a92e6c45f8222e617b3b1a1b17d2a6f6ab488cc723f8"
+    },
+    {
+      "id": "emsy-1014-ccc2ed6f",
+      "code": "1014",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c424101d3b56081251b9328a8394ea07_fit.jpg",
+      "sha256": "463c9a7aeb023e4cfd97b9492e811d15e478dbf3e38d9f58edd174e59b5255bc"
+    },
+    {
+      "id": "emsy-1015-94922b99",
+      "code": "1015",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/e96f1304e5a7fdf531fe430737886bf4_fit.jpg",
+      "sha256": "0eb49cf027f71ed2f6cfa52dae0cd62534336812485b68c8be603254b962ab5b"
+    },
+    {
+      "id": "emsy-1016-6d1e5aa4",
+      "code": "1016",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/2071924cc9f1bc152c2e5c8c3ee4ff54_fit.jpg",
+      "sha256": "365dc8fe27f2aca2a2541404bbb121dd513e6b698c4d641a6085c5cf8c3fdd93"
+    },
+    {
+      "id": "emsy-1017-42e1dc8b",
+      "code": "1017",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/4a00d851679b9d66f0dd9556891c55a4_fit.jpg",
+      "sha256": "8b6ce3565e5c6330f034d58fe112f63a04762a95aefb9e00480723114abdbffc"
+    },
+    {
+      "id": "emsy-1018-86b43de7",
+      "code": "1018",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/fb36380900f2ed2f9c51febc03a9ab77_fit.jpg",
+      "sha256": "f94669d190c38ad3923d0068b5a85bda4a12179f027a80cbe4808fb6c271a940"
+    },
+    {
+      "id": "emsy-1019-7da78fa0",
+      "code": "1019",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b3ffa8c87d92b9bf447942889f1d0ff6_fit.jpg",
+      "sha256": "d4aaa8793d2b3c3e5799f0e34550c05354138173bb587ab7abaf0e574ff91303"
+    },
+    {
+      "id": "emsy-1020-644d55e2",
+      "code": "1020",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6ad958df919e40270ce52bd58b534466_fit.jpg",
+      "sha256": "72247a565d60f04e7f32c136c409de7d7735a3fd94d7fbaa4655b7ab235a366c"
+    },
+    {
+      "id": "emsy-1021-a43fc3ec",
+      "code": "1021",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f3a821ca4b360c060ab8c286457abd51_fit.jpg",
+      "sha256": "986c76988df682cc8cc474ac1da21cbc0a1e2e8eabd3190f2632478f2b1561ce"
+    },
+    {
+      "id": "emsy-1022-5448f931",
+      "code": "1022",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0caac747152c100f29f8071d197944f2_fit.jpg",
+      "sha256": "54aa0f8a7a721488ff4fb4c7c42d8e867277b40793d026adcbba9a4ce4d15e59"
+    },
+    {
+      "id": "emsy-1023-8573d631",
+      "code": "1023",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/05e86aa6dd267211682f611a619b3077_fit.jpg",
+      "sha256": "c0cdcd71fcac946fef0c5ab6e10e0f521e4ccf42b521005b4eebf6a2e3bb5605"
+    },
+    {
+      "id": "emsy-1025-c2eeef65",
+      "code": "1025",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/4a7ae973dd8aa89b65818cbb65f37a9a_fit.jpg",
+      "sha256": "0d975602a4d1152b20a207a602af9ac413c2790abb8049aa4d3f8e6757caf8b1"
+    },
+    {
+      "id": "emsy-1026-a5115a5c",
+      "code": "1026",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d438ed602164f4adcb30f9364f62f798_fit.jpg",
+      "sha256": "ca7e9b833e86a3407b17f3e2205cba313288a210a93c27244db4445b2786e260"
+    },
+    {
+      "id": "emsy-1027-2fba2253",
+      "code": "1027",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/41abff9912040d22687bbbfbb64f09cc_fit.jpg",
+      "sha256": "7c06f3d2500b868b851e5cac32b2cd9150ea8febcaa1a7b12a9da57b146321ae"
+    },
+    {
+      "id": "emsy-1028-91ff3ad3",
+      "code": "1028",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/5950ac8639f282f8ac8cc9d11dfd7dec_fit.jpg",
+      "sha256": "955138280152f2cae97c1203e43eee7f325b0292e90135762c0457ed1d0256fd"
+    },
+    {
+      "id": "emsy-1029-ce7d248a",
+      "code": "1029",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/33c923b9383dec002309315da3964aff_fit.jpg",
+      "sha256": "d4a50cf93d6a8a1d3200be4576c777c517c1bddf721b5e0ba8d65cd6a7b67227"
+    },
+    {
+      "id": "emsy-1030-4ffa561a",
+      "code": "1030",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/2363bee5ebc3b4675c98097683ea2ef5_fit.jpg",
+      "sha256": "8f4c7b6485fe91bdc17474e325d851f3eca98c6ee5a0c16feaee0aacd5203a8f"
+    },
+    {
+      "id": "emsy-1031-bcf9b541",
+      "code": "1031",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/3f1ce6e0a7d0cf36fe62313d75f1f208_fit.jpg",
+      "sha256": "9d4171cec424ab860211cf268f20dc13f93be4d3b5ce597ccec09e7807255c88"
+    },
+    {
+      "id": "emsy-1032-4274b94e",
+      "code": "1032",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/8ff915d331656be65d4e55b1f83b0154_fit.jpg",
+      "sha256": "3499c2d61e15e97263c563ccdeee234161e402f465d1e57f73a50059cc7491f5"
+    },
+    {
+      "id": "emsy-1033-0f5c8592",
+      "code": "1033",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d889dbdfd5fdb3723c1bbf1beefcb1a2_fit.jpg",
+      "sha256": "b468e03572e92664b4802ad7f0862303cb96f82802d3ee26088f5d2683005275"
+    },
+    {
+      "id": "emsy-1034-ec571289",
+      "code": "1034",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b89fdb33f04d4c478eeb67189267073d_fit.jpg",
+      "sha256": "9f504ade6e1da2a5f6c57cabf1a4dadf221bd34d9789c82aa577348cd0ca5df1"
+    },
+    {
+      "id": "emsy-1035-fcafed7b",
+      "code": "1035",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/fc43095e07ad96fe124de4f6bf0cfdfe_fit.jpg",
+      "sha256": "a8b0b370397c43b431d8a6e905e20b8b56c67589608f09bca41e571ded77b4b7"
+    },
+    {
+      "id": "emsy-1036-a6a66c6d",
+      "code": "1036",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/017ed4ca05725dcb86e9810bcf0df64a_fit.jpg",
+      "sha256": "d62265b63c0e3f9e9285e02df1139d7f3c36b58dcf9b30fd3540b24c62efcc58"
+    },
+    {
+      "id": "emsy-1037-f8748c9f",
+      "code": "1037",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0dd60e32c465d3d1c0e04a00bdf809ed_fit.jpg",
+      "sha256": "0e8c82641eb069a38367aaef8dac29fa2b796644f5e4f6b0d9d7d7dff291f8e6"
+    },
+    {
+      "id": "emsy-1038-16e7f3ff",
+      "code": "1038",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/56b17cf52bb3e52d83e137472084d46e_fit.jpg",
+      "sha256": "26d78c6ab87b39017d9a4d3117e8cc81ed20cc9e8204a9617d91792215dc4a3e"
+    },
+    {
+      "id": "emsy-1039-7a4aea77",
+      "code": "1039",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/630f0dd9eec9eae09fe1a94bf447ac76_fit.jpg",
+      "sha256": "2eb52516b9e0204b4cdd681d39085f84eca8b7895404c3ab82105cdd8cde8547"
+    },
+    {
+      "id": "emsy-1040-b5ff96d1",
+      "code": "1040",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0cefecd29c2dd896135144674aee94fe_fit.jpg",
+      "sha256": "1cb7c6860fa4701ea0c1d587c851de17f62fa4feceac5b0822765f0afe7cc5b0"
+    },
+    {
+      "id": "emsy-1041-cc681b48",
+      "code": "1041",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/5deb93deb52e7350f80b64806b45b1fd_fit.jpg",
+      "sha256": "e1c11b696a91747c9398432e4f241eb9f53452b101c004a13de2dded6e8c6388"
+    },
+    {
+      "id": "emsy-1042-76948111",
+      "code": "1042",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/37a59f9c86939fc18b9b87fa530646f4_fit.jpg",
+      "sha256": "d3238eea88c5f5eaa44ba50d3cd9bd35060c7c50b07cd6a03e604883017d534a"
+    },
+    {
+      "id": "emsy-1043-d7e98609",
+      "code": "1043",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0f2abb17724dd37c8746f0240d14e060_fit.jpg",
+      "sha256": "007110087fc06bf2ae43794f3deafe6739b40fe52a17c2cd3263c9064225b982"
+    },
+    {
+      "id": "emsy-1044-b74e0b7c",
+      "code": "1044",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d714bec1f47f476ee3c8923930fed667_fit.jpg",
+      "sha256": "e42bb433a79226056b413fc1fcccd82043d49efd617bb85c6e6d72eb7875a05f"
+    },
+    {
+      "id": "emsy-1045-b6958b49",
+      "code": "1045",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/bcec0681cc252026a2128ab2d2d3d81b_fit.jpg",
+      "sha256": "46055b7fb877c26b55ea9a4434a7eb51b8e20aa3f51fb037133f59b98136e6e7"
+    },
+    {
+      "id": "emsy-1046-40e76141",
+      "code": "1046",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0e3e43c177451664d921ca31fe2846ac_fit.jpg",
+      "sha256": "7f821be71029aed2016bf280c946546550a32d889d5c71a0dd70c3d59315e57e"
+    },
+    {
+      "id": "emsy-1047-312eb6ae",
+      "code": "1047",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/1fb80671456e966edd3628525e3c405e_fit.jpg",
+      "sha256": "f736299f71ed3a72ceb5d138cceef57b481e3fd82d8edd888e9156549db93a58"
+    },
+    {
+      "id": "emsy-1048-159591ee",
+      "code": "1048",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/170b50c8f3e62953074d3e23d9fc5ac9_fit.jpg",
+      "sha256": "fa1659e35b2c9edbe506a2d85355d4989c5bd300ff665e55f0630717680f1820"
+    },
+    {
+      "id": "emsy-1049-8f569271",
+      "code": "1049",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/25b4e552deb1f698bf1ccf60ddba392b_fit.jpg",
+      "sha256": "799c026c6ff75618935952cffcb543f479b1d107b75b772975ceb39f1cf3b883"
+    },
+    {
+      "id": "emsy-1050-e61b64dc",
+      "code": "1050",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/2bae71e64b269679d00ca64c41160eb5_fit.jpg",
+      "sha256": "cdebba4a4902383f57fdc55111ec6a036716fc612360d1440d437da0857fe57d"
+    },
+    {
+      "id": "emsy-1051-de32a33f",
+      "code": "1051",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f810628a311d647000d152e2f23470f5_fit.jpg",
+      "sha256": "951c795dc1e3ac9c4b8c1f76c4b75a6658e946a8750eec3d3528d7e83612a29f"
+    },
+    {
+      "id": "emsy-1053-3c460f9c",
+      "code": "1053",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/cb406b6b68e95068ebc5f7542a787bcc_fit.jpg",
+      "sha256": "e0488968b03eb5eca0eaf9847b16d33c0ae3a6242f8497e2e5e8555ffa5db724"
+    },
+    {
+      "id": "emsy-1054-4d2a2600",
+      "code": "1054",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d4cb65ebaa364dbaf627c7f2a8beb795_fit.jpg",
+      "sha256": "df381ddfb4e12667d3ae1edf0d3bd12da8e5fdac23d7c94f34eb80360cf39f2a"
+    },
+    {
+      "id": "emsy-1055-fa1fdf36",
+      "code": "1055",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c9fba1a8ef1c1111eac1eecc6d08a15f_fit.jpg",
+      "sha256": "449db001c47797860e65a0f742cb7532456327e458c34c113f6a22dafb020fd6"
+    },
+    {
+      "id": "emsy-1056-dc3707c1",
+      "code": "1056",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b85217232b5366627248f2c4cea08e51_fit.jpg",
+      "sha256": "adaaaa497001829f3a82840de6535c0a0e94a7f9d137f150197ffeff5a07502f"
+    },
+    {
+      "id": "emsy-1056-80c2c7f9",
+      "code": "1056",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/956a2be20014db8c24a9beb03545bdda_fit.jpg",
+      "sha256": "064d9555a1419ca907b600fa0c110ce5870feb76bb1b49a267bffc17d8de1180"
+    },
+    {
+      "id": "emsy-1057-9e9c4758",
+      "code": "1057",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/52665c7fb1223a3a6f64216705d84e1d_fit.jpg",
+      "sha256": "871a855b77eb690573c28f90ddca059222814a66deeb3b937ffe65734c92d05f"
+    },
+    {
+      "id": "emsy-1058-49f37f3f",
+      "code": "1058",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d8dee7927551fe8c35835b20a010668a_fit.jpg",
+      "sha256": "44add8db826205ad8d65c3311c660bb40e4688b50197b55bb7d212d9f80d0cfd"
+    },
+    {
+      "id": "emsy-1059-c32efe72",
+      "code": "1059",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/efa9a30517badc007db3aac5969c8e54_fit.jpg",
+      "sha256": "5aa031b483806839d9bee5fc6f41e8e5957f9a6c0bbf95f2a3151aaa5a89dfbd"
+    },
+    {
+      "id": "emsy-1060-dd6c6732",
+      "code": "1060",
+      "series": "1000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b79caea74935b12d783f52e9c1aed9d1_fit.jpg",
+      "sha256": "fba0ccd5dc995b6c76331b4d7c3a014fac30a9ded96a6199a33f9f989b2f2eac"
+    },
+    {
+      "id": "emsy-2001-8b4c2c1f",
+      "code": "2001",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b229994167a6606f53a87df447cf5160_fit.jpg",
+      "sha256": "bab6fee84e2ece95c5e95af865ec52139a32d1419d31e1e3911b1afe5ff20347"
+    },
+    {
+      "id": "emsy-2002-b1fe59d7",
+      "code": "2002",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6c7151a6d506bcd87fcb0dc57b715d32_fit.jpg",
+      "sha256": "ff56e52e4e41f9f0e2e7c3d8f121c465375214079dd5c962d31924342ea81595"
+    },
+    {
+      "id": "emsy-2003-0440caaa",
+      "code": "2003",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/825fa193d93002766c9cdbaf9a3dfc4f_fit.jpg",
+      "sha256": "beabf0495709be882b58e67d7a6a7e85fe8dffeb49850dba02c39b18628fd4ee"
+    },
+    {
+      "id": "emsy-2004-6d1f612c",
+      "code": "2004",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/a9fd7a8ef35b4f46033b588e7d7c81be_fit.jpg",
+      "sha256": "3270bb37a139469ffad30b7f21fdddd81c97fddf6f1cc908fdca9cf21453a800"
+    },
+    {
+      "id": "emsy-2005-0ecd1bab",
+      "code": "2005",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/406b02ab814964db5ef8f59c71d97959_fit.jpg",
+      "sha256": "a39d9ec8a8e07d4124decb4ded304ddffc57898b989817d465f4f15a3060a028"
+    },
+    {
+      "id": "emsy-2006-7eb72b7f",
+      "code": "2006",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7eaf5ab3f8912199b6fb6a9c19e6278a_fit.jpg",
+      "sha256": "fb7d163d740dfc8db798efa41dc8f981f3f46348ea469c4010dbf4fb3d85e27f"
+    },
+    {
+      "id": "emsy-2007-9f2cad97",
+      "code": "2007",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/ecab921052f6ad23f9ff4888c3981491_fit.jpg",
+      "sha256": "dd2ea4a41db41538c73ebcfb9ac612a5b1be3b0cc9fba901ceb4f5e6a7c77c37"
+    },
+    {
+      "id": "emsy-2008-c8da7f53",
+      "code": "2008",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/015c2e651c4cc6d5d7fd0bed47a671ce_fit.jpg",
+      "sha256": "499ce6bb390686b06b1113ce31a5f97e3d9996042fac22ed8e7d4fb933624841"
+    },
+    {
+      "id": "emsy-2009-9a8b3de6",
+      "code": "2009",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/739b10b78e9ec4587365ac268b9e072e_fit.jpg",
+      "sha256": "e82e696e6848ac51ca09a11e4b1465367d5b345705b32307589477fdfca943a3"
+    },
+    {
+      "id": "emsy-2010-d43e699e",
+      "code": "2010",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/df17e4613a4cab05f79ce70d25a91e65_fit.jpg",
+      "sha256": "6d13673e4371ecb074e06403c94cfbdf1b333fd292e836bf4c2427712ee5b098"
+    },
+    {
+      "id": "emsy-2011-c5ad2c6e",
+      "code": "2011",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/dc0e61a65403cbd20e2014736bf90402_fit.jpg",
+      "sha256": "c2555c05248c26db89d9225e1ffc605ad3b6857881c6b3a17c0aa49d64289a49"
+    },
+    {
+      "id": "emsy-2020-a52fd295",
+      "code": "2020",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/46d774a4743cb2f39ff3f8c352d5dea2_fit.jpg",
+      "sha256": "1fb8983e40e9ca3afb1e18bf42b1256a0bc220b6a87d887487c6cb581a3d8243"
+    },
+    {
+      "id": "emsy-2021-6df83fde",
+      "code": "2021",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/1f11a401e969f9c94c2b681708264f2c_fit.jpg",
+      "sha256": "81e4c79402ac02014170e04ede246b62142c5ff569cdd987dbfa1393e74f9337"
+    },
+    {
+      "id": "emsy-2022-cfd731d7",
+      "code": "2022",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/fa778cdcb91c02f58bef12d13e3569ec_fit.jpg",
+      "sha256": "b78e1c2a742eae621e1153dc0e95948c93feb4195d144080a8633079c58b74c8"
+    },
+    {
+      "id": "emsy-2023-93113cbf",
+      "code": "2023",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/3cd70b14b64498dbb4ade993fb075019_fit.jpg",
+      "sha256": "b76f2c8be5cdbfa11ab62794e43c446aafc06680cb47cd0fc52de4b577e89e3e"
+    },
+    {
+      "id": "emsy-2024-fee7c281",
+      "code": "2024",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/023c7750a9c1b35f9b5c9021a51d060d_fit.jpg",
+      "sha256": "2b50a92683075db644e563442e1dbb0bb1f7fa46eee566a3f5efb2fd067ff745"
+    },
+    {
+      "id": "emsy-2025-210712aa",
+      "code": "2025",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/9b6acfdee25a05c348e4ad3c27671d15_fit.jpg",
+      "sha256": "02b86993a294062c751d55d3c927a6b3405f00f02c2367e83730d0efeb344dd9"
+    },
+    {
+      "id": "emsy-2026-9c6c09cc",
+      "code": "2026",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/467044f778debbaaffe68ff6f14d42c8_fit.jpg",
+      "sha256": "1388c9003919ffaa85c3db72089c2b4aa5d11401c89cee21065000040a0bad9e"
+    },
+    {
+      "id": "emsy-2027-0418c171",
+      "code": "2027",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/beedf9ae776fa8dc2e8befead0fecfce_fit.jpg",
+      "sha256": "5bf17bbbd4fd5ea97d911b8b9e0248302ff998b2347cc25564a2780a55cad178"
+    },
+    {
+      "id": "emsy-2028-633f9753",
+      "code": "2028",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c9abe244bd7b3915de85ed15873f5452_fit.jpg",
+      "sha256": "6ac0e37637566ce9497a77f286c58a5f29d9c384a7e19ae3710ebfd386cc32a4"
+    },
+    {
+      "id": "emsy-2029-f8d5d23d",
+      "code": "2029",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/262dcb56743e59ed536639ce9485d321_fit.jpg",
+      "sha256": "7ecab069d84816aa22905bf0bded4f48f5bf5fecd8950303a2f529d4ff7707d7"
+    },
+    {
+      "id": "emsy-2035-a91f5dfd",
+      "code": "2035",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b240ac3e90b68b898ff5f3853eeb1bff_fit.jpg",
+      "sha256": "aec42e1deba61ab40b6615a0325275a246fbcce8ed092bbcf51d400c1b1ad8b1"
+    },
+    {
+      "id": "emsy-2036-558fb466",
+      "code": "2036",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/afb3609c0984cf2711de07747c96d89f_fit.jpg",
+      "sha256": "736c1dd55967ab839e9c6a1024e704c8911f86c182d822e59e4eac5af9e4ee9b"
+    },
+    {
+      "id": "emsy-2037-41c7270c",
+      "code": "2037",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/44739b48a24dbb6bcb1ee7d48028dd8c_fit.jpg",
+      "sha256": "76487eda9ab84b755708263342b3fb445978601e6cbf10ead373a4b3ad4af358"
+    },
+    {
+      "id": "emsy-2038-f8abdac7",
+      "code": "2038",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b6ae6f00b7308854e9b43d5a20f0e73d_fit.jpg",
+      "sha256": "c3f20cc3dd5f59c6ec38f14366e385c0f1875b83c21fbcf74ef4581c1f6b6059"
+    },
+    {
+      "id": "emsy-2039-c019183d",
+      "code": "2039",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/166f006868c5b29f1863e6eb6df08a1b_fit.jpg",
+      "sha256": "455d8f88ea99f27f498a6c62b409f3cd23e6b9263d6378a7b1cc2cc4075a738f"
+    },
+    {
+      "id": "emsy-2040-7047391f",
+      "code": "2040",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b4f06c679e343461be8f0ce74fc63116_fit.jpg",
+      "sha256": "298700fed19aa774cf31b36e1630f066354bb85f8df5cd13f0d8341a8e25ae68"
+    },
+    {
+      "id": "emsy-2041-3b339cf9",
+      "code": "2041",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/5a9db00e1ea12c330f673a28327b3e3e_fit.jpg",
+      "sha256": "0f35ed0b9e7746807e574301b33fa630fa3af820a336ceffa1de6d1aed6288d1"
+    },
+    {
+      "id": "emsy-2042-8433d53a",
+      "code": "2042",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/07d0665e5e7748ce8ec1d75dfebd6044_fit.jpg",
+      "sha256": "c3436813ee647e9e0f1e33b689b1c22a56ff481d1ba77a1b02bb3b2d40f5e878"
+    },
+    {
+      "id": "emsy-2043-9c2770f8",
+      "code": "2043",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/8bf08e7df73c80ad36e756e7bb21372e_fit.jpg",
+      "sha256": "a47667714106445818e3a7e52f55bf68b527c9f1c525fc68c8b0b2da85cc043c"
+    },
+    {
+      "id": "emsy-2051-8c0da6f8",
+      "code": "2051",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c240d8d68e48146bd5e73a819bae0cf7_fit.jpg",
+      "sha256": "47f5844a7547c92f9152588b3051c2c05d4b753ff3a36162c92066a8e4d4ccfd"
+    },
+    {
+      "id": "emsy-2052-634bce25",
+      "code": "2052",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/3c645f4d4d242020a1d668d90db5ff0c_fit.jpg",
+      "sha256": "9f854c45307133201641861edf9491c01bd85b4785d2f081ee3dad13cd5ee03e"
+    },
+    {
+      "id": "emsy-2053-b14eee1b",
+      "code": "2053",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/edb7bd9b1370c7ca4d553903a3fe26a7_fit.jpg",
+      "sha256": "3907207139eef80625bedda50777bd7b763737b6ffcaee2a437be7740a0a17a9"
+    },
+    {
+      "id": "emsy-2054-47faa4f4",
+      "code": "2054",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/10372231a4bbcd75b5a9b270cd3a9d1a_fit.jpg",
+      "sha256": "454bb67f164e21fc83d1e12af6cef74440a4b5eae055c74f25c11a6708b3adad"
+    },
+    {
+      "id": "emsy-2055-7ca5e9be",
+      "code": "2055",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/12073c2ea520daba2f4ff6321ebb66bc_fit.jpg",
+      "sha256": "ed807f5791a4482b4655011a442f239967a8db1a2a039c0987cce4f6fa6fc751"
+    },
+    {
+      "id": "emsy-2056-1f0d66c0",
+      "code": "2056",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f59d9e013a268ef819b700cf9b188801_fit.jpg",
+      "sha256": "79892f659041dc6017bfc06aba04b6d42314d8671e364b1fca28e1a4157f1e73"
+    },
+    {
+      "id": "emsy-2057-6a1f6daf",
+      "code": "2057",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/8afb97ffe67a505dc250bd852f62a04c_fit.jpg",
+      "sha256": "0e5c6eef2caadc3b31a0974025e29c3a3eca39027d23aca66b5c0d2f44f1df36"
+    },
+    {
+      "id": "emsy-2058-e90a588f",
+      "code": "2058",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c3a270f661093d58f5cc1c095301e5bd_fit.jpg",
+      "sha256": "76cc561238412682da35e3d6d01ff35b1cff9c50eeec9e8968d22d3a8f121748"
+    },
+    {
+      "id": "emsy-2059-96447921",
+      "code": "2059",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/55a8fc27fdd7e7750904337c61fc2924_fit.jpg",
+      "sha256": "a455a31b1b46f9fea5324cec1c69976e3f867f6e899c423a9b640bc8f049b79a"
+    },
+    {
+      "id": "emsy-2064-811500f6",
+      "code": "2064",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/cdd2021ee56b67010490da1e5af11fe6_fit.jpg",
+      "sha256": "9f783527ef278c7e5d1958a5e0930dffebda479c2644f5b4465f251f9cfebb42"
+    },
+    {
+      "id": "emsy-2065-d6300dad",
+      "code": "2065",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/aa09d6dff53e67c156b400c2023ee240_fit.jpg",
+      "sha256": "4481c4cb42de24f53ae896bf86ff3d10b40531d473a9da1e5948bfa6e7315119"
+    },
+    {
+      "id": "emsy-2066-c34da4cf",
+      "code": "2066",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7092e6c3764e912168a207605be2163f_fit.jpg",
+      "sha256": "41cf1202c089a5b8d77bc1058ce55d896efd7d57d5770b60b6dcd91d8557d97f"
+    },
+    {
+      "id": "emsy-2067-e882ff5a",
+      "code": "2067",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/2c71c806130242e32a919230e8eb620a_fit.jpg",
+      "sha256": "b5fc3e55a58770698b85f3240a77706d0222bf01143896f0580ba787f7fc98d4"
+    },
+    {
+      "id": "emsy-2068-fd73fabd",
+      "code": "2068",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7ee68a76eb6ef8bf459fd2808c6f08d8_fit.jpg",
+      "sha256": "63ccd1cb2e03e7072c760f5cbb6d8f96b1028f5b70083a67656e42bbfd53bde4"
+    },
+    {
+      "id": "emsy-2069-4b350085",
+      "code": "2069",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7e3a4fda046c19d1169c058fec464d9d_fit.jpg",
+      "sha256": "620e322cb37efd5fa60ca2e4f58bceaef23e4c1a1b30c60b85ff7d012d0b608b"
+    },
+    {
+      "id": "emsy-2070-0cfe4337",
+      "code": "2070",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/a5d810a096c9a25dc4758b8a328ea727_fit.jpg",
+      "sha256": "80aa3be16e07eea66ebec03d5ce8e90635260f7e01b60f594efe00a6e203d89c"
+    },
+    {
+      "id": "emsy-2071-8a985c89",
+      "code": "2071",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0eaba57e1bd2dc55b8008eacd600c6bd_fit.jpg",
+      "sha256": "577ad8a433864777ea1c4a4fc666f2d8a352bce31219d13014003de3c7288342"
+    },
+    {
+      "id": "emsy-2072-61949bd9",
+      "code": "2072",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/ccbda6c3852ff696b520039301b7fea1_fit.jpg",
+      "sha256": "a11837930e4d54d2fc646712798ba17a8de16f1e6f17bcb7ef20666ed68452cb"
+    },
+    {
+      "id": "emsy-2073-2d1815fa",
+      "code": "2073",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b3b54ed93f97bfb5ed17e76b7380d83f_fit.jpg",
+      "sha256": "01e3d4da9206452713ba02cea01ebe9983cde80848e40df0e8d7a3e6ada3c262"
+    },
+    {
+      "id": "emsy-2074-b0ac0aad",
+      "code": "2074",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/ed6744fe6d832a4f725c20aa0deada24_fit.jpg",
+      "sha256": "c68b510950cee440fea31c50a88418743c961b36a7fd8a9cdea0f93d6eb1dcfd"
+    },
+    {
+      "id": "emsy-2075-4b9e86b3",
+      "code": "2075",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/212a581b40906eaea2e5365d9660a200_fit.jpg",
+      "sha256": "4c159b41648671a1e4dc36e0a4c46b7ca098e9598d890137f0fc3fde20abc323"
+    },
+    {
+      "id": "emsy-2076-fde87b8a",
+      "code": "2076",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/330f85da1808fb765fdbfeafcebbd10d_fit.jpg",
+      "sha256": "f59383d0359db0db8af0c78e8d4aea577cddbeedac5c1ffd83b27994746cf538"
+    },
+    {
+      "id": "emsy-2077-489e7508",
+      "code": "2077",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/e1e22c3bf1cbb1a2f3dda637d649c0d2_fit.jpg",
+      "sha256": "4999a5889c761d37c7aae20ca96f8cce1d1f44c54cc52ab928be5ff3bab4c7ad"
+    },
+    {
+      "id": "emsy-2080-0c2488ff",
+      "code": "2080",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/bfca826dd88d031f83001b7c56c64f7c_fit.jpg",
+      "sha256": "f804dc97803c32e3a0ab7221d2aac98484193832dec7e0e1ed72eda2fa6e68ec"
+    },
+    {
+      "id": "emsy-2081-e08932af",
+      "code": "2081",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/9fc0bc920b11a46a8014cca750459f69_fit.jpg",
+      "sha256": "9e30f44b2f90790e72f973ca62dd12e9a533fc2e2abfcdcbe8259dd70a35862f"
+    },
+    {
+      "id": "emsy-2082-85b3816b",
+      "code": "2082",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/5fccca505815a40b0c4d7c68c306bc5a_fit.jpg",
+      "sha256": "9c206689b3c415060951d639f76ba54dd82d110e484c4ac9f1a0041a4501a777"
+    },
+    {
+      "id": "emsy-2083-084f0308",
+      "code": "2083",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b354a03712eea8b786690a1a4ef33fd8_fit.jpg",
+      "sha256": "55971576ba47660cdb273c22b0d289e5eab78dffa390451f2287fbd3b5628bb1"
+    },
+    {
+      "id": "emsy-2084-cc9b79c8",
+      "code": "2084",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7cac4eafb6ca0144fdadc421c7b035e9_fit.jpg",
+      "sha256": "d4cb1d6394ad726f1139d036d3fed1b789a9e2c1f1092e54370fc47deea7590a"
+    },
+    {
+      "id": "emsy-2085-f822d472",
+      "code": "2085",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/fd596b141e96e06dc9af664bc2f6e3b9_fit.jpg",
+      "sha256": "3d0a7de6e1e89bc725966ccd52953175f8c7d4d77b50bb96606f5e6ab3c4368f"
+    },
+    {
+      "id": "emsy-2086-780f3b1f",
+      "code": "2086",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/aeb3d2e68160138ae6a39d0cce9f1ce4_fit.jpg",
+      "sha256": "8bb6a8c60ad87474d2e37efa18c09cca30246f7b39e0e6ae7bbbbf612e338ffd"
+    },
+    {
+      "id": "emsy-2087-9ec25854",
+      "code": "2087",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/1935f35a74e712d250d2b5b564067f11_fit.jpg",
+      "sha256": "65844fb1e63b8d2dc61b09a43d674a631f7219d7fc1d396ec473b65149feb1e5"
+    },
+    {
+      "id": "emsy-2088-ec0901f2",
+      "code": "2088",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f831e29e39f873ad7d75e31dfdd7c616_fit.jpg",
+      "sha256": "5268dad0f7d5134ff56b0bfdb97e54bc4e31f710b1eb02a02d0ac423b282b37e"
+    },
+    {
+      "id": "emsy-2089-53b9964a",
+      "code": "2089",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/57e1d58862e1e215351e2a45dfc64c35_fit.jpg",
+      "sha256": "230c24c4b4894553a87f173f01b1b490e0b363f312895a6556113d746c641270"
+    },
+    {
+      "id": "emsy-2090-a50a2414",
+      "code": "2090",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/4b459e943419d8026cd622c803c25bac_fit.jpg",
+      "sha256": "b6566ee165cc79b2f32442b1bea0d0016f67e18de9a75f0f7050feb543b62517"
+    },
+    {
+      "id": "emsy-2091-35df5fbf",
+      "code": "2091",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7e01224a2af58a20d6146d3dd5dc56b7_fit.jpg",
+      "sha256": "a8cff7749badba02a2de9d58cb8cb13c52cb65afc52743da42087345961027d0"
+    },
+    {
+      "id": "emsy-2092-74399405",
+      "code": "2092",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/e51d7172509efb096f40d9bd6e5b4d58_fit.jpg",
+      "sha256": "0f31c95222324f7fc96518184604956137392ec905ec5e186a3b9cb74f5e03f5"
+    },
+    {
+      "id": "emsy-2093-fe23d66d",
+      "code": "2093",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6cc9a7537c7e7dca438783bb8f897546_fit.jpg",
+      "sha256": "6015474349af12c16b3a87fe9e9713d975535311ab44e4e9317baefa5114037a"
+    },
+    {
+      "id": "emsy-2094-54f7436a",
+      "code": "2094",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/91586a7fabdd35f49b4ba6a1d2382636_fit.jpg",
+      "sha256": "c9bd55df346ddaeed6e0cbf72c697bb4923df5c9c74f399d6b8b40c98b854cd7"
+    },
+    {
+      "id": "emsy-2095-d3476343",
+      "code": "2095",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/5e57aa4821d1aeabe65b3e872009df71_fit.jpg",
+      "sha256": "15bbb6dead1de2f56184d35504a27f869b4380161b937ae4274f445ec0a09c45"
+    },
+    {
+      "id": "emsy-2096-a2d85b3c",
+      "code": "2096",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/25944a4c42de4434f52a8f8ebbb86ba3_fit.jpg",
+      "sha256": "284e8ee61ae6fd9fff4291c51955c447658a179b24539f9b379041dad6a1a7c2"
+    },
+    {
+      "id": "emsy-2097-5a60d694",
+      "code": "2097",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/077d256ff13089ac91daefe273cbd3bd_fit.jpg",
+      "sha256": "7b0db7b1fb7e3b0d40b53d402d03a5d072b483de1ebc5c5243c5f92ab5ef37d7"
+    },
+    {
+      "id": "emsy-2098-b8b27927",
+      "code": "2098",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/1bc465ff44353d2ff8f21785d157c058_fit.jpg",
+      "sha256": "27f1e438f44e2f82d3d82783bcbf1e6f4a4889767ec792a03ffcf393ec5c04f5"
+    },
+    {
+      "id": "emsy-2099-a0a713d9",
+      "code": "2099",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/369782b52d16363430065a1bad23982c_fit.jpg",
+      "sha256": "af01e5675e1d02fa4d01140fc520eaa9e33c3316a7ab982e7022a5cd22c14bff"
+    },
+    {
+      "id": "emsy-2101-3961e594",
+      "code": "2101",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/ed103b99a3272815431e6c4a880982d7_fit.jpg",
+      "sha256": "23e1f9af8d8d9a8dfcce58234df7a8c29be9ed0b45db1fc555d8b75819530129"
+    },
+    {
+      "id": "emsy-2102-37abca6d",
+      "code": "2102",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/67db26526d594efafefa035de0a8ed57_fit.jpg",
+      "sha256": "dd4955de99e76cb71c8a2c64cf149d5f647700a2e188a278765c4fe936883cfe"
+    },
+    {
+      "id": "emsy-2103-ac596604",
+      "code": "2103",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f07c51fa8456bce23f7c3ad296c72321_fit.jpg",
+      "sha256": "8d41bb0ce71081d884ce2b67bd5f0f44e73808dcc0b312b57c2a07dd8aa21044"
+    },
+    {
+      "id": "emsy-2104-52a393b2",
+      "code": "2104",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/e2794c80e21d0b91cab64851ea912cb5_fit.jpg",
+      "sha256": "1f9b1884bcd2bde8cf45c3bfa97bb735a1fe73a10e727b5c2f431c8196b1450c"
+    },
+    {
+      "id": "emsy-2105-5f7af26c",
+      "code": "2105",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6f8b3cd3c6ca620118aaaa8e0bdc5224_fit.jpg",
+      "sha256": "e867a2b14b5eff91bf6d7767fcfb6e0d578be9f4bf3c9ad7bbe2b3101342c06f"
+    },
+    {
+      "id": "emsy-2106-d16b0cef",
+      "code": "2106",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/1cc4652a3c53419d32fa0ace4196264b_fit.jpg",
+      "sha256": "9b14dc1a45b15a92da5dfb5f809cf0f2af31ef3027e4c4d9a138cfc089570e8f"
+    },
+    {
+      "id": "emsy-2107-0e76f6c0",
+      "code": "2107",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b919c579f5b99af05719ec01001b50f9_fit.jpg",
+      "sha256": "a48507da33790a12b641fa4361a48d143eaf3ae0275235210c43dc5e58e34efa"
+    },
+    {
+      "id": "emsy-2108-907779f8",
+      "code": "2108",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/9164717e956379896fab158b34dd0f6c_fit.jpg",
+      "sha256": "2b8f9eb2ab180c4749bbd89f413fd80b19b5dfa6394077910630942e10928761"
+    },
+    {
+      "id": "emsy-2109-c2d5e7cd",
+      "code": "2109",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/2290f30d0c52198e4e365e947d65b9fa_fit.jpg",
+      "sha256": "70ed1a87156a770040010bee54f301f50b23c8e595736b391e5867ba922a090f"
+    },
+    {
+      "id": "emsy-2110-f9af51d9",
+      "code": "2110",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/447336da4f95008cd4e6ec19acae93f1_fit.jpg",
+      "sha256": "abf7d6fcaa0d72bdd635211a1c4e2bc125a07c7cf2267f62eb33d3ed9b90a9c5"
+    },
+    {
+      "id": "emsy-2111-7c79a842",
+      "code": "2111",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0b52d2e405e547e4b9565dda554e1560_fit.jpg",
+      "sha256": "0ba671e8940f49ef27475e51e97494a6a4512167dd5a7cd1e4cfc87e178df3c9"
+    },
+    {
+      "id": "emsy-2112-de2af99a",
+      "code": "2112",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/e56d087b09120c590ab152ea0610baa1_fit.jpg",
+      "sha256": "cc79bfe54a3a1a1c38759a9804605a82c3c364c0b239247e7210e5bf38f5b9d5"
+    },
+    {
+      "id": "emsy-2113-f36fc5c6",
+      "code": "2113",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/924f6348ae4ba48b838c2220cf1e5c5f_fit.jpg",
+      "sha256": "e5928784fd4f4378be1fb7d8be1b081bf0b3278093de091d743797debd9f6185"
+    },
+    {
+      "id": "emsy-2114-bbfd891b",
+      "code": "2114",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f5427154b3628086f312e4bead0f4dab_fit.jpg",
+      "sha256": "6ad72d152af663820f55bd434d67e76414522058bde230fe3f1f19da0d9ff225"
+    },
+    {
+      "id": "emsy-2115-b27b4b12",
+      "code": "2115",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c1f67b7f77b20975a493fc3660e36c55_fit.jpg",
+      "sha256": "1c582c340882e55d9db86935e47eefa29a1ec02e25a7a6a6335574ca77f3c5e8"
+    },
+    {
+      "id": "emsy-2116-5e060175",
+      "code": "2116",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/cf1952caa6de1f6d21b0a7c4a4633e13_fit.jpg",
+      "sha256": "d1729991588c83df2e0fc5568320d810e5284499d2c8dbb715916ccefc43e545"
+    },
+    {
+      "id": "emsy-2117-4eb52321",
+      "code": "2117",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/311a2c308693d13c696b6eadc14b2815_fit.jpg",
+      "sha256": "9c7b5251e6858f69be903dd97e3de2c2dd07f7b32c4dc88c0ef507642b34a0f9"
+    },
+    {
+      "id": "emsy-2118-4175e186",
+      "code": "2118",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/71d759c3e009a9822a244d4ce6a7d2c1_fit.jpg",
+      "sha256": "ed05d0611cbeca0132a2e69a1be59c7c682456c1b1e2d1e3550052cbce65f6c7"
+    },
+    {
+      "id": "emsy-2119-7d219956",
+      "code": "2119",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/a73d46477828da1b7685f2371f00170d_fit.jpg",
+      "sha256": "8be552983f4cbaed08e9cd243059c0a4c5c217e33dc77a412272409b0471e2de"
+    },
+    {
+      "id": "emsy-2120-f1d2cb2e",
+      "code": "2120",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/3ba49ddb462ea5c4e2565dfc8e1a7a9f_fit.jpg",
+      "sha256": "a4780be22c1ddb6e388f74d12e28a520ad9b396d528f611a5fb293222e32cc9c"
+    },
+    {
+      "id": "emsy-2121-65fb3747",
+      "code": "2121",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7384d3670a2380b248abf6a85e43ba15_fit.jpg",
+      "sha256": "fc1d688292fda74c796369bcec6f0ee0b9fcd46ceee171343889f1549cdebb94"
+    },
+    {
+      "id": "emsy-2122-ba4ff09f",
+      "code": "2122",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/2587661672514761fb0de09835789628_fit.jpg",
+      "sha256": "a88b5e0eaf10d30fee6542a59e92e1b21cff17a6f07e72cbdc5e3a5082187eac"
+    },
+    {
+      "id": "emsy-2123-feab4f1b",
+      "code": "2123",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/471bd1e6c3b5af5e359a35c90f96a4bb_fit.jpg",
+      "sha256": "d89c59ca23bf7309e6781aa40f1629d45dbb5844dbc845c1a38cb1faca33387f"
+    },
+    {
+      "id": "emsy-2124-b3e0d99e",
+      "code": "2124",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/72ae5def09e7cb5a37a4dbbedd4ddebe_fit.jpg",
+      "sha256": "c70a144f1c42c0a99b1c9a1a5955d7788db42635e6940389b1b4413853f0df47"
+    },
+    {
+      "id": "emsy-2141-4f9476e2",
+      "code": "2141",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6451f6b3c1c4209f7ce39ed44db08466_fit.jpg",
+      "sha256": "0eeb913d2c68cc7c6005b85cc4694c2d8a8274a5ceef7a676c6a56270836d8fb"
+    },
+    {
+      "id": "emsy-2143-883693a0",
+      "code": "2143",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/60767cc5ffb6374faab80685cd134621_fit.jpg",
+      "sha256": "911966da6596f9870581835360117b21e402b24ad17035e97f0cff87f3d3048b"
+    },
+    {
+      "id": "emsy-2144-06efdf9a",
+      "code": "2144",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/134ec8b9a495feb6e7e4596397ae182b_fit.jpg",
+      "sha256": "047f6b4b53ff73482b28bf94cc6cef6756ceb88249abad7eefdfa019f3b417ec"
+    },
+    {
+      "id": "emsy-2145-57d71927",
+      "code": "2145",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/bb043a0f4ffdc638a4a4464d46b81b94_fit.jpg",
+      "sha256": "0b7572d0759756446eeea00de0beb9b7953480ad6e18122778f48bc978f7564f"
+    },
+    {
+      "id": "emsy-2146-0878cb4c",
+      "code": "2146",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0a5b637f49a5039443c333dbe7a1ab25_fit.jpg",
+      "sha256": "5f93007098e7b57e2f649a6f6d0af08c5f32b6ae843194d7639ccd337d3a7e28"
+    },
+    {
+      "id": "emsy-2147-e363ad63",
+      "code": "2147",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f1b8045e310d79b2520910d9164c5149_fit.jpg",
+      "sha256": "2ca6d7638fd0597117be8e52ba4df43a852b99bedd130e58c6840d1cea2751ef"
+    },
+    {
+      "id": "emsy-2148-c7a93458",
+      "code": "2148",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/3ae88e7ef2008e2f464ffd9ae4fe575b_fit.jpg",
+      "sha256": "22a8e1529f20330fc3ac54319d070e5c1b56ae00ffc0c45b03b4963d6326b8e0"
+    },
+    {
+      "id": "emsy-2149-75e30b64",
+      "code": "2149",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/7981f27ce34332a183245272eb1860e3_fit.jpg",
+      "sha256": "a8bf9e96a4dd291a870db7978127288fddbf0be1f9dad359c98a9986c05fb450"
+    },
+    {
+      "id": "emsy-2251-82a581b2",
+      "code": "2251",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/73f1571ee5e984cda4e59b51a194b657_fit.jpg",
+      "sha256": "be91006d6ad2695715d28b6a1b45558b639c6fe0d8b0d359c45d36523e896de8"
+    },
+    {
+      "id": "emsy-2252-4af52edc",
+      "code": "2252",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b773852adbbbdfeb07a7837306275310_fit.jpg",
+      "sha256": "4fe19b245a77c3516cf5d91b446a91ce7bffd6dfc6561857d929e8298a1554e1"
+    },
+    {
+      "id": "emsy-2253-0a2fed4e",
+      "code": "2253",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/3fb071c07ace35a7a08dfea44ed81a8e_fit.jpg",
+      "sha256": "f9ba2664cd723757e096300e77316b3e9ddf486bec50cbf2c0aed7dfa1da1828"
+    },
+    {
+      "id": "emsy-2254-73da7d71",
+      "code": "2254",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/ef47b5192f3cd6870de05afac5acae5c_fit.jpg",
+      "sha256": "e0ec502df61613cd625dc80f2973e187f5278d55cb348e78eabe812373e976a7"
+    },
+    {
+      "id": "emsy-2255-78bf0aad",
+      "code": "2255",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/228edc34b17c7d2fc280dabec7db2995_fit.jpg",
+      "sha256": "21ae00452b18f56432b8fe4809f7b84c24014bf73c3341450ec556694dd34d21"
+    },
+    {
+      "id": "emsy-2256-2621e635",
+      "code": "2256",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/04d11911a75c074a74b6b81d5f81146f_fit.jpg",
+      "sha256": "ac96284f0b198daf6bb7bd670489a21bfe9882dc5138ecaec315913a673d61bd"
+    },
+    {
+      "id": "emsy-2257-f6998854",
+      "code": "2257",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d3854b827ca506a6a84f60126b505acd_fit.jpg",
+      "sha256": "9ae0b37d167dec341c80c5fa7298c713850ae2e33e7aa02172951977e0ec43f5"
+    },
+    {
+      "id": "emsy-2258-9c8b4122",
+      "code": "2258",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/abbc366d8aee4aac554fa2ad53491bbf_fit.jpg",
+      "sha256": "cfc6c6c584fd1fce6483961580104cf106109acff9ac8e11d5692bae9b800eb2"
+    },
+    {
+      "id": "emsy-2259-4f33d5a0",
+      "code": "2259",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0772e79d1e753aead940ba8c928d7675_fit.jpg",
+      "sha256": "da7a458776e271eec661e6de2044370357e90c6e17ba2cf3cb1f5386ee91185c"
+    },
+    {
+      "id": "emsy-2260-f27a0c2f",
+      "code": "2260",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/a0e36072aafd9ad5aab103c0cec46210_fit.jpg",
+      "sha256": "44e6e1d5e2724b5fc4d57df6d22402cb6198fbe48b4a3a9dba69e6368783c306"
+    },
+    {
+      "id": "emsy-2261-a0319533",
+      "code": "2261",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/b15326b1d8a7c5d852e37227a9d8307c_fit.jpg",
+      "sha256": "8ce71d0b23080616692a6bed2e7ecbb86f7068872fb5c545b3a2bc3f057aa06d"
+    },
+    {
+      "id": "emsy-2262-16e0baed",
+      "code": "2262",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f58971a480ae2eeeeacfc4739b8b0cb8_fit.jpg",
+      "sha256": "805896d41c799cea4917939c424d97983deabff72d0786d1691b968fe69c3404"
+    },
+    {
+      "id": "emsy-2263-56f5f334",
+      "code": "2263",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f11a1ea375640ad384098916a7efdd82_fit.jpg",
+      "sha256": "fb3b02b5c4325207cd3ac1636f574b88db777d47c55d233d855d2e52a72aa277"
+    },
+    {
+      "id": "emsy-2264-2d58bd8a",
+      "code": "2264",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/f10d71ca19d1f801511af2697627ce9e_fit.jpg",
+      "sha256": "feb34d67b9de14830dc8a63841e5df8bd8bcef57d58846a30cfecbf91ff97092"
+    },
+    {
+      "id": "emsy-2265-e5631ed9",
+      "code": "2265",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/40ac76ff47e7e70a298811bde685013d_fit.jpg",
+      "sha256": "d2a8fa3c9ce7899d5b3682641966447fa7a62700f6b60a9f24f09e5b31fb6a01"
+    },
+    {
+      "id": "emsy-2266-3dc9f3e5",
+      "code": "2266",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/bdd61c5d4640ecbc4448fdf4e6e88651_fit.jpg",
+      "sha256": "e6260feb6420103366edce8c6951f1d8c58c6e234677cebe6667e375f1d5225f"
+    },
+    {
+      "id": "emsy-2267-cc6f9c2d",
+      "code": "2267",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/3c1483388013e2b51f4d06cb168274c4_fit.jpg",
+      "sha256": "64cd7afeafe865d013a344113eefb4054012bcc194ae8363ff39a9cbe10d715e"
+    },
+    {
+      "id": "emsy-2268-546d12d0",
+      "code": "2268",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6136d943234aa32a0c538e261ca44c27_fit.jpg",
+      "sha256": "767e13ae2d509ff3599f3a913c853e74e5e7962083b1fcd714aabff6d0a66e12"
+    },
+    {
+      "id": "emsy-2269-948882c6",
+      "code": "2269",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c7357396813474fcc9067f34527aa8ee_fit.jpg",
+      "sha256": "0a19026ec7ef2269825fdd1dd01fd0825c18ceb82f4eb22a76310e06d5384b5c"
+    },
+    {
+      "id": "emsy-2270-d019d2bf",
+      "code": "2270",
+      "series": "2000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/24b573129ec95efede099366534edad2_fit.jpg",
+      "sha256": "430c4d168c73ea61641d23a9a4c64c981f3d197f63c299238b95546cd37825dd"
+    },
+    {
+      "id": "emsy-3001-8dce1ca0",
+      "code": "3001",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d4dca271bda9101a82b923d74a6eee13_fit.jpg",
+      "sha256": "28fb091dd78919fb9c2ae90a5f26951a7d21b63dd0ce2b8c735908cd615e22c0"
+    },
+    {
+      "id": "emsy-3002-b5e9c29f",
+      "code": "3002",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d31091608e85362cf706244b133675ab_fit.jpg",
+      "sha256": "86b3dac052a7f152fe065ef7cbd6bb618825305a41ae2311f58c21096b033a97"
+    },
+    {
+      "id": "emsy-3010-793e9d4d",
+      "code": "3010",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/10545cefda2527d4aafa04814b2b5008_fit.jpg",
+      "sha256": "836be056a9af9703624a0cde66e066fb59174806891f70f3ee981973ec727c1e"
+    },
+    {
+      "id": "emsy-3011-d874ab91",
+      "code": "3011",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/76cffacd98c6a6e4eea9e3fce07724e6_fit.jpg",
+      "sha256": "3a03b525d2650155bd2912e16307a2a6d95ee24a1ae101bfbf513369f4907acc"
+    },
+    {
+      "id": "emsy-3020-1623be1a",
+      "code": "3020",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/551dda6b956f813ea33fac63e6384d17_fit.jpg",
+      "sha256": "4b090fb99114d52b022fd248b3a61266542e5a4f1bbb1935478c5d3f1efae69f"
+    },
+    {
+      "id": "emsy-3151-a9292229",
+      "code": "3151",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6498e790ee9e4f9ce679d6c6b738a1c7_fit.jpg",
+      "sha256": "c9e88eaedf4e5de20b8c2fe41178f2a8cfa69685aaccb0d6624a28e6f0efa375"
+    },
+    {
+      "id": "emsy-3152-0f005165",
+      "code": "3152",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/4b35a45d3b669a458b4897356883dd40_fit.jpg",
+      "sha256": "2acd7fb3c10e858a249bd1e47b6e60b6d5da472e0eccf3530af4041eca748c9d"
+    },
+    {
+      "id": "emsy-3153-f7aa8740",
+      "code": "3153",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/fd898f57f6fe312ddf89935a659343fd_fit.jpg",
+      "sha256": "0423e2674c270583072fd881a920c9283fcb1d7d771f79d6ea97cd09ce15911c"
+    },
+    {
+      "id": "emsy-3154-a0e4e3d8",
+      "code": "3154",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/058e1cad0324155642811700ad1db5b3_fit.jpg",
+      "sha256": "a785910691f2b728c0dc38f204e134117815c26c286bb1ceb4e7ca1f770f1d72"
+    },
+    {
+      "id": "emsy-3155-afbf5db8",
+      "code": "3155",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/de7e5f797cfe5621a8716d1d80e0e20d_fit.jpg",
+      "sha256": "ea1d2ea8668d4579277240ec98d5a58b75d84e205d6267f547acc2db8ad392ff"
+    },
+    {
+      "id": "emsy-3156-c103543e",
+      "code": "3156",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/18c56c5bf2bbc1117acc8db52fd95456_fit.jpg",
+      "sha256": "08f57892b459c6cf716917f035f31131c9eb4fe461672c6b6417e2b186e286d8"
+    },
+    {
+      "id": "emsy-3157-b6097ffb",
+      "code": "3157",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/2db035627eeb9885e4d55f4665754e46_fit.jpg",
+      "sha256": "1ee7ef4ea6bafdeffd823b662d1b79ea4acec242161370a1d9b82549560f4573"
+    },
+    {
+      "id": "emsy-3158-143aa8bc",
+      "code": "3158",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6b2c38e526fc678ea139538233d50d4d_fit.jpg",
+      "sha256": "d7c5d538b272384aa3e00ab70fe4a6ef3b1c21effc5ab1e787cb78746fbfe070"
+    },
+    {
+      "id": "emsy-3159-34277cf9",
+      "code": "3159",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/2c3c3a9a9b13c0c83217adf5d1737aeb_fit.jpg",
+      "sha256": "b957b4eaedb9c435bb980e8cd2b47451fb28b7292d4ebd88cef3467076631a58"
+    },
+    {
+      "id": "emsy-3160-4d977a27",
+      "code": "3160",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/548d80d91591ffd4ed1640ac278baa07_fit.jpg",
+      "sha256": "e41f2cf6e2565542df7ab5d97297bcff29cb76e0f6db39055409565a08acd515"
+    },
+    {
+      "id": "emsy-3161-1490b9d4",
+      "code": "3161",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0c9bf3292d5ccdb568d7702390d88a54_fit.jpg",
+      "sha256": "40abba82403756ed656137ddb8aa8c1086474137df9f32d773ea393b82dfbc9c"
+    },
+    {
+      "id": "emsy-3162-1873df16",
+      "code": "3162",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/ed277da5d00851d91d49218999fe3a4c_fit.jpg",
+      "sha256": "7d0e2429d47dc808644539c19d3f96d3225b04f80ff617c3e9f6553946ad2fea"
+    },
+    {
+      "id": "emsy-3163-49ed54a8",
+      "code": "3163",
+      "series": "3000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/6825f183354b1b89c2abaf1f4715bfbc_fit.jpg",
+      "sha256": "a5879bbf51c0199c0d2e11b99f681d9bfe200081324f23d998f64b757f543695"
+    },
+    {
+      "id": "emsy-4001-394f8840",
+      "code": "4001",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/750da0d06adc8fbba58daeec1c540422_fit.jpg",
+      "sha256": "7d1e9111831ec8f76c4b88b1e692386c2f492dd5bc6565e541af37f90a59c299"
+    },
+    {
+      "id": "emsy-4002-11d74ee4",
+      "code": "4002",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/33687a763dc2f86db6fa10f63bf89a4a_fit.jpg",
+      "sha256": "660bcf20214a2ac620cb532235e1a1ae4525a7c05dcc0e1b036d65787039ab5c"
+    },
+    {
+      "id": "emsy-4003-e467a3fa",
+      "code": "4003",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/a918f695524711fb4652907363b2dbd0_fit.jpg",
+      "sha256": "50113ffc211519cafef19f7d213838d8ca2ab02fa2f1f55ccef55080d0b2141d"
+    },
+    {
+      "id": "emsy-4004-49a73d5a",
+      "code": "4004",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/4efd8d73487d774520a94bbd000e8b9b_fit.jpg",
+      "sha256": "6698c9446e61164f365ae0b251aa252c488d951ef7b811089543f072713b0ca9"
+    },
+    {
+      "id": "emsy-4040-2b3179fe",
+      "code": "4040",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/39030191b6799d9410013242268f5210_fit.jpg",
+      "sha256": "7986fd6fb601174d2dd4f7a8f1f9b4b11baa192ce18e799e3f8238e6431852bd"
+    },
+    {
+      "id": "emsy-4041-2a2a0c38",
+      "code": "4041",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/345990622cdbc51d67fac32ea8c19361_fit.jpg",
+      "sha256": "056bdeb6b250b9d88e9fa653ceb9ca67d55d27c6fd18aacc9452c0709d9c5b7d"
+    },
+    {
+      "id": "emsy-4501-58f060d2",
+      "code": "4501",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/8a88af429c63213a4a86feb9aa0ffa4c_fit.jpg",
+      "sha256": "dedbfdca6ae96a299c01f1351f49bdbcc40ed0966b014883fc631b82f7ca5294"
+    },
+    {
+      "id": "emsy-44502-606e04f4",
+      "code": "44502",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/99ac9c333a9d10fe8e2fb2c33d2ba8ed_fit.jpg",
+      "sha256": "f45928af4e26d12398f967bbef743c802b73b2d7f1592ffaea1bb8e4c1293bc9"
+    },
+    {
+      "id": "emsy-4503-7a493538",
+      "code": "4503",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/42b402fa36b5d14fefc4c8e0a407ad6e_fit.jpg",
+      "sha256": "5723cd21445f6973245988e1d68e0b918421927fe83b78ad9121c5f35d7e7f7f"
+    },
+    {
+      "id": "emsy-4504-eab674ff",
+      "code": "4504",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/37e407b7f0faade643ea42212a984069_fit.jpg",
+      "sha256": "d58a272d6350eace59112216fe25fd683b179c721f7358aa4bef15d70fd6ab95"
+    },
+    {
+      "id": "emsy-4504-boy-ce8a4c64",
+      "code": "4504 BOY",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/0d5b0362d4233c18d1988d0711bc3022_fit.jpg",
+      "sha256": "b4f8ebc7872906f83da3a72c94baaefe7f8ca8f82e68d49c9ce5a7378a45a279"
+    },
+    {
+      "id": "emsy-4505-boy-f88af8df",
+      "code": "4505 BOY",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/c996095ecdcc5aac4dfafb990eef5dda_fit.jpg",
+      "sha256": "3a3d51056bb396eb4c9823f97e6943995062e0edcfc632622148c70abeed85a0"
+    },
+    {
+      "id": "emsy-4505-boy-2c442f93",
+      "code": "4505 BOY",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/8d9ffa70ea4bdcca9be83844f702f0cb_fit.jpg",
+      "sha256": "43640cfe85627ffb716015ed9973a83cbd2c65483e871005125ef417eb274bad"
+    },
+    {
+      "id": "emsy-4506-244c554e",
+      "code": "4506",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/4415f4aa40b76805d60e87273549596f_fit.jpg",
+      "sha256": "dca4bfc9c093e04f21cf75b9a30ad4ed2813bd2bf0a0faf3743cef8b05c8781f"
+    },
+    {
+      "id": "emsy-4507-41133d08",
+      "code": "4507",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/1daae421d6952631777ac370a0ede5ad_fit.jpg",
+      "sha256": "62648030de8076a0f80246b3651cee15e6abe6e9bbe7b826b07c063508593b60"
+    },
+    {
+      "id": "emsy-4508-d71af6f1",
+      "code": "4508",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/33a90bc464dc000c11fb2e08ca32c877_fit.jpg",
+      "sha256": "dea9d0406cd0156d3e24f8519c0931f8c6f9e3f7ce762d77c8e807ee1497c5e4"
+    },
+    {
+      "id": "emsy-4509-76815fa1",
+      "code": "4509",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/d72af0da12c1726e238324834879bde7_fit.jpg",
+      "sha256": "5c1344fafc0666921ec247c24db8eb387e8710bf327bdb733be279aeae54eb93"
+    },
+    {
+      "id": "emsy-4510-boy-04774607",
+      "code": "4510 BOY",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/839a4dd3416e57f60884ddcd58fad7ca_fit.jpg",
+      "sha256": "17596a8dbbc205bafa61980f03f16b23b072d51ac6ee3d2067282a955eb0fdf5"
+    },
+    {
+      "id": "emsy-4510-d01f4a7e",
+      "code": "4510",
+      "series": "4000",
+      "source": "https://www.emsykapak.com.tr/gallery_gen/ca3a05829fb3a8f63cadd6da57deae28_fit.jpg",
+      "sha256": "e9aa2ff639ce5cfa69f9f5e40a8c4912b1ff1bbcd78e882f0db2ce408f73669d"
+    }
+  ]
+}

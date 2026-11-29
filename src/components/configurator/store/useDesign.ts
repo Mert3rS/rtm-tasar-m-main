@@ -3,8 +3,16 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { configSchema, defaultConfig, decode, encode, type Config } from '@/lib/configurator/config'
 import { onConsentChange, safeStorage } from '@/lib/consent/storage'
 import { applyBathroomPreset } from '@/lib/configurator/bathroom'
+import { applyReferenceKitchen } from '@/lib/configurator/kitchenReference'
+import { fitRoomToDesign } from '@/lib/configurator/roomFit'
 
 const DESIGN_KEY = 'rtm-design-v2'
+
+function startingDesign() {
+  const value = defaultConfig('mutfak')
+  applyReferenceKitchen(value)
+  return value
+}
 
 type History = { past: Config[]; present: Config; future: Config[] }
 type Action =
@@ -26,22 +34,30 @@ function reducer(s: History, a: Action): History {
   return s
 }
 export function useDesign() {
-  const [history, dispatch] = useReducer(reducer, {
+  const [history, dispatch] = useReducer(reducer, null, () => ({
     past: [],
-    present: defaultConfig(),
+    present: startingDesign(),
     future: [],
-  })
+  }))
   const [ready, setReady] = useState(false)
   const [resumed, setResumed] = useState(false)
   const [message, setMessage] = useState('')
   const saveTimer = useRef(0)
+  const appliedHash = useRef<string | null>(null)
   const persist = useCallback((value: Config) => {
-    window.history.replaceState(null, '', `#c=${encode(value)}`)
+    // A queued save must not overwrite a new share link before hashchange restores it.
+    if (window.location.hash !== appliedHash.current) return
+    const hash = `#c=${encode(value)}`
+    window.history.replaceState(null, '', hash)
+    appliedHash.current = hash
     if (safeStorage.set(DESIGN_KEY, JSON.stringify(value), 'functional') === 'unavailable')
       setMessage('Tarayıcı kaydı kullanılamıyor. Bağlantıyı kopyalayarak tasarımınızı saklayın.')
   }, [])
   useEffect(() => {
     function restore() {
+      clearTimeout(saveTimer.current)
+      appliedHash.current = window.location.hash
+      setMessage('')
       try {
         if (window.location.hash) {
           dispatch({ type: 'restore', value: decode(window.location.hash) })
@@ -54,7 +70,7 @@ export function useDesign() {
           setResumed(true)
         }
       } catch {
-        dispatch({ type: 'restore', value: defaultConfig() })
+        dispatch({ type: 'restore', value: startingDesign() })
         setMessage('Kayıtlı tasarım okunamadı. Varsayılan tasarım açıldı.')
       } finally {
         setReady(true)
@@ -82,13 +98,27 @@ export function useDesign() {
       try {
         const c = structuredClone(history.present)
         recipe(c)
+        fitRoomToDesign(c, history.present)
         dispatch({ type: 'edit', value: configSchema.parse(c) })
+        const before = history.present.studio
+        if (
+          c.studio &&
+          before &&
+          (c.studio.width > before.width ||
+            c.studio.depth > before.depth ||
+            c.studio.height > before.height)
+        )
+          setMessage(
+            `Mekân ölçüsü ${c.studio.width} × ${c.studio.depth} × ${c.studio.height} cm olarak güncellendi.`,
+          )
+        return true
       } catch (error) {
         setMessage(
           error instanceof Error && !('issues' in error)
             ? error.message
             : 'Bu ölçü uygulanamadı. Bölme ve gözlerin minimum ölçülerini kontrol edin.',
         )
+        return false
       }
     },
     [history.present],
@@ -105,13 +135,20 @@ export function useDesign() {
     resumed,
     message,
     setMessage,
-    undo: useCallback(() => dispatch({ type: 'undo' }), []),
-    redo: useCallback(() => dispatch({ type: 'redo' }), []),
+    undo: useCallback(() => {
+      setMessage('')
+      dispatch({ type: 'undo' })
+    }, []),
+    redo: useCallback(() => {
+      setMessage('')
+      dispatch({ type: 'redo' })
+    }, []),
     canUndo: history.past.length > 0,
     canRedo: history.future.length > 0,
-    reset: (m: Config['m'] = 'ozel') => {
+    reset: (m: Config['m'] = 'mutfak') => {
       const value = defaultConfig(m)
       if (m === 'banyo') applyBathroomPreset(value, 'reference')
+      if (m === 'mutfak') applyReferenceKitchen(value)
       dispatch({ type: 'edit', value: configSchema.parse(value) })
       setResumed(false)
     },

@@ -1,0 +1,162 @@
+.rtm-coordinate-picker {
+  width: 100%;
+  margin: 0 0 24px;
+  overflow: hidden;
+  border: 1px solid var(--rtm-admin-line);
+  border-radius: 16px;
+  background: var(--rtm-admin-surface);
+  color: var(--rtm-admin-text);
+  box-shadow: var(--rtm-admin-shadow-soft);
+}
+
+.rtm-coordinate-picker__header,
+.rtm-coordinate-picker__footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+}
+
+.rtm-coordinate-picker__header h3,
+.rtm-coordinate-picker__header p,
+.rtm-coordinate-picker__footer p {
+  margin: 0;
+}
+
+.rtm-coordinate-picker__header h3 {
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.rtm-coordinate-picker__header p,
+.rtm-coordinate-picker__footer p {
+  max-width: 680px;
+  margin-top: 6px;
+  color: var(--rtm-admin-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.rtm-coordinate-picker__eyebrow {
+  color: var(--rtm-admin-accent-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.rtm-coordinate-picker__coordinates {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 3px;
+  padding: 9px 12px;
+  border: 1px solid var(--rtm-admin-line);
+  border-radius: 10px;
+  background: var(--rtm-admin-surface-muted);
+  color: var(--rtm-admin-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.rtm-coordinate-globe {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 42vw, 500px);
+  overflow: hidden;
+  border-block: 1px solid var(--rtm-admin-line);
+  background:
+    radial-gradient(circle at 50% 48%, rgb(151 203 255 / 22%), transparent 58%),
+    #071522;
+}
+
+.rtm-coordinate-globe canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+.rtm-coordinate-globe__marker {
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 38px;
+  place-items: center;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  filter: drop-shadow(0 7px 10px rgb(0 0 0 / 35%));
+}
+
+.rtm-coordinate-globe__marker::before {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 5px;
+  background: #f07827;
+  content: '';
+  transform: rotate(-45deg);
+}
+
+.rtm-coordinate-globe__marker span {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.rtm-coordinate-globe__hint {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  padding: 9px 12px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 10px;
+  background: rgb(7 21 34 / 76%);
+  color: #f7fbff;
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+}
+
+.rtm-coordinate-picker__footer {
+  align-items: center;
+}
+
+.rtm-coordinate-picker__footer button {
+  min-height: 42px;
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  border: 1px solid var(--rtm-admin-line);
+  border-radius: 9px;
+  background: var(--rtm-admin-surface-muted);
+  color: var(--rtm-admin-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rtm-coordinate-picker__footer button:hover,
+.rtm-coordinate-picker__footer button:focus-visible {
+  border-color: var(--rtm-admin-accent-strong);
+  outline: 2px solid transparent;
+}
+
+@media (max-width: 700px) {
+  .rtm-coordinate-picker__header,
+  .rtm-coordinate-picker__footer {
+    flex-direction: column;
+  }
+
+  .rtm-coordinate-picker__coordinates,
+  .rtm-coordinate-picker__footer button {
+    width: 100%;
+  }
+
+  .rtm-coordinate-globe {
+    height: 340px;
+  }
+}

@@ -16,7 +16,7 @@ export async function ServicesSection({ copy }: { copy: HomepageCopy }) {
       <div className="site-shell">
         <EditableRegion as="div" className="workshop-section-heading services-heading" data-rtm-edit="site-settings" data-rtm-field="homepage__servicesHeading" data-rtm-label="Çalışma alanları başlığı">
           <div>
-            <p className="eyebrow">03 / ÇALIŞMA ALANLARI</p>
+            <p className="eyebrow">04 / ÇALIŞMA ALANLARI</p>
             <h2 id="services-heading">
               <TextAnimate
                 animation="slideUp"

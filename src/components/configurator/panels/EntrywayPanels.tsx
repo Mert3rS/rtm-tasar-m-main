@@ -1,11 +1,9 @@
 'use client'
 
-import { baseHeight, palette, redistribute, resize, type Options } from '@/lib/configurator/config'
+import { baseHeight, redistribute, resize, type Options } from '@/lib/configurator/config'
 import {
   applyEntrywayPreset,
-  applyEntrywayStyle,
   assertEntrywayFits,
-  entrywayStyles,
   entrywayUnits,
   setEntrywayCount,
   setEntrywayLayout,
@@ -427,44 +425,12 @@ export function EntrywayInteriorPanel(props: PanelProps) {
     </>
   )
 }
-export function EntrywayStylePanel(props: PanelProps & { onApply?: () => void }) {
-  const { config: c, edit, onApply } = props,
+export function EntrywayStylePanel(props: PanelProps) {
+  const { config: c, edit } = props,
     entry = c.entryway
   if (!entry) return null
   return (
     <>
-      <FieldGroup title="Hazır vestiyer kombinasyonları">
-        <div className="dc-kitchen-styles">
-          {entrywayStyles.map((style) => (
-            <button
-              type="button"
-              key={style.id}
-              aria-pressed={
-                c.o.renk === style.options.renk &&
-                c.o.kulp === style.options.kulp &&
-                c.o.iki === style.options.iki
-              }
-              onClick={() => {
-                edit((draft) => applyEntrywayStyle(draft, style.id))
-                onApply?.()
-              }}
-            >
-              <span className="dc-kitchen-style-swatches" aria-hidden="true">
-                <i style={{ background: palette[style.options.renk ?? 'fildisi'].hex }} />
-                <i
-                  style={{
-                    background: palette[style.options.renk2 ?? style.options.renk ?? 'fildisi'].hex,
-                  }}
-                />
-              </span>
-              <span>
-                <strong>{style.name}</strong>
-                <small>{style.detail}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-      </FieldGroup>
       <FieldGroup title="Bölme bazında kapak seçimi">
         <EntrywayBayPicker {...props} />
         <EntrywayFrontFields {...props} />

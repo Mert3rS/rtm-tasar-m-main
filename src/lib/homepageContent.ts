@@ -4,8 +4,8 @@ export const HOMEPAGE_DEFAULTS = {
   heroHeading:
     'Bir mekânın hissini değiştiren detaylar. Özgün formlar, doğal dokular ve hayatına yer açan tasarımlar.',
   heroButton: 'Projeleri keşfet',
-  ctaHeading: 'Hayalinizdeki tasarımı',
-  ctaEmphasis: 'birlikte hayata geçirelim.',
+  ctaHeading: 'Hayalinizdeki Fikri',
+  ctaEmphasis: 'tasarlayın.',
   ctaDescription: 'Fikrinizi paylaşın; mekânınız için doğru tasarım yönünü birlikte kuralım.',
   atlasHeading: 'Öne çıkan',
   atlasEmphasis: 'tasarımlarımız.',
@@ -42,12 +42,14 @@ export const HOMEPAGE_SECTIONS: Array<{
     ],
   },
   {
-    label: '02 · Animasyon kapanışı ve iletişim çağrısı',
-    description: 'Başlığın iki satırı hem animasyonun kapanışında hem hemen altındaki iletişim kartında kullanılır. Açıklama yalnızca iletişim kartında görünür.',
+    label: '02 · Dijital tasarım atölyesi tanıtımı',
+    description:
+      'Ana sayfada açılıştan sonra yer alan atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.',
     fields: [
-      { name: 'ctaHeading', label: 'Başlığın ilk satırı' },
-      { name: 'ctaEmphasis', label: 'Başlığın vurgulu satırı' },
-      { name: 'ctaDescription', label: 'Düğmelerin üzerindeki açıklama', multiline: true },
+      { name: 'studioHeading', label: 'Başlığın ilk satırı' },
+      { name: 'studioEmphasis', label: 'Başlığın vurgulu satırı' },
+      { name: 'studioDescription', label: 'Atölye tanıtım açıklaması', multiline: true },
+      { name: 'studioButton', label: 'Atölyeyi açan düğmenin metni' },
     ],
   },
   {
@@ -81,14 +83,13 @@ export const HOMEPAGE_SECTIONS: Array<{
     ],
   },
   {
-    label: '06 · Dijital tasarım atölyesi tanıtımı',
+    label: '06 · Animasyon kapanışı ve iletişim çağrısı',
     description:
-      'Ana sayfanın alt kısmındaki atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.',
+      'Başlığın iki satırı hem animasyonun kapanışında hem ana sayfanın sonundaki iletişim kartında kullanılır. Açıklama yalnızca iletişim kartında görünür.',
     fields: [
-      { name: 'studioHeading', label: 'Başlığın ilk satırı' },
-      { name: 'studioEmphasis', label: 'Başlığın vurgulu satırı' },
-      { name: 'studioDescription', label: 'Atölye tanıtım açıklaması', multiline: true },
-      { name: 'studioButton', label: 'Atölyeyi açan düğmenin metni' },
+      { name: 'ctaHeading', label: 'Başlığın ilk satırı' },
+      { name: 'ctaEmphasis', label: 'Başlığın vurgulu satırı' },
+      { name: 'ctaDescription', label: 'Düğmelerin üzerindeki açıklama', multiline: true },
     ],
   },
 ]

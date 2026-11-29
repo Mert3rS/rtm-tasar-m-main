@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { ArrayField, RowField } from 'payload'
 import { managedMediaUrl, uploadLimitBytes, validPanorama } from '@/lib/panoramaValidation'
+import { ShowroomScenes } from '@/collections/ShowroomScenes'
+import { hotspotRowState } from '@/lib/hotspotEditor'
 
 afterEach(() => vi.unstubAllEnvs())
 describe('Panorama boundaries', () => {
@@ -55,6 +58,33 @@ describe('Panorama boundaries', () => {
     for (const path of ['sunum-lebombo.jpg', 'panoramas/room%20one.webp']) {
       const url = `https://1qldjncltmptxwup.public.blob.vercel-storage.com/${path}`
       expect(managedMediaUrl(url)).toBe(url)
+    }
+  })
+  it('creates visual-editor rows with automatic coordinates and hides numeric coordinate inputs', () => {
+    const scenePoint = hotspotRowState('scene', -5.125, 24.75)
+    expect(scenePoint.label?.value).toBe('Yeni sahne geçişi')
+    expect(scenePoint.type?.value).toBe('scene')
+    expect(scenePoint.pitch?.value).toBe(-5.125)
+    expect(scenePoint.yaw?.value).toBe(24.75)
+
+    const editor = ShowroomScenes.fields.find(
+      (field) => field.type === 'ui' && field.name === 'hotspotPanoramaEditor',
+    )
+    const hotspots = ShowroomScenes.fields.find(
+      (field): field is ArrayField =>
+        'name' in field && field.name === 'hotspots' && field.type === 'array',
+    )
+    const coordinateRow = hotspots?.fields.find(
+      (field): field is RowField => field.type === 'row',
+    )
+    const coordinates = coordinateRow?.fields || []
+
+    expect(editor).toBeDefined()
+    for (const name of ['yaw', 'pitch']) {
+      const coordinate = coordinates.find((field) => 'name' in field && field.name === name)
+      expect(coordinate && 'admin' in coordinate ? coordinate.admin?.components?.Field : undefined).toBe(
+        '/components/admin/HotspotPanoramaEditor#HiddenHotspotCoordinate',
+      )
     }
   })
 })

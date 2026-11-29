@@ -5,6 +5,7 @@ import { connection } from 'next/server'
 import type { City, Country } from '@/payload-types'
 import type { GlobeCity, GlobeProject } from '@/types/globe'
 import type { ProjectCardData } from '@/types/portfolio'
+import { resolveGlobeCoordinates } from './globeCoordinates'
 import {
   getPublicPayload,
   isPopulated,
@@ -16,7 +17,14 @@ import {
   PROJECT_ORDER,
 } from './projectData'
 
-type CityGroup = { city: City; country: Country; projects: GlobeProject[] }
+type CityGroup = {
+  city: City
+  country: Country
+  id: string
+  lat: number
+  lng: number
+  projects: GlobeProject[]
+}
 
 export const getHomepageData = cache(
   async (): Promise<{
@@ -38,20 +46,21 @@ export const getHomepageData = cache(
         sort: PROJECT_ORDER,
         where: publishedProjects,
       })
-      const cityGroups = new Map<number, CityGroup>()
+      const cityGroups = new Map<string, CityGroup>()
       for (const project of result.docs) {
         if (!isPopulated(project.city)) continue
         const city = project.city
         if (!isPopulated(city.country)) continue
-        if (!Number.isFinite(city.latitude) || !Number.isFinite(city.longitude)) continue
-        if (
-          city.latitude < -90 ||
-          city.latitude > 90 ||
-          city.longitude < -180 ||
-          city.longitude > 180
-        )
-          continue
-        const existing = cityGroups.get(city.id)
+        const coordinates = resolveGlobeCoordinates({
+          cityLatitude: city.latitude,
+          cityLongitude: city.longitude,
+          projectLatitude: project.globeLatitude,
+          projectLongitude: project.globeLongitude,
+        })
+        if (!coordinates) continue
+        const locationId =
+          coordinates.source === 'project' ? `project-${project.id}` : `city-${city.id}`
+        const existing = cityGroups.get(locationId)
         const card = projectCard(project)
         const globeProject: GlobeProject = {
           id: card.id,
@@ -61,18 +70,26 @@ export const getHomepageData = cache(
           coverImage: card.coverImage,
         }
         if (existing) existing.projects.push(globeProject)
-        else cityGroups.set(city.id, { city, country: city.country, projects: [globeProject] })
+        else
+          cityGroups.set(locationId, {
+            city,
+            country: city.country,
+            id: locationId,
+            lat: coordinates.lat,
+            lng: coordinates.lng,
+            projects: [globeProject],
+          })
       }
       const cities = Array.from(cityGroups.values())
-        .map(({ city, country, projects }) => ({
-          id: String(city.id),
+        .map(({ city, country, id, lat, lng, projects }) => ({
+          id,
           name: city.name,
           slug: city.slug,
           countryName: country.name,
           countrySlug: country.slug,
           countryCode: country.code.toUpperCase(),
-          lat: city.latitude,
-          lng: city.longitude,
+          lat,
+          lng,
           projectCount: projects.length,
           projects,
         }))

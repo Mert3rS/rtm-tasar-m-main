@@ -36,13 +36,13 @@ export default async function HomePage({
           copy={copy}
           original={query.hero === 'original'}
         />
-        <ClosingSection copy={copy} />
+        <DesignStudioTeaser copy={copy} />
         <FeaturedAtlas cities={cities} projects={featuredPhotos} copy={copy} />
         <FeaturedProjects projects={featuredPhotos} copy={copy} />
         <InterestCards variant="home" />
         <ServicesSection copy={copy} />
         <ModelPreview copy={copy} />
-        <DesignStudioTeaser copy={copy} />
+        <ClosingSection copy={copy} />
       </main>
       <SiteFooter />
     </>

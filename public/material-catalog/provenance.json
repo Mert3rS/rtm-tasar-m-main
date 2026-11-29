@@ -1,0 +1,13 @@
+{
+  "source": "https://mekanprova.com/",
+  "retrieved": "2026-11-28T16:39:22.960Z",
+  "authorization": "User confirmed permission on 2026-11-28.",
+  "counts": {
+    "ceramic": 327,
+    "cabinet": 68,
+    "toilet": 3,
+    "front": 7,
+    "countertop": 44,
+    "module": 42
+  }
+}

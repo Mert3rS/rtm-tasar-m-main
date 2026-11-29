@@ -109,6 +109,15 @@ export const ShowroomScenes: CollectionConfig = {
       ],
     },
     {
+      name: 'hotspotPanoramaEditor',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '/components/admin/HotspotPanoramaEditor#HotspotPanoramaEditor',
+        },
+      },
+    },
+    {
       name: 'hotspots',
       type: 'array',
       maxRows: 40,
@@ -142,6 +151,11 @@ export const ShowroomScenes: CollectionConfig = {
               min: -180,
               max: 180,
               label: 'Yatay açı (yaw)',
+              admin: {
+                components: {
+                  Field: '/components/admin/HotspotPanoramaEditor#HiddenHotspotCoordinate',
+                },
+              },
             },
             {
               name: 'pitch',
@@ -150,6 +164,11 @@ export const ShowroomScenes: CollectionConfig = {
               min: -90,
               max: 90,
               label: 'Dikey açı (pitch)',
+              admin: {
+                components: {
+                  Field: '/components/admin/HotspotPanoramaEditor#HiddenHotspotCoordinate',
+                },
+              },
             },
           ],
         },

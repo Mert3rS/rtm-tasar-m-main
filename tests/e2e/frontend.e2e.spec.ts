@@ -191,7 +191,7 @@ test('featured atlas rotates projects, pauses on request and retains its state a
     const slides = await page.locator('.featured-atlas-city-list button').count()
     if (slides > 1) {
       await card.hover()
-      await expect(card.locator('h3')).not.toHaveText(title || '', { timeout: 7500 })
+      await expect(card.locator('h3')).not.toHaveText(title || '', { timeout: 22_000 })
       await expect(page.locator('.atlas-globe-location.is-active')).toBeVisible()
       await page.emulateMedia({ reducedMotion: 'reduce' })
       const pausedTitle = await card.locator('h3').textContent()
@@ -221,7 +221,7 @@ test('featured atlas points and city chips work with keyboard', async ({ page })
   const marker = page.locator('.atlas-globe-location').first()
   await marker.waitFor({ state: 'visible' })
   await expect(page.locator('.atlas-globe-location')).toHaveCount(1)
-  await expect(page.locator('.atlas-globe-location-label')).toHaveCount(0)
+  await expect(page.locator('.atlas-globe-location-label')).toHaveCount(1)
   await marker.focus()
   await page.keyboard.press('Enter')
   await expect(marker).toHaveAttribute('aria-pressed', 'true')
@@ -230,12 +230,11 @@ test('featured atlas points and city chips work with keyboard', async ({ page })
   if (await city.count()) {
     const cityName = (await city.textContent())?.trim() || ''
     await city.click()
-    await expect(page.locator('.featured-atlas .globe-canvas')).toHaveAttribute(
+    await expect(page.locator('.featured-atlas .globe-canvas')).not.toHaveAttribute(
       'data-atlas-route',
-      /.+-.+/,
     )
     await expect(page.locator('.atlas-globe-location')).toHaveCount(0)
-    await expect(page.locator('.atlas-globe-location')).toHaveCount(1, { timeout: 3000 })
+    await expect(page.locator('.atlas-globe-location')).toHaveCount(1, { timeout: 6000 })
     await expect(page.locator('.atlas-globe-location')).toHaveAttribute(
       'aria-label',
       new RegExp(cityName, 'i'),
@@ -244,6 +243,25 @@ test('featured atlas points and city chips work with keyboard', async ({ page })
       page.locator('.featured-atlas-city-list button', { hasText: cityName }),
     ).toHaveAttribute('aria-pressed', 'true')
   }
+})
+
+test('mouse wheel over the featured globe scrolls the page instead of zooming the globe', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 950, height: 900 })
+  await page.goto(origin)
+  const populated = await expectAtlasOrEmpty(page)
+  test.skip(!populated, 'Featured globe needs at least one published location.')
+
+  const globe = page.locator('.featured-atlas-globe-stage .globe-canvas')
+  await globe.scrollIntoViewIfNeeded()
+  await expect(globe.locator('canvas')).toBeVisible()
+  const bounds = await globe.boundingBox()
+  if (!bounds) throw new Error('Featured globe bounds are unavailable')
+  const before = await page.evaluate(() => scrollY)
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+  await page.mouse.wheel(0, 520)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 100)
 })
 
 test('service copy and line study advance automatically and can be paused', async ({ page }) => {

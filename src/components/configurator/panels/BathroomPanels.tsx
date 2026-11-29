@@ -1,13 +1,11 @@
 'use client'
 
-import { baseHeight, palette, redistribute, resize, type Options } from '@/lib/configurator/config'
+import { baseHeight, redistribute, resize, type Options } from '@/lib/configurator/config'
 import {
   applyBathroomPreset,
-  applyBathroomStyle,
   assertBathroomFits,
   basinNames,
   bathroomGeometry,
-  bathroomStyles,
   bathroomSideOptions,
   normalizeBathroomSelection,
   setBathroomCount,
@@ -499,43 +497,10 @@ export function BathroomInteriorPanel(props: PanelProps) {
 export function BathroomStylePanel({
   config: c,
   edit,
-  onApply,
-}: PanelProps & { onApply?: () => void }) {
+}: PanelProps) {
   if (!c.bathroom) return null
   return (
     <>
-      <FieldGroup title="Hazır banyo kombinasyonları">
-        <div className="dc-kitchen-styles">
-          {bathroomStyles.map((style) => (
-            <button
-              type="button"
-              key={style.id}
-              aria-pressed={
-                c.o.renk === style.options.renk &&
-                c.o.kulp === style.options.kulp &&
-                c.o.km === style.options.km
-              }
-              onClick={() => {
-                edit((draft) => applyBathroomStyle(draft, style.id))
-                onApply?.()
-              }}
-            >
-              <span className="dc-kitchen-style-swatches" aria-hidden="true">
-                <i style={{ background: palette[style.options.renk ?? 'beyaz'].hex }} />
-                <i style={{ background: palette[style.options.renk2 ?? 'fildisi'].hex }} />
-              </span>
-              <span>
-                <strong>{style.name}</strong>
-                <small>{style.detail}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-        <p className="dc-hint">
-          Renk ve malzemeler görsel önizlemedir; ıslak hacme uygun yüzey ve kenar uygulaması üretim
-          öncesinde belirlenir.
-        </p>
-      </FieldGroup>
       {c.bathroom.upper.t.includes('glass') ? (
         <FieldGroup title="Camlı üst dolap detayları">
           <SelectField

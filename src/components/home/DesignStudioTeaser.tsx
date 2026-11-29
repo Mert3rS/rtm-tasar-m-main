@@ -14,7 +14,7 @@ export function DesignStudioTeaser({ copy }: { copy: HomepageCopy }) {
     >
       <div className="site-shell design-studio-teaser-grid">
         <EditableRegion as="div" className="design-studio-teaser-copy" data-rtm-edit="site-settings" data-rtm-field="homepage__studioHeading" data-rtm-label="Atölye tanıtım metinleri">
-          <p className="eyebrow">05 / DİJİTAL TASARIM ATÖLYESİ</p>
+          <p className="eyebrow">01 / DİJİTAL TASARIM ATÖLYESİ</p>
           <h2 id="design-studio-teaser-heading">
             <TextAnimate animation="slideUp" as="span" by="word" duration={0.56}>
               {copy.studioHeading}

@@ -13,7 +13,7 @@ export async function ModelPreview({ copy }: { copy: HomepageCopy }) {
       <div className="site-shell">
         <EditableRegion as="div" className="section-heading" data-rtm-edit="site-settings" data-rtm-field="homepage__modelsHeading" data-rtm-label="Tasarım koleksiyonu başlığı">
           <div>
-            <p className="eyebrow">04 / TASARIM KOLEKSİYONU</p>
+            <p className="eyebrow">05 / TASARIM KOLEKSİYONU</p>
             <h2 id="models-preview-heading">
               <TextAnimate animation="slideUp" as="span" by="word" duration={0.55}>
                 {copy.modelsHeading}

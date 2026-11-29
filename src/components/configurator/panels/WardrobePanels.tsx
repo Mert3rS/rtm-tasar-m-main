@@ -1,9 +1,8 @@
 'use client'
 
-import { baseHeight, palette, redistribute, resize, type Options } from '@/lib/configurator/config'
+import { baseHeight, redistribute, resize, type Options } from '@/lib/configurator/config'
 import {
   applyWardrobePreset,
-  applyWardrobeStyle,
   assertWardrobeFits,
   setSlidingCount,
   setWardrobeCount,
@@ -12,7 +11,6 @@ import {
   setWardrobeSystem,
   setWardrobeWidth,
   wardrobeMainHeight,
-  wardrobeStyles,
 } from '@/lib/configurator/wardrobe'
 import {
   wardrobeDoorNames,
@@ -354,44 +352,12 @@ export function WardrobeInteriorPanel(props: PanelProps) {
     </>
   )
 }
-export function WardrobeStylePanel(props: PanelProps & { onApply?: () => void }) {
-  const { config: c, edit, onApply } = props,
+export function WardrobeStylePanel(props: PanelProps) {
+  const { config: c, edit } = props,
     wd = c.wardrobe
   if (!wd) return null
   return (
     <>
-      <FieldGroup title="Hazır gardırop kombinasyonları">
-        <div className="dc-kitchen-styles">
-          {wardrobeStyles.map((style) => (
-            <button
-              type="button"
-              key={style.id}
-              aria-pressed={
-                c.o.renk === style.options.renk &&
-                c.o.kulp === style.options.kulp &&
-                c.o.iki === style.options.iki
-              }
-              onClick={() => {
-                edit((draft) => applyWardrobeStyle(draft, style.id))
-                onApply?.()
-              }}
-            >
-              <span className="dc-kitchen-style-swatches" aria-hidden="true">
-                <i style={{ background: palette[style.options.renk ?? 'fildisi'].hex }} />
-                <i
-                  style={{
-                    background: palette[style.options.renk2 ?? style.options.renk ?? 'fildisi'].hex,
-                  }}
-                />
-              </span>
-              <span>
-                <strong>{style.name}</strong>
-                <small>{style.detail}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-      </FieldGroup>
       <FieldGroup title="Kapak sistemi">
         <div className="dc-kitchen-row-tabs" role="group" aria-label="Gardırop kapak sistemi">
           {(['mentese', 'surgulu'] as const).map((system) => (

@@ -109,11 +109,24 @@ function WardrobeBay({
     if (zone.kind === 'rail') place('hanging', bottom + 0.018, h - 0.018)
     if (zone.kind === 'trousers') place('middle', bottom + h - 0.16, 0.16)
     if (zone.kind === 'drawers' && drawer !== null && props.preferences.props && props.propsReady) {
-      placements.push(...fitProps(productPropSets.gardirop.drawer, {
-        x: 0, width: width - 0.08, bottom: bottom + h * drawer / zone.count + 0.04,
-        height: h / zone.count - 0.07, depth: innerDepth * 0.7 - 0.07,
-        cell: `wardrobe-drawer-${index}-${drawer}`, zone: 'drawer',
-      }, props.lowQuality).map((item): PropPlacement => ({ ...item, position: [item.position[0], item.position[1], innerDepth * 0.8 - 0.07] })))
+      placements.push(
+        ...fitProps(
+          productPropSets.gardirop.drawer,
+          {
+            x: 0,
+            width: width - 0.08,
+            bottom: bottom + (h * drawer) / zone.count + 0.04,
+            height: h / zone.count - 0.07,
+            depth: innerDepth * 0.7 - 0.07,
+            cell: `wardrobe-drawer-${index}-${drawer}`,
+            zone: 'drawer',
+          },
+          props.lowQuality,
+        ).map((item): PropPlacement => ({
+          ...item,
+          position: [item.position[0], item.position[1], innerDepth * 0.8 - 0.07],
+        })),
+      )
     }
   })
   if (wd.loft) {
@@ -151,6 +164,7 @@ function WardrobeBay({
       name={`wardrobe-bay-${index}`}
       onClick={(event) => {
         event.stopPropagation()
+        if (event.delta > 4) return
         select()
       }}
       onPointerOver={(event) => {
@@ -193,6 +207,7 @@ function WardrobeBay({
       {drawerZone
         ? Array.from({ length: drawerZone.count }, (_, i) => (
             <Front
+              textureId={c.studio?.front}
               key={i}
               x={0}
               y={drawerZone.bottom / 100 + ((i + 0.5) * drawerZone.height) / drawerZone.count / 100}
@@ -224,6 +239,7 @@ function WardrobeBay({
               scale={[leaf % 2 ? -1 : 1, 1, 1]}
             >
               <Front
+                textureId={c.studio?.front}
                 x={0}
                 y={base + height / 2}
                 w={leafWidth}
@@ -242,6 +258,7 @@ function WardrobeBay({
               />
               {wd.loft ? (
                 <Front
+                  textureId={c.studio?.front}
                   x={0}
                   y={(c.d.h - wd.loftHeight / 2) / 100}
                   w={leafWidth}
@@ -315,6 +332,7 @@ function SlidingDoors(props: WardrobeSceneProps) {
         const target = props.open ? panel.stackX : panel.localX
         return (
           <Front
+            textureId={c.studio?.front}
             key={index}
             x={x}
             y={base + height / 2}

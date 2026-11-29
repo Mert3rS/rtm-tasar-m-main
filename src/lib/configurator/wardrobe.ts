@@ -3,6 +3,7 @@ import {
   newCell,
   optionName,
   palette,
+  finishColorName,
   redistribute,
   resize,
   round,
@@ -389,5 +390,5 @@ export function applyWardrobePreset(c: Config, preset: 'reference' | 'compact' |
   assertWardrobeFits(c)
 }
 export function wardrobeStyleColors(c: Config) {
-  return [palette[c.o.renk].name, ...(c.o.iki ? [palette[c.o.renk2].name] : [])].join(' / ')
+  return [finishColorName(c.o), ...(c.o.iki ? [palette[c.o.renk2].name] : [])].join(' / ')
 }

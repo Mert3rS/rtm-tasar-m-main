@@ -18,9 +18,15 @@ import type { SceneProps } from './CabinetScene'
 const RepresentativeProps = lazy(() => import('./RepresentativeProps'))
 type BathroomSceneProps = SceneProps & { lowQuality: boolean; propsReady: boolean }
 
-function BathroomBay({ unit, framed = false, ...props }: BathroomSceneProps & { unit: BathroomUnit; framed?: boolean }) {
+function BathroomBay({
+  unit,
+  framed = false,
+  ...props
+}: BathroomSceneProps & { unit: BathroomUnit; framed?: boolean }) {
   const finish = unit.row === 'side' ? props.config.bathroom?.sideCabinet?.finish : undefined
-  const c = finish ? { ...props.config, o: { ...props.config.o, ...finish, iki: false } } : props.config,
+  const c = finish
+      ? { ...props.config, o: { ...props.config.o, ...finish, iki: false } }
+      : props.config,
     b = c.bathroom,
     colors = useSceneColors()
   const [localOpen, setLocalOpen] = useState(false),
@@ -78,8 +84,9 @@ function BathroomBay({ unit, framed = false, ...props }: BathroomSceneProps & { 
       for (let i = 0; i <= Math.min(unit.shelves, props.lowQuality ? 1 : 4); i++)
         placements.push(
           ...fitProps(
-            (i % 2 === 0 && (!upper || depth >= 0.29))
-              ? productPropSets.banyo.top : productPropSets.banyo.middle,
+            i % 2 === 0 && (!upper || depth >= 0.29)
+              ? productPropSets.banyo.top
+              : productPropSets.banyo.middle,
             {
               x: 0,
               width: width - 0.04,
@@ -97,19 +104,42 @@ function BathroomBay({ unit, framed = false, ...props }: BathroomSceneProps & { 
     for (let i = 0; i < unit.drawers; i++) {
       if (!props.open && drawer !== i) continue
       if (sinkDrawers && i === unit.drawers - 1) continue
-      placements.push(...fitProps(productPropSets.banyo.drawer, {
-        x: 0, width: width - 0.08, bottom: bottom + height * i / unit.drawers + 0.04,
-        height: height / unit.drawers - 0.07, depth: depth * 0.7 - 0.04,
-        cell: `bath-drawer-${unit.index}-${i}`, zone: 'drawer',
-      }, props.lowQuality).map((item): PropPlacement => ({ ...item, position: [item.position[0], item.position[1], depth * 0.8] })))
+      placements.push(
+        ...fitProps(
+          productPropSets.banyo.drawer,
+          {
+            x: 0,
+            width: width - 0.08,
+            bottom: bottom + (height * i) / unit.drawers + 0.04,
+            height: height / unit.drawers - 0.07,
+            depth: depth * 0.7 - 0.04,
+            cell: `bath-drawer-${unit.index}-${i}`,
+            zone: 'drawer',
+          },
+          props.lowQuality,
+        ).map((item): PropPlacement => ({
+          ...item,
+          position: [item.position[0], item.position[1], depth * 0.8],
+        })),
+      )
     }
   }
   if (props.preferences.props && props.propsReady && open && unit.kind === 'sink' && !sinkDrawers) {
-    placements.push(...fitProps(productPropSets.banyo.top, {
-      x: 0, width: width - 0.04, bottom: bottom + 0.02,
-      height: Math.min(0.24, height * 0.5), depth: depth - 0.06,
-      cell: `bath-sink-storage-${unit.index}`, zone: 'bottom',
-    }, props.lowQuality))
+    placements.push(
+      ...fitProps(
+        productPropSets.banyo.top,
+        {
+          x: 0,
+          width: width - 0.04,
+          bottom: bottom + 0.02,
+          height: Math.min(0.24, height * 0.5),
+          depth: depth - 0.06,
+          cell: `bath-sink-storage-${unit.index}`,
+          zone: 'bottom',
+        },
+        props.lowQuality,
+      ),
+    )
   }
   if (upper && c.o.led.includes('ic'))
     led.push({
@@ -122,7 +152,12 @@ function BathroomBay({ unit, framed = false, ...props }: BathroomSceneProps & { 
         p: [side * (width / 2 - 0.025), bottom + height / 2, depth / 2 + 0.025],
         s: [0.008, height - 0.055, 0.006],
       })
-  const options = { ...c.o, renk: faceKey, ral: unit.row === 'upper' && c.o.iki ? '' : c.o.ral, camt: unit.glass }
+  const options = {
+    ...c.o,
+    renk: faceKey,
+    ral: unit.row === 'upper' && c.o.iki ? '' : c.o.ral,
+    camt: unit.glass,
+  }
   const doorType = unit.kind === 'mirror' ? 'ayna' : unit.kind === 'glass' ? 'cam' : 'kapak'
   const leaves = Math.ceil(unit.width / 65),
     inset = framed ? 0.036 : 0
@@ -132,13 +167,16 @@ function BathroomBay({ unit, framed = false, ...props }: BathroomSceneProps & { 
       name={`bathroom-${unit.row}-${unit.index}`}
       onClick={(event) => {
         event.stopPropagation()
+        if (event.delta > 4) return
         select()
       }}
       onPointerOver={(event) => {
         event.stopPropagation()
         setHover(true)
         props.onHover(
-          unit.row === 'side' ? `Boy dolabı · ${unit.index + 1}. göz · ${unit.width} × ${unit.height} cm` : `${upper ? 'Üst' : 'Alt'} ${unit.index + 1} · ${bathroomKindNames[unit.kind]} · ${unit.width} cm`,
+          unit.row === 'side'
+            ? `Boy dolabı · ${unit.index + 1}. göz · ${unit.width} × ${unit.height} cm`
+            : `${upper ? 'Üst' : 'Alt'} ${unit.index + 1} · ${bathroomKindNames[unit.kind]} · ${unit.width} cm`,
         )
       }}
       onPointerOut={() => {
@@ -151,19 +189,32 @@ function BathroomBay({ unit, framed = false, ...props }: BathroomSceneProps & { 
         color={body}
         wood={c.o.govde === 'ahsap' || (c.o.govde === 'kapak' && Boolean(palette[faceKey].wood))}
       />
-      {framed && unit.kind === 'open' ? <>
-        <Boards color={palette.antrasit.hex} roughness={0.85} items={[
-          { p: [0, bottom + height / 2, -depth / 2 + 0.012], s: [width - 0.036, height - 0.036, 0.01] },
-          ...Array.from({ length: unit.shelves + 1 }, (_, i): Board => ({
-            p: [0, bottom + 0.02 + height * i / (unit.shelves + 1), 0.005],
-            s: [width - 0.036, 0.012, depth - 0.025],
-          })),
-          ...[-1, 1].map((sign): Board => ({ p: [sign * (width / 2 - 0.022), bottom + height / 2, 0], s: [0.009, height - 0.036, depth - 0.025] })),
-        ]} />
-      </> : null}
+      {framed && unit.kind === 'open' ? (
+        <>
+          <Boards
+            color={palette.antrasit.hex}
+            roughness={0.85}
+            items={[
+              {
+                p: [0, bottom + height / 2, -depth / 2 + 0.012],
+                s: [width - 0.036, height - 0.036, 0.01],
+              },
+              ...Array.from({ length: unit.shelves + 1 }, (_, i): Board => ({
+                p: [0, bottom + 0.02 + (height * i) / (unit.shelves + 1), 0.005],
+                s: [width - 0.036, 0.012, depth - 0.025],
+              })),
+              ...[-1, 1].map((sign): Board => ({
+                p: [sign * (width / 2 - 0.022), bottom + height / 2, 0],
+                s: [0.009, height - 0.036, depth - 0.025],
+              })),
+            ]}
+          />
+        </>
+      ) : null}
       {isDrawers
         ? Array.from({ length: unit.drawers }, (_, i) => (
             <Front
+              textureId={c.studio?.front}
               key={i}
               x={0}
               y={bottom + (height * (i + 0.5)) / unit.drawers}
@@ -190,6 +241,7 @@ function BathroomBay({ unit, framed = false, ...props }: BathroomSceneProps & { 
                 scale={[i % 2 ? -1 : 1, 1, 1]}
               >
                 <Front
+                  textureId={c.studio?.front}
                   x={0}
                   y={bottom + height / 2}
                   w={(width - inset) / leaves}
@@ -269,13 +321,21 @@ function BathroomBay({ unit, framed = false, ...props }: BathroomSceneProps & { 
 function AnimatedSideBay({ unit, ...props }: BathroomSceneProps & { unit: BathroomUnit }) {
   const ref = useRef<Group>(null)
   const previous = useRef({ width: unit.width, height: unit.height, depth: unit.depth })
-  const [initial] = useState<[number, number, number]>(() => [unit.x / 100, unit.bottom / 100, unit.z / 100])
+  const [initial] = useState<[number, number, number]>(() => [
+    unit.x / 100,
+    unit.bottom / 100,
+    unit.z / 100,
+  ])
   const reduced = useReducedMotion()
   const invalidate = useThree((state) => state.invalidate)
   useLayoutEffect(() => {
     const group = ref.current
     if (!group) return
-    group.scale.set(reduced ? 1 : group.scale.x * previous.current.width / unit.width, reduced ? 1 : group.scale.y * previous.current.height / unit.height, reduced ? 1 : group.scale.z * previous.current.depth / unit.depth)
+    group.scale.set(
+      reduced ? 1 : (group.scale.x * previous.current.width) / unit.width,
+      reduced ? 1 : (group.scale.y * previous.current.height) / unit.height,
+      reduced ? 1 : (group.scale.z * previous.current.depth) / unit.depth,
+    )
     previous.current = { width: unit.width, height: unit.height, depth: unit.depth }
     invalidate()
   }, [unit.width, unit.height, unit.depth, unit.x, unit.bottom, unit.z, reduced, invalidate])
@@ -294,7 +354,11 @@ function AnimatedSideBay({ unit, ...props }: BathroomSceneProps & { unit: Bathro
     }
     if (moving) invalidate()
   })
-  return <group ref={ref} position={initial}><BathroomBay {...props} unit={{ ...unit, x: 0, bottom: 0, z: 0 }} framed /></group>
+  return (
+    <group ref={ref} position={initial}>
+      <BathroomBay {...props} unit={{ ...unit, x: 0, bottom: 0, z: 0 }} framed />
+    </group>
+  )
 }
 function bathroomReflection() {
   // A local, illustrative room reflection; no extra render pass or remote image.
@@ -341,7 +405,10 @@ function WallMirror({ config: c, unit }: { config: Config; unit: BathroomUnit })
   const colors = useSceneColors(),
     b = c.bathroom
   const reference = Boolean(b?.sideCabinet)
-  const texture = useMemo(() => reference ? bathroomReflection() : mirrorSurfaceTexture(), [reference])
+  const texture = useMemo(
+    () => (reference ? bathroomReflection() : mirrorSurfaceTexture()),
+    [reference],
+  )
   useEffect(() => () => texture.dispose(), [texture])
   const width =
       Math.min(unit.width * 0.85, b?.mirrorShape === 'round' ? unit.height : unit.height * 0.8) /
@@ -455,7 +522,12 @@ export function BathroomCabinet(props: BathroomSceneProps) {
         />
       ) : null}
       {g.lower.map((unit) => (
-        <BathroomBay key={`lower-${unit.index}`} {...props} unit={unit} framed={Boolean(b.sideCabinet)} />
+        <BathroomBay
+          key={`lower-${unit.index}`}
+          {...props}
+          unit={unit}
+          framed={Boolean(b.sideCabinet)}
+        />
       ))}
       {b.upperEnabled
         ? g.upper.map((unit) => <BathroomBay key={`upper-${unit.index}`} {...props} unit={unit} />)
@@ -463,10 +535,19 @@ export function BathroomCabinet(props: BathroomSceneProps) {
             <WallMirror
               key={unit.index}
               config={c}
-              unit={{ ...unit, ...(b.sideCabinet && g.sinks.length === 1 ? { x: 0, width: c.d.w } : {}), bottom: g.counter + b.gap, height: b.upperHeight }}
+              unit={{
+                ...unit,
+                ...(b.sideCabinet && g.sinks.length === 1 ? { x: 0, width: c.d.w } : {}),
+                bottom: g.counter + b.gap,
+                height: b.upperHeight,
+              }}
             />
           ))}
-      <group name="bathroom-tall-cabinet">{g.side.map((unit) => <AnimatedSideBay key={unit.index} {...props} unit={unit} />)}</group>
+      <group name="bathroom-tall-cabinet">
+        {g.side.map((unit) => (
+          <AnimatedSideBay key={unit.index} {...props} unit={unit} />
+        ))}
+      </group>
       <BathroomFixtures config={c} />
       <Suspense fallback={null}>
         {countertopProps.length ? <RepresentativeProps placements={countertopProps} /> : null}

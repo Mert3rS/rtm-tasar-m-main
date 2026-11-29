@@ -1,0 +1,2 @@
+export const ATLAS_ROTATION_INTERVAL_MS = 3_000
+export const ATLAS_CAMERA_DURATION_MS = 1_000

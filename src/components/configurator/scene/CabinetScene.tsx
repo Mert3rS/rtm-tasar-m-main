@@ -1,15 +1,6 @@
 'use client'
 
-import {
-  memo,
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import { memo, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import {
   Environment,
@@ -18,13 +9,7 @@ import {
   OrthographicCamera,
   PerspectiveCamera,
 } from '@react-three/drei'
-import {
-  type Group,
-  ACESFilmicToneMapping,
-  Shape,
-  DoubleSide,
-  type DirectionalLight,
-} from 'three'
+import { type Group, ACESFilmicToneMapping, Shape, DoubleSide, type DirectionalLight } from 'three'
 import { baseHeight, colorHex, palette, type Config } from '@/lib/configurator/config'
 
 import { Boards, Front, type Board } from './CabinetParts'
@@ -34,7 +19,14 @@ import { TvCabinet } from './TvCabinet'
 import { tvGeometry, tvFocus } from '@/lib/configurator/tv'
 import type { TvSelection } from '@/lib/configurator/tvSchema'
 import { BathroomCabinet } from './BathroomCabinet'
-import { BathroomRoom } from './BathroomRoom'
+import { WorkspaceRoom } from './WorkspaceRoom'
+import { WorkspaceObjects } from './WorkspaceObjects'
+import { ModuleDrag } from './WorkspaceDrag'
+import { SceneExports } from './SceneExports'
+import { WorkspaceOverlay } from './WorkspaceOverlay'
+import type { SceneExportAPI } from '@/lib/configurator/sceneExport'
+import type { CameraView } from '@/lib/configurator/workspaceSchema'
+import type { KitchenRowKey } from '@/lib/configurator/kitchenSchema'
 import { bathroomGeometry, bathroomFocus } from '@/lib/configurator/bathroom'
 import type { BathroomSelection } from '@/lib/configurator/bathroomSchema'
 import { EntrywayCabinet } from './EntrywayCabinet'
@@ -43,7 +35,7 @@ import { wardrobeFocus } from '@/lib/configurator/wardrobe'
 import { kitchenHeight, kitchenCameraFocus } from '@/lib/configurator/kitchen'
 import type { KitchenSelection } from '@/lib/configurator/kitchenSchema'
 import { SelectionOutline } from './SelectionOutline'
-import { MeasurementLines } from './MeasurementLines'
+import { CabinetDimensions } from './DimensionAnnotations'
 import { HUMAN_HEIGHT, humanProfile } from '@/lib/configurator/humanProfile'
 import { contrastInk, luminance, type ScenePreferences } from '@/lib/configurator/scenePreferences'
 import { layoutProps, shelfCount, type PropPlacement } from '@/lib/configurator/props/layout'
@@ -52,6 +44,7 @@ import { AdaptiveQuality, StudioAtmosphere } from './StudioAtmosphere'
 import { SceneThemeContext, useSceneColors, useSceneTheme } from './SceneTheme'
 import { StudioCamera } from './StudioCamera'
 import { useMobileStudio } from '../useMobileStudio'
+import { environmentFor } from '@/lib/configurator/roomEnvironment'
 
 const RepresentativeProps = lazy(() => import('./RepresentativeProps'))
 
@@ -62,6 +55,7 @@ export type SceneProps = {
   cell: number
   onSelect: (s: number, c: number) => void
   open: boolean
+  doorCommand?: number
   human: boolean
   front: boolean
   zoom: number
@@ -83,6 +77,19 @@ export type SceneProps = {
   bathroomFocus?: boolean
   bathroomSelection?: BathroomSelection
   onBathroomSelect?: (selection: BathroomSelection) => void
+  cameraView?: CameraView
+  editing?: boolean
+  selectedObject?: string | null
+  onObjectSelect?: (id: string) => void
+  onObjectMove?: (id: string, x: number, z: number) => void
+  onModuleMove?: (row: KitchenRowKey | 'main', from: number, to: number) => void
+  onModuleSelect?: (row: KitchenRowKey | 'main', index: number) => void
+  onExportReady?: (api: SceneExportAPI | null) => void
+  triangle?: boolean
+  measure?: boolean
+  presentation?: boolean
+  autoRotate?: boolean
+  onCameraInteract?: () => void
 }
 const thickness = 0.018
 const humanExtrusion = { depth: 0.025, bevelEnabled: false }
@@ -102,7 +109,12 @@ function Cabinet(props: SceneProps & { lowQuality: boolean; propsReady: boolean 
         .filter((p) => {
           if (p.cell === 'surface') return true
           const [s, i] = p.cell.split('-').map(Number)
-          return open || c.r.main.g[s].f[i] === 'acik' || c.r.main.g[s].f[i] === 'cam' || openCells.has(`${c.m}-${p.cell}`)
+          return (
+            open ||
+            c.r.main.g[s].f[i] === 'acik' ||
+            c.r.main.g[s].f[i] === 'cam' ||
+            openCells.has(`${c.m}-${p.cell}`)
+          )
         })
         .map((p): PropPlacement => {
           if (p.cell === 'surface') return p
@@ -246,115 +258,123 @@ function Cabinet(props: SceneProps & { lowQuality: boolean; propsReady: boolean 
       <Suspense fallback={null}>
         {visiblePlacements.length ? <RepresentativeProps placements={visiblePlacements} /> : null}
       </Suspense>
-      {built.cells.map((item) => {
-        const { s, i } = item,
-          g = c.r.main.g[s],
-          isSelected = selected === s && cell === i
-        const id = `${s}-${i}`
-        const shelves =
-          g.ic[i] === 'raf'
-            ? g.rf[i] === -1
-              ? Math.min(10, Math.max(0, Math.floor(item.h / 0.35) - 1))
-              : g.rf[i]
-            : 0
-        return (
-          <group key={id}>
-            <mesh
-              position={[item.x, item.y, d / 2 - 0.025]}
-              onClick={(e) => {
-                e.stopPropagation()
-                onSelect(s, i)
-              }}
-              onPointerOver={(e) => {
-                e.stopPropagation()
-                setHover(id)
-                props.onHover(
-                  `${s + 1}. bölme · ${i + 1}. göz · ${Math.round(item.h * 10000) / 100} cm`,
-                )
-              }}
-              onPointerOut={() => {
-                setHover(null)
-                props.onHover('')
-              }}
-            >
-              <boxGeometry args={[item.w - 0.02, item.h - 0.02, 0.006]} />
-              <meshBasicMaterial
-                color={colors.selection}
-                transparent
-                opacity={isSelected ? 0.09 : hover === id ? 0.055 : 0}
-                depthWrite={false}
-              />
-            </mesh>
-            {g.ic[i] === 'aski' ? (
-              <mesh
-                position={[item.x, item.y + item.h / 2 - 0.12, 0]}
-                rotation={[0, 0, Math.PI / 2]}
-              >
-                <cylinderGeometry args={[0.012, 0.012, item.w - 0.03, 10]} />
-                <meshStandardMaterial color={colors.metal} metalness={0.8} roughness={0.3} />
-              </mesh>
-            ) : null}
-            {c.o.led.includes('ic') || c.o.led.includes('raf')
-              ? Array.from({ length: c.o.led.includes('raf') ? shelves + 1 : 1 }, (_, j) => (
+      {c.r.main.w.map((_, section) => (
+        <group key={section} name={`generic-bay-${section}`}>
+          {built.cells
+            .filter((item) => item.s === section)
+            .map((item) => {
+              const { s, i } = item,
+                g = c.r.main.g[s],
+                isSelected = selected === s && cell === i
+              const id = `${s}-${i}`
+              const shelves =
+                g.ic[i] === 'raf'
+                  ? g.rf[i] === -1
+                    ? Math.min(10, Math.max(0, Math.floor(item.h / 0.35) - 1))
+                    : g.rf[i]
+                  : 0
+              return (
+                <group key={id}>
                   <mesh
-                    key={j}
-                    position={[
-                      item.x,
-                      item.bottom + (item.h * (j + 1)) / (shelves + 1) - 0.018,
-                      -d / 2 + 0.025,
-                    ]}
+                    position={[item.x, item.y, d / 2 - 0.025]}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      if (e.delta > 4) return
+                      onSelect(s, i)
+                    }}
+                    onPointerOver={(e) => {
+                      e.stopPropagation()
+                      setHover(id)
+                      props.onHover(
+                        `${s + 1}. bölme · ${i + 1}. göz · ${Math.round(item.h * 10000) / 100} cm`,
+                      )
+                    }}
+                    onPointerOut={() => {
+                      setHover(null)
+                      props.onHover('')
+                    }}
                   >
-                    <boxGeometry args={[item.w - 0.04, 0.008, 0.018]} />
-                    <meshStandardMaterial
-                      color={colors.led}
-                      emissive={colors['led-emission']}
-                      emissiveIntensity={3}
+                    <boxGeometry args={[item.w - 0.02, item.h - 0.02, 0.006]} />
+                    <meshBasicMaterial
+                      color={colors.selection}
+                      transparent
+                      opacity={isSelected ? 0.09 : hover === id ? 0.055 : 0}
+                      depthWrite={false}
                     />
                   </mesh>
-                ))
-              : null}
-            {isSelected || hover === id ? (
-              <SelectionOutline
-                width={item.w - 0.015}
-                height={item.h - 0.015}
-                position={[item.x, item.y, d / 2 + 0.04]}
-                color={colors.selection}
-              />
-            ) : null}
-            <Front
-              x={item.x}
-              y={item.y}
-              w={item.w}
-              h={item.h}
-              depth={d}
-              type={g.f[i]}
-              color={c.o.iki && s % 2 === 1 ? palette[c.o.renk2].hex : doorColor}
-              options={c.o}
-              localOpen={openCells.has(`${c.m}-${id}`)}
-              onToggle={() =>
-                setOpenCells((current) => {
-                  const next = new Set(current)
-                  const key = `${c.m}-${id}`
-                  if (next.has(key)) next.delete(key)
-                  else next.add(key)
-                  return next
-                })
-              }
-              open={open}
-              selected={isSelected}
-              onSelect={() => onSelect(s, i)}
-              onHover={(active) => {
-                setHover(active ? id : null)
-                props.onHover(
-                  active
-                    ? `${s + 1}. bölme · ${i + 1}. göz · ${Math.round(item.h * 10000) / 100} cm`
-                    : '',
-                )
-              }}
-            />
-          </group>
-        )
-      })}
+                  {g.ic[i] === 'aski' ? (
+                    <mesh
+                      position={[item.x, item.y + item.h / 2 - 0.12, 0]}
+                      rotation={[0, 0, Math.PI / 2]}
+                    >
+                      <cylinderGeometry args={[0.012, 0.012, item.w - 0.03, 10]} />
+                      <meshStandardMaterial color={colors.metal} metalness={0.8} roughness={0.3} />
+                    </mesh>
+                  ) : null}
+                  {c.o.led.includes('ic') || c.o.led.includes('raf')
+                    ? Array.from({ length: c.o.led.includes('raf') ? shelves + 1 : 1 }, (_, j) => (
+                        <mesh
+                          key={j}
+                          position={[
+                            item.x,
+                            item.bottom + (item.h * (j + 1)) / (shelves + 1) - 0.018,
+                            -d / 2 + 0.025,
+                          ]}
+                        >
+                          <boxGeometry args={[item.w - 0.04, 0.008, 0.018]} />
+                          <meshStandardMaterial
+                            color={colors.led}
+                            emissive={colors['led-emission']}
+                            emissiveIntensity={3}
+                          />
+                        </mesh>
+                      ))
+                    : null}
+                  {isSelected || hover === id ? (
+                    <SelectionOutline
+                      width={item.w - 0.015}
+                      height={item.h - 0.015}
+                      position={[item.x, item.y, d / 2 + 0.04]}
+                      color={colors.selection}
+                    />
+                  ) : null}
+                  <Front
+                    textureId={c.studio?.front}
+                    x={item.x}
+                    y={item.y}
+                    w={item.w}
+                    h={item.h}
+                    depth={d}
+                    type={g.f[i]}
+                    color={c.o.iki && s % 2 === 1 ? palette[c.o.renk2].hex : doorColor}
+                    options={c.o}
+                    localOpen={openCells.has(`${c.m}-${id}`)}
+                    onToggle={() =>
+                      setOpenCells((current) => {
+                        const next = new Set(current)
+                        const key = `${c.m}-${id}`
+                        if (next.has(key)) next.delete(key)
+                        else next.add(key)
+                        return next
+                      })
+                    }
+                    open={open}
+                    selected={isSelected}
+                    onSelect={() => onSelect(s, i)}
+                    onHover={(active) => {
+                      setHover(active ? id : null)
+                      props.onHover(
+                        active
+                          ? `${s + 1}. bölme · ${i + 1}. göz · ${Math.round(item.h * 10000) / 100} cm`
+                          : '',
+                      )
+                    }}
+                  />
+                </group>
+              )
+            })}
+        </group>
+      ))}
       {c.o.led.length > 0 ? (
         <pointLight
           position={[0, h * 0.65, d * 0.2]}
@@ -523,34 +543,12 @@ function Human({ x, wall }: { x: number; wall: string }) {
     </group>
   )
 }
-function Room({ depth, preferences }: { depth: number; preferences: ScenePreferences }) {
-  const colors = useSceneColors()
-  return (
-    <>
-      <Boards
-        room
-        wood={preferences.textured}
-        repeat={[18, 5]}
-        color={preferences.floor ?? colors.floor}
-        items={[{ p: [0, -0.035, 0], s: [30, 0.06, 30] }]}
-      />
-      <Boards
-        room
-        plaster
-        color={preferences.wall ?? colors.wall}
-        items={[{ p: [0, 5, -depth / 2 - 0.06], s: [30, 10, 0.08] }]}
-      />
-      <Boards
-        color={colors['ink-shadow']}
-        items={[{ p: [0, 0.04, -depth / 2 + 0.005], s: [30, 0.08, 0.025] }]}
-      />
-    </>
-  )
-}
 const StudioEnvironment = memo(function StudioEnvironment({
   mirrored = false,
+  night = false,
 }: {
   mirrored?: boolean
+  night?: boolean
 }) {
   const colors = useSceneColors()
   return (
@@ -558,7 +556,7 @@ const StudioEnvironment = memo(function StudioEnvironment({
       key={`${mirrored}-${colors.wall}`}
       resolution={64}
       frames={1}
-      environmentIntensity={0.35}
+      environmentIntensity={night ? 0.12 : 0.35}
     >
       {mirrored ? (
         <>
@@ -595,6 +593,7 @@ function SceneContent({
 }: SceneProps & { lowQuality: boolean; onSlow: () => void }) {
   const colors = useSceneColors()
   const { config: c } = props
+  const night = environmentFor(c).light === 'night'
   const productRoot = useRef<Group>(null)
   const bathroom = c.bathroom ? bathroomGeometry(c) : undefined
   const kitchenTarget =
@@ -605,8 +604,12 @@ function SceneContent({
     kitchenTarget ??
     (props.wardrobeFocus && c.wardrobe ? wardrobeFocus(c, props.selected) : undefined) ??
     (props.entrywayFocus && c.entryway ? entrywayFocus(c, props.selected) : undefined) ??
-    (props.bathroomFocus && c.bathroom ? bathroomFocus(c, props.bathroomSelection ?? { row: 'lower', index: 0 }) : undefined) ??
-    (props.tvFocus && c.tvUnit ? tvFocus(c, props.tvSelection ?? { row: 'lower', index: 0 }) : undefined)
+    (props.bathroomFocus && c.bathroom
+      ? bathroomFocus(c, props.bathroomSelection ?? { row: 'lower', index: 0 })
+      : undefined) ??
+    (props.tvFocus && c.tvUnit
+      ? tvFocus(c, props.tvSelection ?? { row: 'lower', index: 0 })
+      : undefined)
   const [propsReady, setPropsReady] = useState(false)
   const readyFrame = useRef(0)
   const propsScheduled = useRef(false)
@@ -645,21 +648,26 @@ function SceneContent({
   }, [gl, onError])
   return (
     <>
-      <StudioAtmosphere />
+      <StudioAtmosphere night={night} presentation={props.presentation} />
       <AdaptiveQuality onSlow={onSlow} />
       <StudioEnvironment
+        night={night}
         mirrored={
-          c.bathroom ? !c.bathroom.upperEnabled || c.bathroom.upper.t.includes('mirror') : c.entryway ? c.entryway.fronts.includes('mirror') : c.wardrobe
-            ? (c.o.acilim === 'surgulu' ? c.wardrobe.slidingDoors : c.wardrobe.doors).includes(
-                'mirror',
-              )
-            : c.r.main.g.some((group) => group.f.includes('ayna'))
+          c.bathroom
+            ? !c.bathroom.upperEnabled || c.bathroom.upper.t.includes('mirror')
+            : c.entryway
+              ? c.entryway.fronts.includes('mirror')
+              : c.wardrobe
+                ? (c.o.acilim === 'surgulu' ? c.wardrobe.slidingDoors : c.wardrobe.doors).includes(
+                    'mirror',
+                  )
+                : c.r.main.g.some((group) => group.f.includes('ayna'))
         }
       />
       <directionalLight
         ref={keyLight}
         position={[-3, 6, 5]}
-        intensity={2.1}
+        intensity={night ? 0.06 : 2.1}
         castShadow
         shadow-mapSize={lowQuality ? [512, 512] : [1024, 1024]}
         shadow-radius={3}
@@ -669,36 +677,55 @@ function SceneContent({
         shadow-camera-bottom={-3}
         shadow-bias={-0.0008}
       />
-      <directionalLight position={[4, 3, 1]} intensity={0.65} />
-      {props.front ? (
-        <OrthographicCamera
-          makeDefault
-          position={[0, 1, 5]}
-          zoom={180}
-        />
+      <directionalLight position={[4, 3, 1]} intensity={night ? 0.04 : 0.65} />
+      {props.front || ['top', 'left', 'right'].includes(props.cameraView ?? '') ? (
+        <OrthographicCamera makeDefault position={[0, 1, 5]} zoom={180} />
       ) : (
         <PerspectiveCamera makeDefault fov={36} />
       )}
       <StudioCamera
+        presentation={props.presentation}
+        autoRotate={props.autoRotate}
+        onInteraction={props.onCameraInteract}
         product={productRoot}
         config={c}
         front={props.front}
+        view={props.cameraView}
         zoom={props.zoom}
         reset={props.reset}
         fit={props.fit}
         focus={focus}
         human={props.human}
         dimensions={props.dimensions}
+        frameRoom={!props.dimensions && !props.triangle && !props.editing && !props.measure}
         side={c.bathroom ? 0.3 : c.k?.layout === 'right' ? -1 : 1}
         fallback={{
           x: bathroom ? bathroom.centerX / 100 : 0,
           z: c.k && c.k.layout !== 'straight' ? (c.k.length - c.d.d) / 200 : 0,
           w: (bathroom?.totalWidth ?? c.d.w) / 100,
-          h: (c.tvUnit ? tvGeometry(c).top : bathroom ? bathroom.top : c.k ? kitchenHeight(c) : c.d.h) / 100,
+          h:
+            (c.tvUnit
+              ? tvGeometry(c).top
+              : bathroom
+                ? bathroom.top
+                : c.k
+                  ? kitchenHeight(c)
+                  : c.d.h) / 100,
           d: (c.k && c.k.layout !== 'straight' ? c.k.length : c.d.d) / 100,
         }}
       />
-      {c.bathroom ? <BathroomRoom config={c} preferences={props.preferences} lowQuality={lowQuality} /> : <Room depth={c.d.d / 100} preferences={props.preferences} />}
+      <WorkspaceRoom
+        config={c}
+        presentation={props.presentation}
+        preferences={props.preferences}
+        openView={(props.cameraView ?? 'general') === 'general'}
+      />
+      <SceneExports product={productRoot} onReady={props.onExportReady} />
+      <WorkspaceOverlay
+        config={c}
+        triangle={props.triangle ?? false}
+        measure={props.measure ?? false}
+      />
       <ContactShadows
         key={`${c.m}-${c.d.w}-${c.d.h}-${c.d.d}-${c.o.baza}-${JSON.stringify(bathroom?.sideCabinet ?? null)}`}
         position={[0, 0.002, 0]}
@@ -711,34 +738,37 @@ function SceneContent({
         color={colors['ink-shadow']}
       />
       <group ref={productRoot}>
-        {c.tvUnit ? (
-          <TvCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
-        ) : c.bathroom ? (
-          <BathroomCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
-        ) : c.entryway ? (
-          <EntrywayCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
-        ) : c.wardrobe ? (
-          <WardrobeCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
-        ) : c.k ? (
-          <KitchenCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
-        ) : (
-          <Cabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
-        )}
-      </group>
-      {props.dimensions ? (
-        <MeasurementLines
-          width={c.d.w / 100}
-          height={(c.tvUnit ? tvGeometry(c).top : c.bathroom ? bathroomGeometry(c).top : c.k ? kitchenHeight(c) : c.d.h) / 100}
-          depth={c.d.d / 100}
-          returnLength={c.k && c.k.layout !== 'straight' ? c.k.length / 100 : undefined}
-          returnSide={c.k?.layout === 'left' ? 'left' : 'right'}
-          ink={
-            contrastInk(props.preferences.wall ?? colors.wall) === 'dark'
-              ? colors['ink-shadow']
-              : colors.light
-          }
+        <ModuleDrag
+          config={c}
+          enabled={props.editing ?? false}
+          onReorder={(row, from, to) => props.onModuleMove?.(row, from, to)}
+          onSelect={(row, index) => props.onModuleSelect?.(row, index)}
+        >
+          {c.tvUnit ? (
+            <TvCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
+          ) : c.bathroom ? (
+            <BathroomCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
+          ) : c.entryway ? (
+            <EntrywayCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
+          ) : c.wardrobe ? (
+            <WardrobeCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
+          ) : c.k ? (
+            <KitchenCabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
+          ) : (
+            <Cabinet {...props} lowQuality={lowQuality} propsReady={propsReady} />
+          )}
+        </ModuleDrag>
+        <WorkspaceObjects
+          config={c}
+          open={props.open}
+          selected={props.selectedObject ?? null}
+          onSelect={(id) => props.onObjectSelect?.(id)}
+          onMove={(id, x, z) => props.onObjectMove?.(id, x, z)}
+          editing={props.editing ?? false}
+          dimensions={props.dimensions}
         />
-      ) : null}
+      </group>
+      {props.dimensions ? <CabinetDimensions config={c} /> : null}
       {props.human ? (
         <Human x={-c.d.w / 200 - 0.48} wall={props.preferences.wall ?? colors.wall} />
       ) : null}
@@ -763,7 +793,20 @@ export default memo(function CabinetScene(props: SceneProps) {
         toneMapping: ACESFilmicToneMapping,
       }}
       fallback={<p>3B bu cihazda kullanılamıyor. Teknik çizimden devam edebilirsiniz.</p>}
-      onCreated={({ gl }) => {
+      onCreated={(root) => {
+        const { gl } = root
+        // Drei HTML labels are siblings of the canvas. offsetX/Y would be relative to the
+        // clicked label; client coordinates keep raycasting correct for every event target.
+        root.setEvents({
+          compute(event, state) {
+            const rect = state.gl.domElement.getBoundingClientRect()
+            state.pointer.set(
+              ((event.clientX - rect.left) / rect.width) * 2 - 1,
+              (-(event.clientY - rect.top) / rect.height) * 2 + 1,
+            )
+            state.raycaster.setFromCamera(state.pointer, state.camera)
+          },
+        })
         gl.domElement.setAttribute('aria-label', 'Etkileşimli dolap önizlemesi')
         gl.domElement.setAttribute('role', 'img')
         props.onReady()

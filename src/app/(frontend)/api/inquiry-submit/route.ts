@@ -4,6 +4,7 @@ import config from '@/payload.config'
 import { safeHttpsUrl, validateInquiry } from '@/lib/contactValidation'
 import {
   allowSubmission,
+  allowBuckets,
   boundedJson,
   digest,
   sameOrigin,
@@ -16,6 +17,7 @@ import { encode } from '@/lib/configurator/config'
 import sharp from 'sharp'
 import { saveDesignShare } from '@/lib/designShares'
 import { productionSiteUrl } from '@/lib/seo'
+import { recaptchaEnabled, recaptchaRequired, verifyRecaptcha } from '@/lib/recaptcha'
 
 export const runtime = 'nodejs'
 const success = {
@@ -24,6 +26,11 @@ const success = {
 }
 const reply = (body: object, status: number, extra: Record<string, string> = {}) =>
   NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store', ...extra } })
+
+function logDevelopmentRejection(reason: 'honeypot' | 'session') {
+  if (process.env.NODE_ENV === 'development')
+    console.warn(`[inquiry-submit] rejected:${reason}`)
+}
 
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request))
@@ -40,19 +47,32 @@ export async function POST(request: NextRequest) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw))
     return reply({ success: false, message: 'Geçerli bir form gönderin.' }, 400)
   const input: Record<string, unknown> = Object.fromEntries(Object.entries(raw))
+  const recaptchaToken = input.recaptchaToken
   const visitor = request.cookies.get(visitorCookie)?.value
-  if (
-    !validVisitor(visitor) ||
-    !validFormToken(input.token, visitor) ||
-    typeof input.idempotencyKey !== 'string' ||
-    !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(input.idempotencyKey) ||
-    typeof input.website !== 'string' ||
-    input.website !== ''
-  )
+  const visitorValid = validVisitor(visitor)
+  const tokenValid = visitorValid && validFormToken(input.token, visitor)
+  const idempotencyValid =
+    typeof input.idempotencyKey === 'string' &&
+    /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(input.idempotencyKey)
+  if (!visitorValid || !tokenValid || !idempotencyValid) {
+    logDevelopmentRejection('session')
+    return reply(
+      {
+        success: false,
+        message: 'Form oturumu yenileniyor. Lütfen bekleyin.',
+        retryToken: true,
+      },
+      400,
+    )
+  }
+  const honeypot = input.contactFax ?? input.website
+  if (typeof honeypot !== 'string' || honeypot !== '') {
+    logDevelopmentRejection('honeypot')
     return reply(
       { success: false, message: 'Gönderim doğrulanamadı. Sayfayı yenileyip tekrar deneyin.' },
       400,
     )
+  }
   const validated = validateInquiry(input)
   if (validated.errors)
     return reply(
@@ -128,6 +148,38 @@ export async function POST(request: NextRequest) {
             'Bu form şu anda gönderime kapalı. Mevcut iletişim kanallarımızı kullanabilirsiniz.',
         },
         503,
+      )
+    if (
+      recaptchaRequired() &&
+      recaptchaEnabled() &&
+      !(await allowBuckets(payload, request, [
+        { identity: 'recaptcha:global', limit: 300, seconds: 60 },
+        { identity: `recaptcha:visitor:${visitor}`, limit: 12, seconds: 900 },
+      ]))
+    )
+      return reply(
+        { success: false, message: 'Çok fazla doğrulama denemesi yapıldı. Bir süre sonra tekrar deneyin.' },
+        429,
+        { 'Retry-After': '900' },
+      )
+    const recaptcha = await verifyRecaptcha(
+      recaptchaToken,
+      request.nextUrl.hostname,
+      'inquiry_submit',
+    )
+    if (recaptcha.status !== 'verified')
+      return reply(
+        {
+          success: false,
+          message:
+            recaptcha.status === 'retryable'
+              ? 'Güvenlik doğrulaması geçici olarak tamamlanamadı. Yeniden deneniyor.'
+              : 'Robot olmadığınızı doğrulayın ve formu yeniden gönderin.',
+          errors: { form: 'Güvenlik doğrulamasını tamamlayın.' },
+          retryRecaptcha: recaptcha.status === 'retryable',
+        },
+        recaptcha.status === 'retryable' ? 503 : 400,
+        recaptcha.status === 'retryable' ? { 'Retry-After': '1' } : {},
       )
     if (!(await allowSubmission(payload, request, visitor, data.email)))
       return reply(

@@ -94,7 +94,7 @@ describe('Editable bathroom tall cabinet', () => {
         inquiryType: 'quote',
         fullName: 'DEMO Test',
         email: 'demo@example.test',
-        phone: '+905551112233',
+        phone: '905551112233',
         projectCity: 'DEMO İl',
         message: 'Banyo ön tasarımı.',
         projectCategory: 'general',

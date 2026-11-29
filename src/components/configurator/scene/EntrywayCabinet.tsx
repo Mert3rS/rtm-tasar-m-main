@@ -97,11 +97,24 @@ function EntryBay({
     }
     if (zone.kind === 'hanging') place('hanging', y + 0.018, h - 0.02)
     if (zone.kind === 'drawers' && drawer !== null && props.preferences.props && props.propsReady) {
-      placements.push(...fitProps(productPropSets.portmanto.drawer, {
-        x: 0, width: width - 0.08, bottom: y + h * drawer / zone.count + 0.04,
-        height: h / zone.count - 0.07, depth: depth * 0.7 - 0.04,
-        cell: `entry-drawer-${index}-${drawer}`, zone: 'drawer',
-      }, props.lowQuality).map((item): PropPlacement => ({ ...item, position: [item.position[0], item.position[1], depth * 0.8] })))
+      placements.push(
+        ...fitProps(
+          productPropSets.portmanto.drawer,
+          {
+            x: 0,
+            width: width - 0.08,
+            bottom: y + (h * drawer) / zone.count + 0.04,
+            height: h / zone.count - 0.07,
+            depth: depth * 0.7 - 0.04,
+            cell: `entry-drawer-${index}-${drawer}`,
+            zone: 'drawer',
+          },
+          props.lowQuality,
+        ).map((item): PropPlacement => ({
+          ...item,
+          position: [item.position[0], item.position[1], depth * 0.8],
+        })),
+      )
     }
   }
   if (hooks && props.preferences.props && props.propsReady) {
@@ -155,6 +168,7 @@ function EntryBay({
       name={`entryway-bay-${index}`}
       onClick={(event) => {
         event.stopPropagation()
+        if (event.delta > 4) return
         select()
       }}
       onPointerOver={(event) => {
@@ -260,6 +274,7 @@ function EntryBay({
       {drawerZone
         ? Array.from({ length: drawerZone.count }, (_, i) => (
             <Front
+              textureId={c.studio?.front}
               key={i}
               x={0}
               y={drawerZone.bottom / 100 + ((i + 0.5) * drawerZone.height) / drawerZone.count / 100}
@@ -289,6 +304,7 @@ function EntryBay({
               scale={[leaf % 2 ? -1 : 1, 1, 1]}
             >
               <Front
+                textureId={c.studio?.front}
                 x={0}
                 y={(frontBottom + top) / 2}
                 w={leafWidth}
@@ -307,6 +323,7 @@ function EntryBay({
               />
               {entry.upper ? (
                 <Front
+                  textureId={c.studio?.front}
                   x={0}
                   y={top + entry.upperHeight / 200}
                   w={leafWidth}

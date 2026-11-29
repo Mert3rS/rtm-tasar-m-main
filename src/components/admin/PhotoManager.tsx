@@ -6,7 +6,7 @@ import { PhotoPlacementCards } from './PhotoPlacementCards'
 
 const visualNotes: Record<string, string[]> = {
   home: [
-    'Küre yüzeyi sabit harita dokusudur; proje fotoğrafları kürenin yanındaki karttan gelir. Şehir ve ülke ilişkileri konumu belirler.',
+    'Küre yüzeyi sabit harita dokusudur; proje fotoğrafları kürenin yanındaki karttan gelir. Kesin işaretçi konumu proje kaydındaki Küre konumundan, bu alan boşsa seçilen şehirden gelir.',
     'Hizmet tanıtım videoları ve dijital atölyenin kayan çizim şeridi sabit animasyonlardır. Normal bir fotoğraf yüklemek bu videoları veya animasyon karelerini değiştirmez.',
     'Kişiselleştirilmiş öneriler görünürse fotoğrafları önerilen proje, hizmet, model veya showroom’un kapağından gelir. Ayrı bir öneri fotoğrafı yüklenmez.',
   ],

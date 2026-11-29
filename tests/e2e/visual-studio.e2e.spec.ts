@@ -311,12 +311,13 @@ test.describe('Visual content studio', () => {
 
   test('opens native form from real text, protects unsaved edits and ignores forged messages', async ({
     page,
-  }) => {
+  }, info) => {
     const preview = page.frameLocator('iframe[title="Ana Sayfa gerçek site önizlemesi"]')
     await preview.locator('#hero-heading').click()
     const form = page.frameLocator('iframe[title="İçerik düzenleme formu"]')
-    const field = form.getByLabel('Fotoğrafın üzerindeki ana başlık', { exact: true })
+    const field = form.getByLabel('Animasyonun üzerindeki ana başlık ve açıklama', { exact: true })
     await expect(field).toBeVisible()
+    await expect(page.locator('[data-rht-toaster="rtm-admin"]')).toHaveCount(1)
     await field.fill('DEMO kaydedilmeyen önizleme testi')
     // Same-origin messages from any window except the native editor are ignored.
     await page.evaluate(() =>
@@ -325,16 +326,30 @@ test.describe('Visual content studio', () => {
         window.location.origin,
       ),
     )
-    await Promise.all([
-      page.waitForEvent('dialog', { timeout: 5000 }).then((dialog) => dialog.dismiss()),
-      page.getByRole('button', { name: 'Düzenleyiciyi kapat', exact: true }).click(),
-    ])
+    const nativeDialogs: string[] = []
+    page.on('dialog', async (dialog) => {
+      nativeDialogs.push(dialog.message())
+      await dialog.dismiss()
+    })
+    await page.getByRole('button', { name: 'Düzenleyiciyi kapat', exact: true }).click()
+    const confirmation = page.getByRole('alertdialog', {
+      name: 'Kaydedilmemiş değişiklikler var',
+    })
+    await expect(confirmation).toBeVisible()
+    await expect(
+      confirmation.getByRole('button', { name: 'Düzenlemeye devam et', exact: true }),
+    ).toBeFocused()
+    expect((await confirmation.boundingBox())?.y).toBeLessThan(80)
+    await page.screenshot({ path: info.outputPath('unsaved-changes-toast.png') })
+    await confirmation
+      .getByRole('button', { name: 'Düzenlemeye devam et', exact: true })
+      .click()
     await expect(page.getByRole('dialog')).toBeVisible()
-    await Promise.all([
-      page.waitForEvent('dialog', { timeout: 5000 }).then((dialog) => dialog.accept()),
-      page.getByRole('button', { name: 'Düzenleyiciyi kapat', exact: true }).click(),
-    ])
+    await page.getByRole('button', { name: 'Düzenleyiciyi kapat', exact: true }).click()
+    await expect(confirmation).toBeVisible()
+    await confirmation.getByRole('button', { name: 'Değişiklikleri bırak', exact: true }).click()
     await expect(page.getByRole('dialog')).toBeHidden()
+    expect(nativeDialogs).toEqual([])
     await page.getByRole('button', { name: 'Footer ve Instagram', exact: true }).click()
     await expect(form.getByLabel('Şirket açıklaması', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Düzenleyiciyi kapat', exact: true }).click()
@@ -376,7 +391,7 @@ test.describe('Visual content studio', () => {
       await page.getByRole('button', { name: 'Sayfa içeriğini aç', exact: true }).click()
       const form = page.locator('iframe[title="İçerik düzenleme formu"]').contentFrame()
       await expect(
-        form.getByLabel('Fotoğrafın üzerindeki ana başlık', { exact: true }),
+        form.getByLabel('Animasyonun üzerindeki ana başlık ve açıklama', { exact: true }),
       ).toBeVisible()
       const inner = await page.locator('iframe[title="İçerik düzenleme formu"]').elementHandle()
       const native = await inner?.contentFrame()

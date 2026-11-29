@@ -76,7 +76,9 @@ function TvBay({ unit, ...props }: TvSceneProps & { unit: TvUnit }) {
       }
     if (props.propsReady && props.preferences.props && open && unit.kind !== 'drawers')
       for (let i = 0; i <= Math.min(unit.shelves, props.lowQuality ? 0 : 3); i++) {
-        const candidates = upper ? productPropSets.tv.top : [...productPropSets.tv.bottom, ...productPropSets.tv.middle]
+        const candidates = upper
+          ? productPropSets.tv.top
+          : [...productPropSets.tv.bottom, ...productPropSets.tv.middle]
         const contents = [
           ...candidates.slice(i % candidates.length),
           ...candidates.slice(0, i % candidates.length),
@@ -107,11 +109,24 @@ function TvBay({ unit, ...props }: TvSceneProps & { unit: TvUnit }) {
   if (props.propsReady && props.preferences.props && unit.kind === 'drawers') {
     for (let i = 0; i < unit.drawers; i++) {
       if (!props.open && drawer !== i) continue
-      placements.push(...fitProps(productPropSets.tv.drawer, {
-        x: 0, width: width - 0.08, bottom: bottom + height * i / unit.drawers + 0.04,
-        height: height / unit.drawers - 0.07, depth: depth * 0.7 - 0.04,
-        cell: `tv-drawer-${unit.index}-${i}`, zone: 'drawer',
-      }, props.lowQuality).map((item): PropPlacement => ({ ...item, position: [item.position[0], item.position[1], depth * 0.8] })))
+      placements.push(
+        ...fitProps(
+          productPropSets.tv.drawer,
+          {
+            x: 0,
+            width: width - 0.08,
+            bottom: bottom + (height * i) / unit.drawers + 0.04,
+            height: height / unit.drawers - 0.07,
+            depth: depth * 0.7 - 0.04,
+            cell: `tv-drawer-${unit.index}-${i}`,
+            zone: 'drawer',
+          },
+          props.lowQuality,
+        ).map((item): PropPlacement => ({
+          ...item,
+          position: [item.position[0], item.position[1], depth * 0.8],
+        })),
+      )
     }
   }
   const options = { ...c.o, renk: key, ral: upper && c.o.iki ? '' : c.o.ral, camt: unit.glass }
@@ -122,6 +137,7 @@ function TvBay({ unit, ...props }: TvSceneProps & { unit: TvUnit }) {
       name={`tv-${unit.row}-${unit.index}`}
       onClick={(event) => {
         event.stopPropagation()
+        if (event.delta > 4) return
         select()
       }}
       onPointerOver={(event) => {
@@ -144,6 +160,7 @@ function TvBay({ unit, ...props }: TvSceneProps & { unit: TvUnit }) {
       {unit.kind === 'drawers'
         ? Array.from({ length: unit.drawers }, (_, i) => (
             <Front
+              textureId={c.studio?.front}
               key={i}
               x={0}
               y={bottom + (height * (i + 0.5)) / unit.drawers}
@@ -169,6 +186,7 @@ function TvBay({ unit, ...props }: TvSceneProps & { unit: TvUnit }) {
                 scale={[i % 2 ? -1 : 1, 1, 1]}
               >
                 <Front
+                  textureId={c.studio?.front}
                   x={0}
                   y={bottom + height / 2}
                   w={width / leaves}

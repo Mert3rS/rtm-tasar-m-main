@@ -49,8 +49,7 @@ export const SITE_COPY_DEFAULTS = {
   notFoundEyebrow: '404 / SAYFA BULUNAMADI',
   notFoundHeading: 'Görünüşe göre',
   notFoundEmphasis: 'yolunuzu kaybettiniz.',
-  notFoundDescription:
-    'Aradığınız sayfa taşınmış, silinmiş veya henüz yayında olmayabilir.',
+  notFoundDescription: 'Aradığınız sayfa taşınmış, silinmiş veya henüz yayında olmayabilir.',
   notFoundButton: 'Ana sayfaya dön',
 } as const
 
@@ -101,7 +100,8 @@ export const SITE_COPY_SECTIONS: Array<{
   },
   {
     label: '03 · İletişim ve teklif sayfaları',
-    description: 'İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.',
+    description:
+      'İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.',
     fields: [
       { name: 'contactEyebrow', label: 'İletişim küçük başlık' },
       { name: 'contactTitle', label: 'İletişim başlık ilk satır' },

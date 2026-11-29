@@ -456,12 +456,23 @@ test.describe('assistant launcher and chat panel (mocked replies)', () => {
         await page.setViewportSize({ width, height: 860 })
         await page.goto(origin)
         if (theme === 'dark') await page.getByRole('button', { name: 'Koyu tema' }).click()
+        await page.evaluate(() => window.scrollTo(0, 220))
         await expect(page.locator('.assistant-dock')).not.toHaveAttribute('data-intro', 'pending', {
           timeout: 5000,
         })
         await page.locator('.assistant-launcher').click()
-        await expect(page.locator('#rtm-assistant-panel')).toBeVisible({ timeout: 15000 })
-        await expect(page.locator('#rtm-assistant-panel .assistant-chip').first()).toBeVisible()
+        const panel = page.locator('#rtm-assistant-panel')
+        await expect(panel).toBeVisible({ timeout: 15000 })
+        await expect(panel.locator('.assistant-chip').first()).toBeVisible()
+        if (width <= 768) {
+          const headerButtons = panel.locator('.assistant-header-actions .assistant-icon-button')
+          await expect(headerButtons).toHaveCount(2)
+          for (const button of await headerButtons.all()) {
+            const bounds = await button.boundingBox()
+            expect(bounds?.width).toBeGreaterThanOrEqual(48)
+            expect(bounds?.height).toBeGreaterThanOrEqual(48)
+          }
+        }
         expect(await noHorizontalScroll(page)).toBe(true)
         await page.screenshot({ path: info.outputPath(`assistant-panel-${theme}-${width}.png`) })
         await page.keyboard.press('Escape')

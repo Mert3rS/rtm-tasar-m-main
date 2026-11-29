@@ -5,7 +5,8 @@ export function SelectionOutline({
   height,
   position,
   color,
-  ignorePointer = false,
+  // Decorative lines must not steal hits from objects behind their generous raycast threshold.
+  ignorePointer = true,
 }: {
   width: number
   height: number
@@ -36,7 +37,13 @@ export function SelectionOutline({
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[points, 3]} />
       </bufferGeometry>
-      <lineBasicMaterial color={color} depthTest={false} toneMapped={false} transparent opacity={0.85} />
+      <lineBasicMaterial
+        color={color}
+        depthTest={false}
+        toneMapped={false}
+        transparent
+        opacity={0.85}
+      />
     </lineLoop>
   )
 }

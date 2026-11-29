@@ -5,6 +5,7 @@ import { palette } from '@/lib/configurator/config'
 import type { KitchenUnit } from '@/lib/configurator/kitchen'
 import { Boards, type Board } from './CabinetParts'
 import { useSceneColors } from './SceneTheme'
+import { catalogProduct } from '@/lib/configurator/catalog'
 
 export function Countertop({
   width,
@@ -12,12 +13,14 @@ export function Countertop({
   height,
   sink,
   material,
+  catalogId,
 }: {
   width: number
   depth: number
   height: number
   sink?: KitchenUnit
   material: Config['o']['tezgah']
+  catalogId?: string
 }) {
   const colors = useSceneColors()
   const color =
@@ -57,7 +60,11 @@ export function Countertop({
   return (
     <Boards
       items={items}
-      color={color}
+      color={
+        catalogProduct(catalogId)?.texture ? '#ffffff' : (catalogProduct(catalogId)?.color ?? color)
+      }
+      textureId={catalogId}
+      repeat={[width, depth]}
       wood={material === 'masif'}
       stone={material === 'kuvars' || material === 'porselen' || material === 'granit'}
       roughness={material === 'porselen' ? 0.28 : 0.5}
@@ -83,6 +90,10 @@ export function KitchenSink({
         metalness={0.85}
         roughness={0.3}
         items={[
+          { p: [-sw / 2, 0.002, 0], s: [0.014, 0.008, sd + 0.02] },
+          { p: [sw / 2, 0.002, 0], s: [0.014, 0.008, sd + 0.02] },
+          { p: [0, 0.002, -sd / 2], s: [sw, 0.008, 0.014] },
+          { p: [0, 0.002, sd / 2], s: [sw, 0.008, 0.014] },
           { p: [0, -0.145, 0], s: [sw, 0.012, sd] },
           { p: [-sw / 2, -0.07, 0], s: [0.008, 0.15, sd] },
           { p: [sw / 2, -0.07, 0], s: [0.008, 0.15, sd] },
@@ -218,24 +229,39 @@ export function KitchenHood({
   bottom: number
   depth: number
 }) {
-  const colors = useSceneColors()
   return (
     <group name="kitchen-hood">
       <Boards
-        color={colors.metal}
-        roughness={0.4}
+        color="#232528"
+        metalness={0.45}
+        roughness={0.28}
         items={[
-          { p: [0, bottom + 0.02, 0], s: [width - 0.025, 0.04, depth + 0.08] },
           {
-            p: [0, bottom + height * 0.26, -depth * 0.17],
-            s: [width * 0.48, height * 0.46, depth * 0.6],
+            p: [0, bottom + height * 0.65, -depth * 0.15],
+            s: [width * 0.38, height * 0.7, depth * 0.6],
           },
+          { p: [0, bottom + 0.018, depth * 0.11], s: [width - 0.025, 0.036, depth * 1.15] },
         ]}
       />
-      <mesh position={[0, bottom + height * 0.16, depth * 0.03]} rotation={[0, Math.PI / 4, 0]}>
-        <cylinderGeometry args={[width * 0.3, width * 0.54, height * 0.27, 4]} />
-        <meshStandardMaterial color={colors.metal} metalness={0.6} roughness={0.45} />
+      <mesh
+        position={[0, bottom + height * 0.21, depth * 0.28]}
+        rotation={[-0.28, 0, 0]}
+        castShadow
+      >
+        <boxGeometry args={[width - 0.02, height * 0.4, 0.024]} />
+        <meshStandardMaterial
+          color="#101214"
+          metalness={0.08}
+          roughness={0.72}
+          envMapIntensity={0.25}
+        />
       </mesh>
+      <Boards
+        color="#63676b"
+        metalness={0.85}
+        roughness={0.25}
+        items={[{ p: [0, bottom + 0.008, depth * 0.68], s: [width - 0.05, 0.006, 0.008] }]}
+      />
     </group>
   )
 }

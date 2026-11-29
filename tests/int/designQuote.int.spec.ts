@@ -30,7 +30,7 @@ describe('design quote boundaries', () => {
     designConfig: defaultConfig(),
     designConsent: true,
     fullName: 'DEMO Test',
-    phone: '+90 536 716 96 50',
+    phone: '905367169650',
     email: '',
     projectCity: 'DEMO il / ilçe',
     message: '',

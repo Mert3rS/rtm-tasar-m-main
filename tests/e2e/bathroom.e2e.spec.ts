@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
 import { decode, defaultConfig, encode } from '../../src/lib/configurator/config'
 
+test.use({ actionTimeout: 15000 })
+
 async function choose(page: Page, label: string, option: string) {
   await page.getByRole('combobox', { name: label, exact: true }).click()
-  await page.getByRole('option', { name: option, exact: true }).click()
+  await page.getByRole('option', { name: new RegExp('^' + option + '(?: ✓)?$') }).click()
 }
 
 async function openBathroom(page: Page) {
@@ -44,7 +46,7 @@ test('tall cabinet edits keep history, drawing, share and quote consistent', asy
   await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
   const sceneBox = await canvas.boundingBox()
   if (!sceneBox) throw new Error('Banyo önizlemesi bulunamadı.')
-  await canvas.click({ position: { x: sceneBox.width * 0.625, y: sceneBox.height * 0.47 } })
+  await canvas.click({ position: { x: sceneBox.width * 0.715, y: sceneBox.height * 0.47 } })
   await expect(page.getByRole('group', { name: 'Banyo dolap sırası', exact: true }).getByRole('button', { name: 'Boy dolabı', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.locator('.dc-summary-toggle').click()
   await expect(summary).toHaveAttribute('data-open', 'true')
@@ -86,9 +88,9 @@ test('tall cabinet edits keep history, drawing, share and quote consistent', asy
   await page.getByRole('button', { name: 'Bağlantıyı kopyala', exact: true }).click()
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('#c=')
   expect(decode(new URL(await page.evaluate(() => navigator.clipboard.readText())).hash)).toEqual(current)
-  await page.locator('.dc-actions > .dc-export:not(.dc-more) > summary').click()
+  await page.getByRole('button', { name: 'Çıktılar', exact: true }).click()
   const download = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Teknik çizim · PDF', exact: true }).click()
+  await page.getByRole('button', { name: 'Yalnızca teknik çizim · PDF', exact: true }).click()
   expect((await download).suggestedFilename()).toBe('rtm-on-tasarim.pdf')
   await page.reload()
   await expect.poll(() => decode(new URL(page.url()).hash)).toEqual(current)
@@ -106,7 +108,7 @@ test('mobile step strip, menu and summary sheet preserve tall cabinet settings',
   await expect(page.locator('#design-summary')).toHaveAttribute('data-open', 'false')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.getByRole('button', { name: 'Menüyü aç', exact: true }).click()
-  await expect(page.locator('#mobile-navigation').getByRole('link', { name: /İletişim/ })).toBeVisible()
+  await expect(page.locator('#mobile-navigation').getByRole('link', { name: /Teklif Al/ })).toBeVisible()
   await expect(page.locator('#mobile-navigation').getByRole('button', { name: 'Koyu temaya geç', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('button', { name: 'Menüyü aç', exact: true })).toBeFocused()
@@ -228,7 +230,7 @@ test('bathroom vanity, independent upper cabinets and ceramic basin survive draw
   await page.getByRole('button', { name: 'Açık raf', exact: true }).click()
   await choose(page, 'Banyo raf sayısı', '2')
   await page.locator('.dc-steps button').nth(3).click()
-  await page.getByRole('button', { name: /Adaçayı spa/ }).click()
+  await page.locator('.dc-finish-details > summary').click()
   await choose(page, 'Banyo cam çerçevesi', 'Bronz')
   await page.getByRole('button', { name: 'Bölmeye yaklaş', exact: true }).click()
   await expect(

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { notifyInquiry } from '@/lib/inquiryNotifications'
+import { inquiryNotificationContent, notifyInquiry } from '@/lib/inquiryNotifications'
 import type { Inquiry } from '@/payload-types'
 
 const inquiry: Inquiry = {
@@ -41,24 +41,30 @@ it('does not send or mark acceptance without SMTP or an approved recipient', asy
   expect(payload.update).not.toHaveBeenCalled()
 })
 
-it('records transport acceptance without claiming delivery and uses plain text', async () => {
+it('records transport acceptance and sends branded HTML with a plain-text fallback', async () => {
   const payload = services()
   await notifyInquiry(payload, inquiry, 'admin@example.invalid')
   expect(payload.sendEmail).toHaveBeenCalledWith(
     expect.objectContaining({
       to: 'admin@example.invalid',
       text: expect.stringContaining('/admin/collections/inquiries/42'),
+      html: expect.stringContaining('RTM TASARIM'),
       disableFileAccess: true,
       disableUrlAccess: true,
     }),
-  )
-  expect(payload.sendEmail).not.toHaveBeenCalledWith(
-    expect.objectContaining({ html: expect.anything() }),
   )
   expect(payload.update).toHaveBeenNthCalledWith(
     2,
     expect.objectContaining({ data: { notificationStatus: 'accepted' } }),
   )
+})
+
+it('escapes visitor content in HTML and keeps the original message in text', () => {
+  const content = inquiryNotificationContent(inquiry, 'https://rtm.example')
+  expect(content.html).toContain('&lt;script&gt;DEMO yalnızca düz metin&lt;/script&gt;')
+  expect(content.html).not.toContain('<script>DEMO')
+  expect(content.html).toContain('https://rtm.example/admin/collections/inquiries/42')
+  expect(content.text).toContain('<script>DEMO yalnızca düz metin</script>')
 })
 
 it('contains SMTP errors after storage and records failure', async () => {

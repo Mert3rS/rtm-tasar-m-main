@@ -13,6 +13,7 @@ import { palette, type Config } from '@/lib/configurator/config'
 import { bathroomBasinSize, bathroomGeometry, type BathroomUnit } from '@/lib/configurator/bathroom'
 import { Boards, type Board } from './CabinetParts'
 import { useSceneColors } from './SceneTheme'
+import { CatalogMaterial } from './CatalogMaterial'
 
 function basinOutline(width: number, depth: number, rounded: boolean, steps: number) {
   return Array.from({ length: steps }, (_, i) => {
@@ -193,23 +194,36 @@ export function BathroomFixtures({ config: c }: { config: Config }) {
   return (
     <group name="bathroom-fixtures">
       {c.o.tezgah === 'laminat' ? (
-        <Boards color={palette['acik-mese'].hex} wood roughness={0.55}
-          items={[{ p: [0, top - 0.01, 0], s: [width + 0.02, 0.02, depth + 0.03] }]} />
-      ) : <mesh
-        geometry={geometry}
-        position={[0, top - 0.02, 0]}
-        rotation={[-Math.PI / 2, 0, 0]}
-        castShadow
-        receiveShadow
-      >
-        <meshPhysicalMaterial color={counterColor} roughness={0.25} clearcoat={0.5} />
-      </mesh>}
+        <Boards
+          color={palette['acik-mese'].hex}
+          wood
+          roughness={0.55}
+          items={[{ p: [0, top - 0.01, 0], s: [width + 0.02, 0.02, depth + 0.03] }]}
+        />
+      ) : (
+        <mesh
+          geometry={geometry}
+          position={[0, top - 0.02, 0]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          castShadow
+          receiveShadow
+        >
+          <CatalogMaterial
+            id={c.studio?.countertop}
+            width={width}
+            height={depth}
+            color={counterColor}
+          />
+        </mesh>
+      )}
       {g.sinks.map((unit) => (
         <CeramicBasin key={unit.index} config={c} unit={unit} />
       ))}
       {b.splashback ? (
         <Boards
           color={counterColor}
+          textureId={c.studio?.backsplash}
+          repeat={[width, 0.24]}
           stone={['porselen', 'kuvars', 'granit'].includes(c.o.tezgah)}
           roughness={0.35}
           items={[{ p: [0, top + 0.12, -depth / 2 + 0.012], s: [width, 0.24, 0.018] }]}

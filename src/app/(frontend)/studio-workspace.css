@@ -1,0 +1,1567 @@
+/* Shared studio additions. All UI colours follow the public semantic theme. */
+.configurator-shell .design-studio.dc-expanded .dc-stepbar {
+  position: relative;
+  z-index: 30;
+}
+.configurator-shell .design-studio .dc-environment-field {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.configurator-shell .design-studio .dc-environment-field > legend {
+  padding: 0;
+  margin-bottom: 10px;
+  color: var(--studio-ui-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.configurator-shell .design-studio .dc-environment-field p {
+  color: var(--studio-ui-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+.configurator-shell .design-studio .dc-environment-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.configurator-shell .design-studio .dc-environment-choices > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid var(--studio-ui-line);
+  background: var(--studio-ui-surface);
+  color: var(--studio-ui-text);
+  border-radius: 10px;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.configurator-shell .design-studio .dc-environment-choices > button[aria-pressed='true'] {
+  background: var(--studio-ui-button);
+  color: var(--studio-ui-button-text);
+  border-color: var(--studio-ui-button);
+}
+.configurator-shell .design-studio .dc-light-sample {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--studio-ui-line);
+}
+.configurator-shell .design-studio .dc-environment-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.configurator-shell .design-studio .dc-environment-swatches button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 5px 3px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 0.7rem;
+}
+.configurator-shell .design-studio .dc-environment-swatches button[aria-pressed='true'] {
+  border-color: var(--studio-ui-accent);
+  background: var(--studio-ui-muted-surface);
+}
+.configurator-shell .design-studio .dc-environment-swatches i {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--studio-ui-line);
+}
+.configurator-shell .design-studio .dc-environment-paints > output {
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}
+.configurator-shell .design-studio .dc-environment-door {
+  margin: 0 0 24px;
+  padding-block: 12px;
+  border-block: 1px solid var(--studio-ui-line);
+}
+.configurator-shell .design-studio .dc-environment-door > summary {
+  min-height: 40px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.configurator-shell .design-studio .dc-environment-reset {
+  min-height: 40px;
+  margin: 0 0 24px;
+  padding: 8px 10px;
+  border: 1px solid var(--studio-ui-line);
+  font-size: 0.75rem;
+}
+.configurator-shell .design-studio .dc-catalog-embedded {
+  padding: 0 0 24px;
+}
+.configurator-shell .design-studio .dc-catalog-embedded > header h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+.configurator-shell .design-studio .dc-catalog-embedded > header p {
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+}
+.configurator-shell .design-studio .dc-catalog-embedded .dc-catalog-tabs {
+  margin-top: 0;
+}
+.configurator-shell .design-studio .dc-finish-details {
+  border-top: 1px solid var(--studio-ui-line);
+  padding-top: 16px;
+}
+.configurator-shell .design-studio .dc-finish-details > summary {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--studio-ui-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.configurator-shell .design-studio .dc-step-catalog {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--studio-ui-line);
+}
+.configurator-shell .design-studio .dc-step-catalog-hint {
+  margin: 8px 0 14px;
+  color: var(--studio-ui-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.configurator-shell .design-studio .dc-step-catalog > div {
+  display: grid;
+  gap: 8px;
+}
+.configurator-shell .design-studio .dc-step-catalog button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 12px;
+  background: var(--studio-ui-muted-surface);
+  color: var(--studio-ui-text);
+}
+.configurator-shell .design-studio .dc-step-catalog button:hover {
+  border-color: var(--studio-ui-accent);
+}
+.configurator-shell .design-studio .dc-step-catalog button > span {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+.configurator-shell .design-studio .dc-step-catalog strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.configurator-shell .design-studio .dc-step-catalog small {
+  color: var(--studio-ui-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.configurator-shell .design-studio .dc-step-catalog svg {
+  flex: none;
+}
+.configurator-shell .design-studio .dc-catalog-back {
+  min-height: 44px;
+  margin-bottom: 16px;
+  padding: 9px 12px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 9px;
+  background: var(--studio-ui-muted-surface);
+  color: var(--studio-ui-text);
+}
+.configurator-shell .design-studio .dc-catalog :is(button, input, select),
+.configurator-shell .design-studio .dc-outputs :is(button, input),
+.configurator-shell .design-studio .dc-catalog-detail :is(button, select),
+.configurator-shell .design-studio .dc-room-viewbar button {
+  border-radius: 9px;
+}
+.configurator-shell .design-studio .dc-catalog .dc-catalog-card {
+  border-radius: 12px;
+}
+.configurator-shell .design-studio .dc-outputs .dc-output-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+}
+.configurator-shell .design-studio .dc-outputs .dc-output-options p {
+  margin: 5px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.configurator-shell .design-studio .dc-outputs > header p {
+  margin: 8px 0;
+}
+.configurator-shell .design-studio .dc-viewport .dc-room-viewbar ~ .dc-scene-label {
+  top: 80px;
+}
+.configurator-shell .design-studio .dc-outputs .dc-output-options > button {
+  border-radius: 14px;
+}
+.configurator-shell .design-studio .dc-catalog .dc-catalog-card strong {
+  font-size: 0.875rem;
+}
+.configurator-shell .design-studio .dc-catalog .dc-catalog-card img {
+  border-radius: 7px;
+}
+.configurator-shell .design-studio .dc-catalog-module-order summary {
+  padding: 12px;
+  border: 1px solid var(--studio-ui-line);
+  font-size: 0.875rem;
+  cursor: pointer;
+  margin-block: 14px;
+}
+.design-studio .dc-catalog-toggle[aria-pressed='true'] {
+  background: var(--studio-ui-button);
+  color: var(--studio-ui-button-text);
+}
+.dc-catalog {
+  padding: 24px 20px 40px;
+}
+.dc-catalog header h2 {
+  font-size: 1.65rem;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  margin: 12px 0;
+}
+.dc-catalog header p:not(.dc-eyebrow) {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--studio-ui-muted);
+}
+.dc-catalog h3 {
+  font-size: 1rem;
+  margin: 24px 0 12px;
+}
+.dc-catalog-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  overflow: visible;
+  padding: 5px;
+  background: var(--studio-ui-muted-surface);
+  border-radius: 12px;
+  margin: 22px 0 18px;
+  scrollbar-width: thin;
+}
+.design-studio .dc-catalog-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 7px 2px;
+  border-radius: 8px;
+  border: 0;
+  white-space: normal;
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+.dc-catalog-tabs button[aria-pressed='true'] {
+  background: var(--studio-ui-button);
+  box-shadow: var(--studio-ui-shadow);
+  color: var(--studio-ui-button-text);
+}
+.dc-catalog-search,
+.dc-catalog-target,
+.dc-catalog-filters label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.dc-catalog-search input,
+.dc-catalog select,
+.dc-output-schedule input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--studio-ui-line);
+  background: var(--studio-ui-surface);
+  color: var(--studio-ui-text);
+  border-radius: 9px;
+  padding: 11px 12px;
+  font: inherit;
+}
+.dc-catalog-filters {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+.dc-catalog-filters label {
+  flex: 1;
+  min-width: 0;
+}
+.dc-catalog-target {
+  margin: 16px 0;
+}
+.dc-catalog-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.dc-catalog-count span {
+  font-size: 0.75rem;
+  color: var(--studio-ui-muted);
+  text-align: right;
+  font-weight: 400;
+}
+.dc-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.design-studio .dc-catalog-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 8px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 12px;
+  background: var(--studio-ui-surface);
+  gap: 6px;
+  cursor: pointer;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.dc-catalog-card:hover {
+  border-color: var(--studio-ui-accent);
+  box-shadow: var(--studio-ui-shadow);
+}
+.dc-catalog-card[draggable='true'] {
+  cursor: grab;
+}
+.dc-catalog-card:active {
+  cursor: grabbing;
+}
+.dc-catalog-image {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  height: 125px;
+}
+.dc-catalog-card img {
+  object-fit: contain;
+  border-radius: 7px;
+  background: var(--studio-ui-muted-surface);
+}
+.dc-catalog-card strong {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.dc-catalog-card small,
+.dc-catalog-card span {
+  font-size: 0.75rem;
+  color: var(--studio-ui-muted);
+  line-height: 1.4;
+}
+.dc-catalog-card code {
+  font:
+    10px var(--font-workshop-mono),
+    monospace;
+  overflow-wrap: anywhere;
+  color: var(--studio-ui-muted);
+}
+.dc-catalog-card em {
+  font-size: 0.7rem;
+  color: var(--studio-ui-accent);
+  font-style: normal;
+  font-weight: 600;
+}
+.dc-catalog-swatch {
+  height: 105px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--studio-ui-muted-surface);
+}
+.dc-catalog-card > svg {
+  align-self: center;
+  margin: 16px 0;
+}
+.dc-catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 0.875rem;
+}
+.design-studio .dc-catalog-pagination button,
+.design-studio .dc-catalog-object > button,
+.design-studio .dc-output-schedule button {
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 0.875rem;
+}
+.dc-catalog-empty {
+  padding: 30px 10px;
+  line-height: 1.7;
+  color: var(--studio-ui-muted);
+}
+.dc-catalog-room,
+.dc-catalog-object {
+  border-top: 1px solid var(--studio-ui-line);
+  margin-top: 24px;
+  padding-top: 12px;
+}
+.dc-catalog-object {
+  padding: 16px 0;
+}
+.dc-catalog-object legend {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.dc-catalog-object > button {
+  margin: 8px 6px 0 0;
+}
+.dc-object-list {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  max-height: 170px;
+  overflow-y: auto;
+}
+.design-studio .dc-object-list button {
+  border: 1px solid var(--studio-ui-line);
+  font-size: 0.8rem;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.dc-object-list button[aria-pressed='true'] {
+  background: var(--studio-ui-button);
+  color: var(--studio-ui-button-text);
+}
+.dc-layout-checks {
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 12px;
+  padding: 0 12px 12px;
+  margin-top: 20px;
+  background: var(--studio-ui-muted-surface);
+}
+.dc-layout-checks p {
+  border-left: 2px solid var(--studio-ui-accent);
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.design-studio .dc-dialog.dc-catalog-detail,
+.design-studio .dc-dialog.dc-outputs {
+  width: min(900px, calc(100vw - 32px));
+  max-width: 900px;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 22px;
+  background: var(--studio-ui-surface);
+  color: var(--studio-ui-text);
+  box-shadow: 0 30px 100px #0005;
+}
+.dc-dialog.dc-catalog-detail::backdrop,
+.dc-dialog.dc-outputs::backdrop {
+  background: #10151eb0;
+  backdrop-filter: blur(5px);
+}
+.dc-catalog-detail header,
+.dc-outputs > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+}
+.dc-catalog-detail header h2,
+.dc-outputs h2 {
+  font-size: 1.8rem;
+  letter-spacing: -0.04em;
+  margin: 8px 0;
+}
+.dc-catalog-detail header button,
+.dc-outputs header button {
+  font-size: 1.9rem;
+  min-width: 40px;
+  height: 40px;
+  border: 0;
+}
+.dc-catalog-detail-image {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  margin: 20px 0;
+}
+.dc-catalog-detail-image img {
+  object-fit: contain;
+  background: var(--studio-ui-muted-surface);
+  border-radius: 12px;
+}
+.dc-catalog-detail ul {
+  padding-left: 20px;
+  margin: 16px 0;
+  list-style: disc;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+.dc-catalog-detail p,
+.dc-outputs p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--studio-ui-muted);
+}
+.dc-catalog-detail > button {
+  margin-top: 16px;
+}
+.dc-room-viewbar {
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  z-index: 6;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  max-width: calc(100% - 36px);
+  overflow-x: auto;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 13px;
+  background: var(--studio-ui-glass);
+  box-shadow: var(--studio-ui-shadow);
+  scrollbar-width: thin;
+}
+.design-studio .dc-room-viewbar button {
+  flex: none;
+  white-space: nowrap;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+.dc-room-viewbar button[aria-pressed='true'] {
+  background: var(--studio-ui-button);
+  color: var(--studio-ui-button-text);
+}
+.dc-room-viewbar button.dc-placement-toggle {
+  border-left: 1px solid var(--studio-ui-line);
+  margin-left: 5px;
+}
+.dc-room-viewbar ~ .dc-scene-label {
+  top: 80px;
+}
+.dc-object-label {
+  pointer-events: none;
+  font:
+    11px var(--font-workshop-mono),
+    monospace;
+  white-space: nowrap;
+  background: var(--studio-ui-button);
+  color: var(--studio-ui-button-text);
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+.dc-output-options {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0;
+}
+.design-studio .dc-output-options > button {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  width: 100%;
+  padding: 20px;
+  text-align: left;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 14px;
+  background: var(--studio-ui-surface);
+}
+.dc-output-options > button:hover:not(:disabled) {
+  background: var(--studio-ui-muted-surface);
+  border-color: var(--studio-ui-accent);
+}
+.dc-output-options > button > span {
+  font:
+    12px var(--font-workshop-mono),
+    monospace;
+  color: var(--studio-ui-accent);
+}
+.dc-output-options > button > div {
+  flex: 1;
+}
+.dc-output-options strong {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.dc-output-options p {
+  margin: 5px 0 0;
+}
+.dc-output-options > button > b {
+  font:
+    11px var(--font-workshop-mono),
+    monospace;
+  color: var(--studio-ui-muted);
+}
+.dc-outputs footer {
+  border-top: 1px solid var(--studio-ui-line);
+  padding-top: 18px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+}
+.dc-outputs footer button {
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dc-output-schedule {
+  border: 1px solid var(--studio-ui-line);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 20px 0;
+  background: var(--studio-ui-muted-surface);
+}
+.dc-output-schedule label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+.dc-output-schedule input {
+  max-width: 260px;
+}
+.design-studio :is(.dc-catalog, .dc-room-viewbar, .dc-outputs) button:focus-visible {
+  outline: 2px solid var(--studio-ui-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .configurator-shell
+    .design-studio.dc-expanded
+    .dc-stepbar
+    .dc-actions
+    > .dc-copy:is([aria-label='Katalog ve mekân'], [aria-label='Çıktılar']) {
+    display: inline-flex;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .configurator-shell
+    .design-studio.dc-expanded
+    .dc-stepbar
+    .dc-actions
+    > .dc-copy:is([aria-label='Katalog ve mekân'], [aria-label='Çıktılar'])
+    span {
+    display: none !important;
+  }
+  .configurator-shell .design-studio .dc-viewport .dc-room-viewbar ~ .dc-scene-label {
+    top: 68px;
+  }
+  .dc-catalog {
+    padding: 18px 16px 35px;
+  }
+  .dc-room-viewbar {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+  }
+  .design-studio .dc-room-viewbar button {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+  .dc-room-viewbar ~ .dc-scene-label {
+    top: 68px;
+  }
+  .design-studio .dc-dialog.dc-catalog-detail,
+  .design-studio .dc-dialog.dc-outputs {
+    padding: 20px 16px;
+    border-radius: 16px;
+    max-height: calc(100dvh - 24px);
+  }
+  .dc-outputs h2 {
+    font-size: 1.5rem;
+  }
+  .design-studio .dc-output-options > button {
+    padding: 16px 12px;
+    gap: 10px;
+  }
+  .dc-output-options > button > span {
+    display: none;
+  }
+  .dc-output-options p {
+    font-size: 0.8rem;
+  }
+  .dc-outputs footer {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-catalog-card {
+    transition: none !important;
+  }
+}
+
+/* Compact library controls fit the studio sidebar and the mobile sheet. */
+.configurator-shell .design-studio .dc-catalog {
+  min-width: 0;
+  padding: 18px 16px 28px;
+}
+.configurator-shell .design-studio .dc-catalog-embedded {
+  padding: 0 0 20px;
+}
+.configurator-shell .design-studio .dc-library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.configurator-shell .design-studio .dc-library-heading .dc-eyebrow {
+  margin: 0 0 6px;
+  color: var(--studio-ui-accent);
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
+}
+.configurator-shell .design-studio .dc-library-heading h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+}
+.configurator-shell .design-studio .dc-library-heading p:not(.dc-eyebrow) {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.configurator-shell .design-studio .dc-catalog-back {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 10px;
+  margin: 0;
+  font-size: 0.75rem;
+  background: var(--studio-ui-surface);
+}
+.configurator-shell .design-studio .dc-catalog-tabs {
+  margin: 0 0 16px;
+}
+.configurator-shell .design-studio .dc-catalog-tabs button:hover:not([aria-pressed='true']) {
+  background: var(--studio-ui-surface);
+}
+.configurator-shell .design-studio .dc-library-paint {
+  margin-bottom: 14px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 12px;
+  background: var(--studio-ui-surface);
+}
+.configurator-shell .design-studio .dc-library-paint > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.dc-library-paint > summary::-webkit-details-marker {
+  display: none;
+}
+.dc-library-paint > summary > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.dc-library-paint > summary small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--studio-ui-muted);
+}
+.dc-library-paint[open] > summary > svg {
+  transform: rotate(45deg);
+}
+.dc-library-color {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--studio-ui-surface);
+}
+.configurator-shell .design-studio .dc-library-paint > fieldset {
+  padding: 12px;
+  margin: 0;
+}
+.configurator-shell .design-studio .dc-catalog-search {
+  position: relative;
+}
+.dc-catalog-search > svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--studio-ui-muted);
+}
+.configurator-shell .design-studio .dc-catalog-search input {
+  min-height: 46px;
+  padding: 10px 12px 10px 41px;
+  font-size: 0.8rem;
+  background: var(--studio-ui-muted-surface);
+}
+.configurator-shell .design-studio .dc-catalog-filters {
+  align-items: end;
+  gap: 8px;
+  margin: 12px 0;
+}
+.configurator-shell .design-studio .dc-catalog :is(select, .dc-filter-clear) {
+  min-height: 44px;
+  font-size: 0.75rem;
+}
+.configurator-shell .design-studio .dc-catalog-filters label {
+  font-size: 0.7rem;
+}
+.configurator-shell .design-studio .dc-filter-clear {
+  padding: 8px;
+  color: var(--studio-ui-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.configurator-shell .design-studio .dc-catalog-target {
+  margin: 12px 0;
+  font-size: 0.7rem;
+}
+.configurator-shell .design-studio .dc-catalog-count {
+  margin: 16px 0 12px;
+  font-size: 0.75rem;
+  scroll-margin-top: 12px;
+}
+.dc-catalog-count span {
+  font-size: 0.65rem;
+  max-width: 65%;
+}
+.configurator-shell .design-studio .dc-catalog-grid {
+  gap: 10px;
+}
+.configurator-shell .design-studio .dc-catalog .dc-catalog-card {
+  position: relative;
+  padding: 8px;
+  gap: 4px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.configurator-shell .design-studio .dc-catalog-card[data-selected='true'] {
+  border-color: var(--studio-ui-accent);
+  box-shadow: 0 0 0 1px var(--studio-ui-accent);
+}
+.configurator-shell .design-studio .dc-catalog-card[data-category='front'] .dc-catalog-image {
+  height: 144px;
+}
+.configurator-shell .design-studio .dc-catalog-card[data-category='front'] img {
+  padding: 8px;
+  background: var(--studio-ui-muted-surface);
+}
+.configurator-shell .design-studio .dc-catalog .dc-catalog-card strong {
+  font-size: 0.8rem;
+}
+.configurator-shell .design-studio .dc-catalog-card :is(small, span) {
+  font-size: 0.65rem;
+}
+.configurator-shell .design-studio .dc-catalog-card code {
+  font-size: 0.58rem;
+}
+.dc-catalog-source {
+  color: var(--studio-ui-accent);
+  font-size: 0.8rem;
+  text-underline-offset: 4px;
+}
+.configurator-shell .design-studio .dc-room-sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 18px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 12px;
+}
+.configurator-shell .design-studio .dc-room-sections button {
+  min-height: 44px;
+  padding: 6px 3px;
+  font-size: 0.75rem;
+}
+.dc-room-sections button[aria-pressed='true'] {
+  background: var(--studio-ui-muted-surface);
+  color: var(--studio-ui-accent);
+}
+.configurator-shell .design-studio .dc-room-dimensions {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.dc-room-dimensions h3 {
+  margin-top: 0;
+}
+.configurator-shell .design-studio .dc-environment-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.configurator-shell .design-studio .dc-environment-choices > button {
+  min-width: 0;
+  min-height: 46px;
+  font-size: 0.73rem;
+  padding: 10px;
+}
+.configurator-shell .design-studio .dc-step-catalog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.dc-step-catalog-heading p {
+  margin: 0;
+}
+.dc-step-catalog-heading > span {
+  font-size: 0.65rem;
+  color: var(--studio-ui-muted);
+}
+.configurator-shell .design-studio .dc-step-catalog button {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 112px;
+  padding: 12px 8px;
+  background: var(--studio-ui-surface);
+  border-radius: 14px;
+}
+.configurator-shell .design-studio .dc-step-catalog button > .dc-step-catalog-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--studio-ui-accent);
+  background: var(--studio-ui-muted-surface);
+}
+.configurator-shell .design-studio .dc-step-catalog button > svg {
+  position: absolute;
+  right: 7px;
+  top: 9px;
+  width: 12px;
+  color: var(--studio-ui-muted);
+}
+.configurator-shell .design-studio .dc-step-catalog strong {
+  font-size: 0.8rem;
+}
+.configurator-shell .design-studio .dc-step-catalog small {
+  font-size: 0.6rem;
+}
+.configurator-shell .design-studio .dc-step-catalog > div[data-count] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.configurator-shell .design-studio .dc-step-catalog > div[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.configurator-shell
+  .design-studio
+  .dc-catalog
+  :is(button, summary, input, select, a):focus-visible {
+  outline: 2px solid var(--studio-ui-accent);
+  outline-offset: 3px;
+}
+.configurator-shell .design-studio .dc-catalog-tabs button:nth-child(n + 5) {
+  flex-direction: row;
+  min-height: 44px;
+  gap: 4px;
+  grid-column: auto;
+}
+.configurator-shell .design-studio .dc-catalog-tabs button:nth-child(6) {
+  grid-column: span 2;
+}
+.dc-catalog-tabs button:nth-child(n + 5) svg {
+  width: 16px;
+}
+.configurator-shell .design-studio .dc-library-preview {
+  display: none;
+}
+.dc-library-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.dc-library-heading > div:first-child {
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .configurator-shell
+    .design-studio.dc-expanded
+    .dc-workspace[data-library='true']:not(.dc-panel-hidden) {
+    grid-template-columns: 368px minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .configurator-shell .design-studio .dc-catalog :is(input:not([type='range']), select) {
+    font-size: 16px;
+  }
+  .configurator-shell .design-studio .dc-library-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--studio-ui-line);
+    background: var(--studio-ui-surface);
+    color: var(--studio-ui-accent);
+    font-size: 0.8rem;
+  }
+  .configurator-shell .design-studio .dc-library-heading {
+    margin-bottom: 12px;
+  }
+  .configurator-shell .design-studio .dc-library-heading p:not(.dc-eyebrow) {
+    display: none;
+  }
+  .configurator-shell .design-studio .dc-library-heading h2 {
+    font-size: 1.13rem;
+  }
+  .configurator-shell .design-studio .dc-library-actions .dc-catalog-back > span {
+    display: none;
+  }
+  .configurator-shell .design-studio .dc-library-paint > summary {
+    min-height: 48px;
+    padding: 8px 10px;
+  }
+  .configurator-shell
+    .design-studio:not([data-focus='true'])
+    .dc-workspace[data-snap='full']
+    .dc-stage {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (max-width: 359px) {
+  .configurator-shell .design-studio .dc-library-preview > span {
+    display: none;
+  }
+  .configurator-shell .design-studio .dc-library-actions button {
+    min-width: 44px;
+  }
+}
+
+/* Scene analysis and placement: direct controls remain separate from the camera bar. */
+.configurator-shell .design-studio .dc-workspace-tools {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 24;
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 5px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 16px;
+  background: var(--studio-ui-glass);
+  box-shadow: var(--studio-ui-shadow);
+  backdrop-filter: blur(12px);
+}
+.configurator-shell .design-studio .dc-workspace-tools button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--studio-ui-text);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.configurator-shell .design-studio .dc-workspace-tools button[aria-pressed='true'] {
+  background: var(--studio-ui-button);
+  color: var(--studio-ui-button-text);
+  box-shadow: var(--studio-ui-button-shadow);
+}
+.configurator-shell
+  .design-studio
+  :is(.dc-workspace-tools, .dc-placement-dock)
+  button:focus-visible {
+  outline: 2px solid var(--studio-ui-accent);
+  outline-offset: 2px;
+}
+.configurator-shell
+  .design-studio
+  .dc-viewport:has(.dc-workspace-tools)
+  :is(.dc-kitchen-selection-dock, .dc-material-tag) {
+  bottom: 86px;
+}
+.configurator-shell .design-studio .dc-viewport:has(.dc-workspace-tools) .dc-scene-note {
+  bottom: 142px;
+}
+.configurator-shell
+  .design-studio
+  .dc-viewport[data-placement='true']
+  :is(.dc-material-tag, .dc-scene-note, .dc-dimensions) {
+  display: none;
+}
+.dc-dimension-chip,
+.dc-triangle-chip,
+.dc-station-chip {
+  display: block;
+  width: max-content;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 3px 6px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 5px;
+  background: var(--studio-ui-button);
+  color: var(--studio-ui-button-text);
+  font:
+    500 10px/1.3 var(--font-workshop-mono),
+    monospace;
+  box-shadow: var(--studio-ui-shadow);
+}
+.dc-dimension-chip[data-tone='total'] {
+  background: var(--studio-ui-surface);
+  color: var(--studio-ui-text);
+  border-color: var(--studio-measure-line);
+}
+.dc-dimension-chip[data-tone='object'] {
+  border-color: var(--studio-triangle-three);
+}
+.dc-triangle-chip {
+  border-bottom-width: 3px;
+  font-size: 11px;
+  padding: 4px 7px;
+}
+.dc-station-chip {
+  font-family: var(--font-workshop), sans-serif;
+  font-size: 10px;
+}
+.configurator-shell .design-studio .dc-analysis-readout {
+  position: absolute;
+  right: 12px;
+  top: 82px;
+  z-index: 18;
+  width: min(260px, calc(100% - 24px));
+  padding: 12px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 14px;
+  background: var(--studio-ui-glass);
+  color: var(--studio-ui-text);
+  box-shadow: var(--studio-ui-shadow);
+  backdrop-filter: blur(10px);
+}
+.dc-analysis-readout > strong {
+  display: block;
+  font-size: 0.8rem;
+}
+.dc-analysis-readout > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.dc-analysis-readout > summary::-webkit-details-marker {
+  display: none;
+}
+.dc-analysis-readout > summary::after {
+  content: '⌄';
+  color: var(--studio-ui-muted);
+}
+.dc-analysis-readout[open] > summary::after {
+  transform: rotate(180deg);
+}
+.dc-analysis-readout > summary strong {
+  flex: 1;
+  font-size: 0.8rem;
+}
+.dc-analysis-readout > summary small {
+  font-size: 0.6rem;
+  white-space: nowrap;
+  color: var(--studio-ui-muted);
+  background: var(--studio-ui-muted-surface);
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.dc-analysis-readout > strong > small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--studio-ui-muted);
+}
+.dc-analysis-readout > div {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dc-analysis-readout [data-edge] {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-left: 2px solid var(--studio-triangle-one);
+  padding-left: 7px;
+  font-size: 0.65rem;
+}
+.dc-analysis-readout [data-edge='sink-fridge'] {
+  border-color: var(--studio-triangle-two);
+}
+.dc-analysis-readout [data-edge='hob-fridge'] {
+  border-color: var(--studio-triangle-three);
+}
+.dc-analysis-readout b {
+  white-space: nowrap;
+  font:
+    500 11px var(--font-workshop-mono),
+    monospace;
+}
+.dc-analysis-readout p {
+  margin: 10px 0 0;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--studio-ui-muted);
+}
+.configurator-shell .design-studio .dc-analysis-readout p button {
+  min-height: 44px;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 8px;
+  color: var(--studio-ui-accent);
+  font-size: 0.75rem;
+}
+.configurator-shell .design-studio .dc-placement-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 22;
+  width: min(460px, calc(100% - 24px));
+  padding: 12px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 16px;
+  background: var(--studio-ui-glass);
+  color: var(--studio-ui-text);
+  box-shadow: var(--studio-ui-shadow);
+  backdrop-filter: blur(12px);
+}
+.dc-placement-dock > header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.dc-dimension-list {
+  margin-top: 8px;
+  border-top: 1px solid var(--studio-ui-line);
+}
+.dc-dimension-list > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+.dc-dimension-list dl {
+  max-height: 200px;
+  overflow-y: auto;
+  margin: 0;
+  padding-right: 4px;
+  overscroll-behavior: contain;
+}
+.dc-dimension-list dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--studio-ui-line);
+  font-size: 0.65rem;
+}
+.dc-dimension-list dd {
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-workshop-mono), monospace;
+}
+@media (min-width: 768px) {
+  .configurator-shell .design-studio .dc-placement-dock {
+    left: auto;
+    right: 12px;
+    transform: none;
+    width: min(360px, calc(100% - 24px));
+  }
+}
+.dc-placement-dock > header > div {
+  flex: 1;
+  min-width: 0;
+}
+.dc-placement-dock strong {
+  display: block;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.dc-placement-dock small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.65rem;
+  color: var(--studio-ui-muted);
+}
+.configurator-shell .design-studio .dc-placement-dock > header > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 10px;
+}
+.dc-placement-actions {
+  display: flex;
+  gap: 6px;
+}
+.configurator-shell .design-studio .dc-placement-actions > button {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 9px;
+  font-size: 0.75rem;
+  background: var(--studio-ui-surface);
+}
+.configurator-shell .design-studio .dc-placement-actions > button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.dc-placement-step {
+  display: grid;
+  gap: 3px;
+  font-size: 0.6rem;
+  color: var(--studio-ui-muted);
+}
+.configurator-shell .design-studio .dc-placement-step select {
+  width: 84px;
+  min-height: 36px;
+  padding: 5px;
+  border: 1px solid var(--studio-ui-line);
+  border-radius: 7px;
+  color: var(--studio-ui-text);
+  background: var(--studio-ui-surface);
+  font-size: 0.8rem;
+}
+.dc-placement-dock p {
+  margin: 9px 0 0;
+  color: var(--studio-ui-muted);
+  font-size: 0.65rem;
+  line-height: 1.5;
+}
+@media (max-width: 767px) {
+  .configurator-shell .design-studio .dc-workspace-tools {
+    width: calc(100% - 16px);
+    max-width: none;
+    bottom: 8px;
+    padding: 4px;
+    gap: 2px;
+  }
+  .configurator-shell .design-studio .dc-workspace-tools button {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 3px;
+    font-size: 0.65rem;
+    min-height: 58px;
+  }
+  .dc-workspace-tools button > svg {
+    width: 18px;
+    height: 18px;
+  }
+  .configurator-shell .design-studio .dc-placement-dock {
+    width: calc(100% - 16px);
+    bottom: 86px;
+    padding: 10px;
+  }
+  .configurator-shell .design-studio .dc-placement-actions > button {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 3px;
+    font-size: 0.65rem;
+  }
+  .configurator-shell .design-studio .dc-placement-step select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .dc-placement-step > span,
+  .dc-placement-dock > p {
+    display: none;
+  }
+  .configurator-shell .design-studio .dc-analysis-readout {
+    top: 70px;
+    width: min(240px, calc(100% - 24px));
+    padding: 9px;
+  }
+  .configurator-shell
+    .design-studio
+    .dc-viewport:has(.dc-workspace-tools)
+    :is(.dc-kitchen-selection-dock, .dc-material-tag) {
+    bottom: 90px;
+  }
+}
+@media (max-width: 1199px) {
+  .configurator-shell .design-studio .dc-viewport:has(.dc-workspace-tools):has(.dc-kitchen-selection-dock) .dc-material-tag {
+    bottom: 160px;
+  }
+  .configurator-shell .design-studio .dc-viewport:has(.dc-workspace-tools):has(.dc-kitchen-selection-dock) .dc-scene-note {
+    bottom: 224px;
+  }
+}
+/* The review uses the existing canvas; changing modes never recreates the renderer. */
+.configurator-shell .design-studio .dc-review-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--studio-ui-accent);
+  border-radius: 12px;
+  color: var(--studio-ui-text);
+  background: var(--studio-ui-surface);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.dc-review-start svg { width: 18px; height: 18px; }
+.dc-review-start:disabled { opacity: 0.5; }
+.dc-review-start:focus-visible { outline: 2px solid var(--studio-ui-accent); outline-offset: 3px; }
+@media (max-width: 359px) { .dc-review-start > span { display: none; } }
+.configurator-shell .design-studio[data-review='true'] .dc-stage {
+  padding: 0;
+}
+.configurator-shell .design-studio[data-review='true'] :is(
+  .dc-stage-toolbar, .dc-props-note, .dc-scene-label, .dc-scene-note,
+  .dc-material-tag, .dc-kitchen-selection-dock, .dc-workspace-tools, .dc-analysis-readout,
+  .dc-placement-controls, .dc-skip, .dc-dimensions
+) {
+  display: none;
+}
+.configurator-shell .design-studio[data-review='true'] .dc-viewport {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.configurator-shell .design-studio[data-review='true'] .dc-room-viewbar {
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+}
+.configurator-shell .design-studio[data-review='true'] .dc-room-viewbar button[aria-pressed='true'] {
+  background: var(--studio-ui-button);
+  color: var(--studio-ui-button-text);
+}
+.dc-kitchen-review-controls {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 8px;
+  color: var(--studio-text);
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-line);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px #0002;
+}
+.dc-kitchen-review-controls [role='group'] { display: flex; gap: 4px; }
+.configurator-shell .design-studio .dc-kitchen-review-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--studio-line);
+  border-radius: 10px;
+  background: var(--studio-surface);
+  color: var(--studio-text);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.configurator-shell .design-studio .dc-kitchen-review-controls button[aria-pressed='true'] {
+  color: var(--studio-surface);
+  background: var(--studio-text);
+  border-color: var(--studio-text);
+}
+.configurator-shell .design-studio .dc-kitchen-review-controls .dc-review-return {
+  background: var(--studio-accent);
+  color: var(--studio-surface);
+  border-color: var(--studio-accent);
+  font-weight: 650;
+}
+.dc-kitchen-review-controls button:disabled { opacity: 0.45; cursor: default; }
+.dc-kitchen-review-controls button:focus-visible { outline: 2px solid var(--studio-accent); outline-offset: 3px; }
+.dc-kitchen-review-controls i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #0003; }
+.dc-review-hint { padding-inline: 4px; font-size: 12px; color: var(--studio-muted); }
+@media (max-width: 900px) {
+  .dc-review-hint { display: none; }
+  .dc-kitchen-review-controls { gap: 5px; }
+  .configurator-shell .design-studio .dc-kitchen-review-controls button { padding-inline: 8px; }
+}
+@media (max-width: 600px) {
+  .dc-kitchen-review-controls { width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; border-radius: 14px; }
+  .dc-kitchen-review-controls > button:last-child { flex-grow: 1; }
+  .configurator-shell .design-studio[data-review='true'] .dc-room-viewbar { max-width: calc(100% - 24px); }
+}

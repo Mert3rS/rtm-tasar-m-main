@@ -1,15 +1,118 @@
 import { expect, test } from '@playwright/test'
 import { getPayload } from 'payload'
 import config from '../../src/payload.config'
+import { cleanupTestUser, seedTestUser, testUser } from '../helpers/seedUser'
+import { login } from '../helpers/login'
 
 const origin = 'http://localhost:3000'
+
+test('native quote copy updates the contact application section and desktop/mobile navigation', async ({
+  page,
+}, testInfo) => {
+  test.skip(process.env.RTM_CMS_E2E !== '1', 'Opt-in local DEMO fixtures only')
+  test.setTimeout(180_000)
+  page.setDefaultTimeout(20_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const payload = await getPayload({ config })
+  const original = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+  const marker = `DEMO ${crypto.randomUUID().slice(0, 8)}`
+  const values = {
+    navQuote: `${marker} bağlantı`,
+    quoteEyebrow: `${marker} üst başlık`,
+    quoteTitle: `${marker} ilk satır`,
+    quoteTitleSecond: `${marker} ikinci satır`,
+    quoteDescription: `${marker} açıklama`,
+  }
+  const keys = [
+    'navQuote',
+    'quoteEyebrow',
+    'quoteTitle',
+    'quoteTitleSecond',
+    'quoteDescription',
+  ] as const
+  try {
+    await seedTestUser()
+    await login({ page, user: testUser })
+    await page.goto(`${origin}/admin/globals/site-settings`)
+    await page.getByRole('button', { name: 'Sayfa ve menü metinleri', exact: true }).click()
+    const closedSections = page.locator('.collapsible__toggle:not(.collapsible__toggle--open)')
+    await expect(page.locator('.collapsible__toggle').first()).toBeVisible()
+    while (await closedSections.count()) await closedSections.first().click()
+    for (const key of keys) await page.locator(`#field-siteCopy__${key}`).fill(values[key])
+    await page.locator('#action-save').click()
+    await expect
+      .poll(
+        async () =>
+          (await payload.findGlobal({ slug: 'site-settings', depth: 0 })).siteCopy
+            ?.quoteDescription,
+      )
+      .toBe(values.quoteDescription)
+
+    await page.setViewportSize({ width: 1440, height: 1000 })
+    await page.goto(`${origin}/iletisim`)
+    const application = page.locator('#proje-basvurusu')
+    await expect(application.locator('.eyebrow')).toHaveText(values.quoteEyebrow)
+    await expect(application.getByRole('heading', { level: 2 })).toContainText(values.quoteTitle)
+    await expect(application.getByRole('heading', { level: 2 })).toContainText(
+      values.quoteTitleSecond,
+    )
+    await expect(application.locator('.section-intro')).toHaveText(values.quoteDescription)
+    const current = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    expect(current.siteCopy?.contactTitle).toBe(original.siteCopy?.contactTitle)
+    expect(current.contactFormEnabled).toBe(original.contactFormEnabled)
+    expect(current.quoteFormEnabled).toBe(original.quoteFormEnabled)
+    expect(current.privacyNoticeContent).toEqual(original.privacyNoticeContent)
+    await expect(page.locator('.header-actions .header-project-link')).toContainText(
+      values.navQuote,
+    )
+    await page.locator('.header-actions .header-project-link').click()
+    await expect(page).toHaveURL(`${origin}/iletisim#proje-basvurusu`)
+    await page.screenshot({ path: testInfo.outputPath('quote-copy-desktop.png') })
+    await page.goto(`${origin}/teklif-al`)
+    await expect(page).toHaveURL(`${origin}/iletisim`)
+    await expect(application.locator('.section-intro')).toHaveText(values.quoteDescription)
+
+    await page.goto(`${origin}/admin?page=contact`)
+    const preview = page.frameLocator('iframe[title="İletişim gerçek site önizlemesi"]')
+    await expect(preview.locator('html')).toHaveAttribute('data-rtm-edit-mode', 'true', {
+      timeout: 30_000,
+    })
+    await preview.locator('#proje-basvurusu .inquiry-section-heading').click()
+    const editor = page.frameLocator('iframe[title="İçerik düzenleme formu"]')
+    const quoteTitle = editor.getByLabel('Teklif başlık ilk satır', { exact: true })
+    await expect(quoteTitle).toBeVisible({ timeout: 30_000 })
+    await expect(quoteTitle).toBeFocused({ timeout: 15_000 })
+    await page.getByRole('button', { name: 'Düzenleyiciyi kapat', exact: true }).click()
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(`${origin}/tasarim-olustur`)
+    await page.getByRole('button', { name: 'Rehberi kapat', exact: true }).click()
+    await page.getByRole('button', { name: 'Menüyü aç', exact: true }).click()
+    const mobileLink = page.locator('.mobile-studio-actions .header-project-link')
+    await expect(mobileLink).toContainText(values.navQuote)
+    await mobileLink.click()
+    await expect(page).toHaveURL(`${origin}/iletisim#proje-basvurusu`)
+    await expect(application.locator('.section-intro')).toHaveText(values.quoteDescription)
+    await page.screenshot({ path: testInfo.outputPath('quote-copy-mobile.png') })
+  } finally {
+    const current = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    const restore: Partial<Record<(typeof keys)[number], string | null>> = {}
+    for (const key of keys) {
+      if (current.siteCopy?.[key] === values[key]) restore[key] = original.siteCopy?.[key] ?? null
+    }
+    if (Object.keys(restore).length)
+      await payload.updateGlobal({ slug: 'site-settings', data: { siteCopy: restore }, depth: 0 })
+    await page.context().close()
+    await cleanupTestUser()
+  }
+})
 
 test('communication pages and navigation work with existing settings', async ({ page }) => {
   await page.goto(`${origin}/iletisim`)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Birliktetasarlayalım.')
-  await expect(page.getByRole('banner').getByRole('link', { name: 'İletişim' })).toHaveAttribute(
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Teklif Al' })).toHaveAttribute(
     'href',
-    '/iletisim',
+    '/iletisim#proje-basvurusu',
   )
   const form = page.locator('form')
   await expect(form.getByLabel('Ad soyad', { exact: false })).toBeVisible()
@@ -320,9 +423,10 @@ test('secure inquiries, idempotency, site settings and native admin management',
     ).toBeVisible()
     await page.goto(origin)
     await expect(page).toHaveTitle('DEMO Site Ayarları SEO')
-    await expect(
-      page.getByRole('link', { name: 'İletişime geçin', exact: true }),
-    ).toHaveAttribute('href', '/iletisim')
+    await expect(page.getByRole('link', { name: 'İletişime geçin', exact: true })).toHaveAttribute(
+      'href',
+      '/iletisim',
+    )
     expect(errors).toEqual([])
   } finally {
     const own = await payload.find({

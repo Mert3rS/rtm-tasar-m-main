@@ -12,19 +12,20 @@ const pages = [
     title: 'Ölçülerle başlayın.',
   },
   {
-    body: 'Sahnede veya tasarım özetinde bir göz seçin; iç düzenini ve kapaklarını panelden değiştirin.',
+    body: 'Sahnede bir modül seçip içini düzenleyin. Kapak ve renk adımında kataloğu doğrudan kullanın. Ortam sekmesinde ışık, tavan, duvar boyası, kapı ve perdeyi düzenleyin. Tavan görünümü içeriden incelemenizi sağlar. Yerleştir modunda sol tuşla nesneyi taşıyın; Gezinde kamerayı döndürün. Kesin konum için sayısal alanları kullanın.',
     icon: 'door' as const,
     label: 'İç düzen',
     title: 'Dokunun, düzenleyin.',
   },
   {
-    body: 'Bağlantıyı kopyalayın veya PDF/PNG indirin. Kişisel başvuru bilgileriniz tasarım kaydına eklenmez.',
+    body: 'Çıktılar bölümünde çok açılı PNG, sunum PDF, DXF ve SketchUp için DAE alın. İmalat ön hazırlığını CSV veya PDF olarak indirin. Oda ve nesneler tasarım bağlantısında korunur; geri al ve ileri al her düzenlemede kullanılabilir.',
     icon: 'download' as const,
     label: 'Paylaş ve indir',
     title: 'Fikrinizi yanınıza alın.',
   },
 ]
 const storageKey = 'rtm-studio-guide-v1'
+const guideVersion = 'workspace-v2'
 /** In-memory for this page session (client navigation), never persisted. */
 let sessionSeen = false
 
@@ -33,14 +34,14 @@ export function StudioGuide({ requested, onClose }: { requested: boolean; onClos
   const [page, setPage] = useState(0)
   useEffect(() => {
     // Without Functional consent the guide is remembered for this visit only.
-    if (safeStorage.get(storageKey) !== 'seen' && !sessionSeen) dialog.current?.showModal()
+    if (safeStorage.get(storageKey) !== guideVersion && !sessionSeen) dialog.current?.showModal()
   }, [])
   useEffect(() => {
     if (requested && !dialog.current?.open) dialog.current?.showModal()
   }, [requested])
   function finish() {
     sessionSeen = true
-    safeStorage.set(storageKey, 'seen', 'functional')
+    safeStorage.set(storageKey, guideVersion, 'functional')
     dialog.current?.close()
   }
   const activePage = pages[page]
@@ -60,7 +61,12 @@ export function StudioGuide({ requested, onClose }: { requested: boolean; onClos
           <p className="dc-eyebrow">RTM TASARIM ATÖLYESİ</p>
           <p className="dc-guide-step">Kısa rehber · {page + 1}/3</p>
         </div>
-        <button type="button" className="dc-guide-close" onClick={finish} aria-label="Rehberi kapat">
+        <button
+          type="button"
+          className="dc-guide-close"
+          onClick={finish}
+          aria-label="Rehberi kapat"
+        >
           <StudioIcon name="close" />
         </button>
       </header>
@@ -91,9 +97,15 @@ export function StudioGuide({ requested, onClose }: { requested: boolean; onClos
               Geri
             </button>
           ) : null}
-          <button type="button" onClick={finish}>Rehberi atla</button>
+          <button type="button" onClick={finish}>
+            Rehberi atla
+          </button>
         </div>
-        <button type="button" className="dc-primary" onClick={() => (page === 2 ? finish() : setPage(page + 1))}>
+        <button
+          type="button"
+          className="dc-primary"
+          onClick={() => (page === 2 ? finish() : setPage(page + 1))}
+        >
           {page === 2 ? 'Tasarlamaya başla' : 'Devam et'}
           <StudioIcon name="arrow" />
         </button>

@@ -1,0 +1,105 @@
+.configurator-shell .design-studio[data-plan='true'] :is(.dc-scene-controls, .dc-scene-tools-trigger, .dc-props-note, .dc-material-tag, .dc-skip) { display: none; }
+.configurator-shell .design-studio.dc-expanded[data-plan='true'] .dc-stage-toolbar { margin: 4px 8px; }
+.configurator-shell .design-studio.dc-expanded[data-plan='true'] .dc-panel-rail { display: none; }
+.dc-plan-top-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dc-plan-top-actions > div { display: flex; gap: 8px; }
+.configurator-shell .design-studio .dc-plan-top-actions button { min-height: 44px; padding: 8px 12px; color: var(--studio-ui-text); border: 1px solid var(--studio-ui-line); border-radius: 10px; background: var(--studio-ui-surface); font-size: 12px; }
+.dc-floorplan { position: absolute; inset: 0; z-index: 14; overflow: auto; overscroll-behavior: contain; background: var(--studio-ui-bg); }
+.configurator-shell .design-studio .dc-room-plan-editor { width: 100%; min-height: 100%; padding: 24px 28px 0; color: var(--studio-ui-text); background: var(--studio-ui-bg); }
+.dc-plan-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
+.dc-plan-heading p { margin: 0 0 6px; font-size: 10px; letter-spacing: .14em; color: var(--studio-ui-muted); }
+.dc-plan-heading h2 { margin: 0; font-size: clamp(21px, 2vw, 28px); font-weight: 650; letter-spacing: -.03em; }
+.dc-plan-heading > span { color: var(--studio-ui-muted); font-size: 12px; white-space: nowrap; }
+.dc-plan-mode { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--studio-ui-muted-surface); margin-bottom: 22px; gap: 4px; }
+.configurator-shell .design-studio .dc-plan-mode button { min-height: 44px; padding: 10px 18px; border-radius: 9px; font-size: 13px; color: var(--studio-ui-muted); }
+.configurator-shell .design-studio .dc-plan-mode button[aria-pressed='true'] { color: var(--studio-ui-text); background: var(--studio-ui-surface); box-shadow: var(--studio-ui-shadow); }
+.dc-plan-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; align-items: start; gap: 24px; }
+.dc-plan-paper-column { min-width: 0; }
+.dc-plan-paper { border: 1px solid var(--studio-ui-line); border-radius: 18px; background: var(--studio-ui-surface); padding: 16px; display: flex; justify-content: center; align-items: center; min-height: 360px; }
+.dc-room-plan-svg { display: block; width: 100%; max-width: 760px; max-height: 70dvh; overflow: visible; touch-action: none; user-select: none; }
+.dc-room-plan-svg[data-mode='walls'] { cursor: crosshair; }
+.dc-plan-room-fill { fill: var(--studio-plan-floor); }
+.dc-plan-grid-dot { fill: var(--studio-ui-line); }
+.dc-plan-room-border { fill: none; stroke: var(--studio-ui-text); stroke-width: 3.5; vector-effect: non-scaling-stroke; }
+.dc-plan-dimension { fill: var(--studio-ui-text); font-family: ui-monospace, monospace; }
+.dc-plan-dimension path { stroke: var(--studio-ui-muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dc-plan-dimension .dc-plan-wall-label { fill: var(--studio-ui-muted); font-size: .72em; }
+.dc-plan-symbol .dc-plan-footprint { fill: var(--studio-plan-object); stroke: var(--studio-ui-text); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.dc-plan-symbol-detail { fill: var(--studio-ui-surface); stroke: var(--studio-ui-text); stroke-width: 1.4; }
+.dc-plan-symbol-detail > * { vector-effect: non-scaling-stroke; }
+.dc-plan-symbol .dc-plan-thin { fill: none; stroke: var(--studio-ui-muted); stroke-width: 1; }
+.dc-plan-symbol .dc-plan-drain { fill: var(--studio-ui-muted); stroke: none; }
+.dc-plan-symbol .dc-plan-swing { fill: none; stroke: var(--studio-plan-accent); stroke-width: 2; stroke-dasharray: 5 4; }
+.dc-plan-symbol .dc-plan-glass { fill: none; stroke: var(--studio-plan-accent); stroke-width: 3; }
+.dc-plan-symbol-shower .dc-plan-footprint { fill: var(--studio-plan-selection); }
+.dc-plan-symbol-window .dc-plan-footprint, .dc-plan-symbol-door .dc-plan-footprint { fill: var(--studio-ui-surface); }
+.dc-plan-cabinet { pointer-events: none; }
+.dc-plan-cabinet text, .dc-plan-object-label { fill: var(--studio-ui-text); font-weight: 550; font-family: inherit; pointer-events: none; }
+.dc-plan-object { cursor: grab; outline: none; }
+.dc-plan-object:active { cursor: grabbing; }
+.dc-plan-object-elevated .dc-plan-footprint { fill: none; stroke-dasharray: 4 3; pointer-events: stroke; }
+.dc-plan-object[aria-pressed='true'] .dc-plan-footprint, .dc-plan-object:focus-visible .dc-plan-footprint { stroke: var(--studio-plan-accent); stroke-width: 3; fill: var(--studio-plan-selection); }
+.dc-plan-partition { cursor: pointer; fill: none; stroke: var(--studio-plan-accent); stroke-linecap: square; }
+.dc-plan-partition .dc-plan-wall-hit { stroke: none; fill: transparent; pointer-events: all; }
+.dc-plan-partition[aria-pressed='true'] > path:last-child, .dc-plan-partition:focus-visible > path:last-child { stroke: var(--studio-ui-text); }
+.dc-plan-wall-preview { fill: none; stroke: var(--studio-plan-accent); stroke-width: 8; stroke-dasharray: 10 6; pointer-events: none; }
+.dc-plan-instruction { margin: 14px 0; font-size: 13px; color: var(--studio-ui-muted); line-height: 1.65; }
+.dc-plan-snap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; min-height: 44px; }
+.dc-plan-snap input { width: 18px; height: 18px; accent-color: var(--studio-plan-accent); }
+.dc-plan-snap small { color: var(--studio-ui-muted); font-size: 11px; }
+.dc-plan-inspector { min-width: 0; }
+.dc-plan-inspector h3 { font-size: 15px; margin: 20px 0 8px; font-weight: 650; }
+.dc-plan-muted { color: var(--studio-ui-muted); font-size: 12px; line-height: 1.6; margin: 8px 0 14px; }
+.dc-plan-add { margin: 12px 0 20px; padding: 0 0 14px; border-bottom: 1px solid var(--studio-ui-line); }
+.dc-plan-add summary { font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; padding-block: 12px; }
+.dc-plan-add > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.configurator-shell .design-studio .dc-room-plan-editor :is(.dc-plan-add button, .dc-plan-item-actions button, .dc-plan-wall-form > button, .dc-plan-wall-selected button, .dc-plan-edit-cabinet) { min-height: 44px; padding: 10px; border: 1px solid var(--studio-ui-line); border-radius: 10px; background: var(--studio-ui-surface); color: var(--studio-ui-text); font-size: 12px; }
+.dc-plan-object-list { display: grid; gap: 8px; }
+.dc-plan-object-list > div { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border: 1px solid var(--studio-ui-line); border-radius: 12px; background: var(--studio-ui-surface); }
+.dc-plan-object-list > div[data-selected='true'] { border-color: var(--studio-plan-accent); }
+.configurator-shell .design-studio .dc-plan-object-list button:first-child { flex: 1; min-width: 0; min-height: 44px; text-align: left; padding: 6px 8px; font-size: 13px; color: var(--studio-ui-text); }
+.dc-plan-object-list small { display: block; font-size: 11px; color: var(--studio-ui-muted); margin-top: 3px; }
+.configurator-shell .design-studio .dc-plan-object-list [role='switch'] { width: 44px; min-width: 44px; min-height: 44px; position: relative; background: none; border: 0; padding: 0; }
+.dc-plan-object-list [role='switch']::before { content: ''; position: absolute; inset: 10px 0; border-radius: 20px; background: var(--studio-ui-muted); }
+.dc-plan-object-list [role='switch'] span { position: absolute; width: 18px; height: 18px; left: 3px; top: 13px; border-radius: 50%; background: var(--studio-ui-surface); }
+.dc-plan-object-list [role='switch'][aria-checked='true']::before { background: var(--studio-plan-accent); }
+.dc-plan-object-list [role='switch'][aria-checked='true'] span { left: 23px; }
+.dc-plan-selected { margin: 20px 0; padding: 14px 12px; border: 1px solid var(--studio-plan-accent); border-radius: 12px; }
+.dc-plan-selected legend { font-weight: 600; font-size: 13px; padding-inline: 5px; }
+.dc-plan-item-actions { display: flex; gap: 6px; }
+.dc-plan-wall-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.configurator-shell .design-studio .dc-plan-wall-buttons button { min-height: 44px; border: 1px solid var(--studio-ui-line); border-radius: 8px; background: var(--studio-ui-surface); font-size: 12px; }
+.dc-plan-wall-selected { margin-top: 20px; padding-block: 14px; border-top: 1px solid var(--studio-ui-line); }
+.dc-plan-warnings { padding: 12px 14px; margin: 16px 0; border-left: 3px solid var(--studio-ui-accent); background: var(--studio-ui-surface); font-size: 12px; line-height: 1.6; }
+.dc-plan-warnings ul { margin: 8px 0 0; padding-left: 18px; }
+.dc-plan-footer { position: sticky; bottom: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 0; margin-top: 20px; border-top: 1px solid var(--studio-ui-line); background: var(--studio-ui-bg); }
+.dc-plan-footer p { font-size: 12px; color: var(--studio-ui-muted); margin: 0; line-height: 1.6; max-width: 450px; }
+.configurator-shell .design-studio .dc-plan-footer > button { flex-shrink: 0; min-height: 48px; padding: 13px 20px; border-radius: 12px; background: var(--studio-plan-accent); color: var(--studio-ui-button-text); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+.configurator-shell .design-studio .dc-room-plan-editor :is(button, svg, input):focus-visible { outline: 2px solid var(--studio-plan-accent); outline-offset: 3px; }
+.dc-room-plan-editor button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 900px) {
+  .dc-plan-layout { grid-template-columns: 1fr; gap: 20px; }
+  .dc-plan-inspector { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .dc-plan-inspector > :is(h3, .dc-plan-muted, .dc-plan-object-list, .dc-plan-edit-cabinet, .dc-plan-wall-form) { grid-column: 1 / -1; }
+  .dc-plan-inspector .dc-plan-selected { grid-column: 1 / -1; }
+  .dc-plan-paper { min-height: 300px; }
+  .dc-plan-size-fields { min-width: 0; }
+}
+@media (max-width: 600px) {
+  .configurator-shell .design-studio .dc-room-plan-editor { padding: 16px 12px 0; }
+  .dc-plan-heading { align-items: center; gap: 8px; }
+  .dc-plan-heading > span { font-size: 10px; }
+  .dc-plan-heading p { font-size: 9px; }
+  .dc-plan-mode { display: flex; }
+  .configurator-shell .design-studio .dc-plan-mode button { flex: 1; padding-inline: 9px; }
+  .dc-plan-paper { padding: 5px; min-height: 300px; border-radius: 14px; }
+  .dc-room-plan-svg { max-height: none; }
+  .dc-plan-inspector { display: block; }
+  .dc-plan-size-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .dc-plan-footer { flex-direction: column; gap: 10px; padding-block: 12px max(12px, env(safe-area-inset-bottom)); }
+  .dc-plan-footer p { text-align: center; font-size: 11px; }
+  .configurator-shell .design-studio .dc-plan-footer > button { width: 100%; justify-content: center; }
+  .configurator-shell .design-studio[data-plan='true'] .dc-stage-toolbar { margin-inline: 4px; }
+  .configurator-shell .design-studio[data-plan='true'] .dc-view-tabs { width: 100%; justify-content: space-between; }
+  .configurator-shell .design-studio[data-plan='true'] .dc-view-tabs button { flex: 1; padding-inline: 6px; font-size: 10px; }
+}

@@ -56,6 +56,16 @@ Instagram mevcut `instagramUrl` alanından gelir. Kullanıcının verdiği `http
 
 ## Görsel düzenleyici doğrulaması
 
+### Ek küre konumları
+
+Küre otomatik geçişleri yalnızca bölüm görünürken ve 3B görünüm hazır olduğunda 16 saniyede bir ilerler. Bir konumu elle seçmek veya küreyi sürüklemek otomatik geçişi durdurur; **Keşfe devam et** ile yeniden başlatılır. Kamera dönüşü 2,6 saniyedir; konum adı ve yüzeye oturan işaretçi dönüş tamamlanınca görünür. Hareket azaltma tercihinde otomatik geçiş ve kamera animasyonu kapalıdır. Tema değişimi aynı canvas/viewer üzerinde kalır.
+
+Türkiye için İstanbul ve İzmir de aynı seçim listesinde ayrı şehir konumları olarak korunur. Kartta şehir adı ve Türkiye gösterilir. Yayınlanmış ve ana sayfada seçilmiş bir İstanbul projesi yalnızca İstanbul yer tutucusunu değiştirir; İzmir kaybolmaz. Gerçek proje koordinatları şehir referans noktasından önceliklidir.
+
+Hollanda, Suudi Arabistan ve Katar, proje içeriği henüz girilmemişken de ana sayfa küresinde seçilebilir ülke konumlarıdır. Kartta ülke kodu ve boş içerik açıklaması gösterilir; örnek müşteri/proje/fotoğraf eklenmez. Gerçek içeriği eklerken Ülke → Şehir → Proje ilişkisini kurun, **Öne çıkar** seçeneğini açıp projeyi yayınlayın. Ana sayfada gösterilen ilk dört öne çıkan proje arasına girdiğinde ülke yer tutucusu ilgili şehir/proje kartına dönüşür; proje koordinatları varsa işaretçi o noktaya gider. Taslak veya öne çıkarılmamış kayıtlar yer tutucunun yerine geçmez. Ülke referans noktaları `src/lib/atlasLocations.ts` içindedir; gerçek proje verileri mevcut güvenli CMS sorgusundan gelir.
+
+Site ayarları → Sayfa ve menü metinleri içindeki **Teklif bağlantısı**, üst menüdeki başvuru düğmesinin metnidir; masaüstü ve mobil atölye menüsünde `/iletisim#proje-basvurusu` bölümünü açar. **Teklif küçük başlık**, **Teklif başlık ilk satır**, **Teklif başlık ikinci satır** ve **Teklif açıklama** aynı sayfadaki başvuru kartında görünür. Sayfanın üstündeki iletişim giriş metinleri ayrı İletişim alanlarından yönetilmeye devam eder. Görsel önizlemede başvuru kartının başlığına tıklamak native editörde ilgili Teklif alanını açar. Bu eşleme yeni veri alanı veya migration eklemez; `/teklif-al` kalıcı yönlendirmesi korunur.
+
 Yerel production derlemesi çalışırken:
 
 ```powershell

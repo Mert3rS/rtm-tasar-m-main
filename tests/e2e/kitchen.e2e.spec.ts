@@ -1,5 +1,14 @@
 import { expect, test, type Page } from '@playwright/test'
-import { decode } from '../../src/lib/configurator/config'
+import { decode, defaultConfig, encode } from '../../src/lib/configurator/config'
+
+async function choose(page: Page, name: string, option: string) {
+  await page.getByRole('combobox', { name, exact: true }).click()
+  await page
+    .getByRole('listbox', { name: `${name} seçenekleri`, exact: true })
+    .getByRole('option')
+    .filter({ hasText: option })
+    .click({ timeout: 10000 })
+}
 
 async function openKitchen(page: Page) {
   await page.setViewportSize({ width: 1440, height: 1000 })
@@ -14,7 +23,8 @@ async function openKitchen(page: Page) {
       return original.call(this)
     }
   })
-  await page.goto('http://localhost:3000/tasarim-olustur?urun=mutfak')
+  // These scenarios exercise existing straight designs; the new room start has its own review suite.
+  await page.goto(`http://localhost:3000/tasarim-olustur#c=${encode(defaultConfig('mutfak'))}`)
   await expect(page.locator('.dc-scene canvas')).toHaveAttribute(
     'aria-label',
     'Etkileşimli dolap önizlemesi',
@@ -24,7 +34,7 @@ async function openKitchen(page: Page) {
     await page.getByRole('button', { name: 'Seçenekler paneli', exact: true }).click()
 }
 
-test('independent upper widths, vitrin glass, finish presets and lighting survive a quote', async ({
+test('independent upper widths, vitrin glass, finish selections and lighting survive a quote', async ({
   page,
 }) => {
   test.setTimeout(120000)
@@ -55,7 +65,7 @@ test('independent upper widths, vitrin glass, finish presets and lighting surviv
   await expect.poll(() => decode(new URL(page.url()).hash).k?.modules?.upper.w[0]).toBe(40)
   await page.locator('.dc-steps button').nth(2).click()
   await page.getByRole('button', { name: 'Üst dolaplar', exact: true }).click()
-  await page.getByRole('combobox', { name: 'Bu modülün camı', exact: true }).selectOption('yivli')
+  await choose(page, 'Bu modülün camı', 'Yivli')
   await expect.poll(() => decode(new URL(page.url()).hash).k?.modules?.upper.glass[0]).toBe('yivli')
   await page.getByRole('button', { name: 'Seçime yaklaş', exact: true }).click()
   await expect(
@@ -64,13 +74,17 @@ test('independent upper widths, vitrin glass, finish presets and lighting surviv
   await page.screenshot({ path: '.tools/kitchen-qa/glass-focus.png' })
   await page.getByRole('button', { name: 'Tüm mutfağı göster', exact: true }).click()
   await page.locator('.dc-steps button').nth(3).click()
-  await page.getByRole('button', { name: /Orman & krem/ }).click()
-  await page.getByRole('combobox', { name: 'Cam çerçevesi', exact: true }).selectOption('bronz')
+  await page.locator('.dc-library-paint > summary').click()
+  await page.getByRole('button', { name: 'Kapak rengi: RAL 6028 Çam yeşili', exact: true }).click()
+  await page.locator('.dc-finish-details > summary').click()
+  await page.getByRole('checkbox', { name: 'İki renkli tasarım', exact: true }).check()
+  await page.getByRole('button', { name: 'Krem', exact: true }).click()
+  await choose(page, 'Cam çerçevesi', 'Bronz')
   await expect.poll(() => decode(new URL(page.url()).hash).o.iki).toBe(true)
   await page.screenshot({ path: '.tools/kitchen-qa/forest-cream.png' })
   await page.locator('.dc-steps button').nth(4).click()
-  await page.getByRole('combobox', { name: 'Baza ve ayak', exact: true }).selectOption('b10')
-  await page.getByRole('combobox', { name: 'Tezgâh', exact: true }).selectOption('porselen')
+  await choose(page, 'Baza ve ayak', '10 cm baza')
+  await choose(page, 'Tezgâh', 'Porselen')
   await page.getByRole('checkbox', { name: 'Gola profil LED', exact: true }).check()
   await page.getByRole('checkbox', { name: 'İç aydınlatma', exact: true }).check()
   await page.getByRole('button', { name: 'Koyu temaya geç', exact: true }).click()
@@ -111,7 +125,7 @@ test('L return accepts appliances and upper modules independently on mobile', as
     .toEqual({ row: 'returnLower', index: 2 })
   await page.getByRole('button', { name: 'Dönüş · üst dolaplar', exact: true }).click()
   await page.getByRole('button', { name: /Cam vitrin/, exact: true }).click()
-  await page.getByRole('combobox', { name: 'Bu modülün camı', exact: true }).selectOption('seffaf')
+  await choose(page, 'Bu modülün camı', 'Şeffaf')
   await page.screenshot({ path: '.tools/kitchen-qa/return-appliances.png' })
   await page.getByRole('button', { name: 'Teknik çizim', exact: true }).click()
   await expect(page.locator('.dc-technical.visible')).toContainText('Bulaşık makinesi')
@@ -147,7 +161,7 @@ test('kitchen layouts keep the canvas, survive sharing and show the same quote p
   })
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  await page.goto('http://localhost:3000/tasarim-olustur?urun=mutfak')
+  await page.goto(`http://localhost:3000/tasarim-olustur#c=${encode(defaultConfig('mutfak'))}`)
   await expect(page.locator('.dc-workspace')).toBeVisible()
   const panel = page.getByRole('button', { name: 'Seçenekler paneli', exact: true })
   if (await page.locator('.dc-workspace.dc-panel-hidden').count()) await panel.click()

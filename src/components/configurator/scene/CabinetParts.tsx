@@ -18,6 +18,7 @@ import {
 import { palette, type Config } from '@/lib/configurator/config'
 import { useSceneColors } from './SceneTheme'
 import { useReducedMotion } from '../useReducedMotion'
+import { useCatalogTexture } from './CatalogMaterial'
 
 type Vec = [number, number, number]
 export type Board = { p: Vec; s: Vec }
@@ -135,6 +136,7 @@ export function Boards({
   roughness = 0.7,
   metalness = 0,
   room = false,
+  textureId,
 }: {
   items: Board[]
   color: string
@@ -145,6 +147,7 @@ export function Boards({
   room?: boolean
   roughness?: number
   metalness?: number
+  textureId?: string
 }) {
   const colors = useSceneColors()
   const reduced = useReducedMotion()
@@ -154,6 +157,7 @@ export function Boards({
   const geometry = useMemo(() => new BoxGeometry(1, 1, 1), [])
   const repeatX = repeat?.[0],
     repeatY = repeat?.[1]
+  const catalogTexture = useCatalogTexture(textureId, repeatX ?? 1, repeatY ?? 1)
   const texture = useMemo(() => {
     const texture = wood
       ? woodTexture(room ? '#ffffff' : woodBase, room ? '#9f9f9f' : woodGrain)
@@ -165,19 +169,20 @@ export function Boards({
     if (texture && repeatX && repeatY) texture.repeat.set(repeatX, repeatY)
     return texture
   }, [wood, plaster, stone, repeatX, repeatY, woodBase, woodGrain, room])
+  const activeTexture = catalogTexture ?? texture
   const material = useMemo(
     () =>
       room
-        ? new MeshBasicMaterial({ map: texture, toneMapped: false })
+        ? new MeshBasicMaterial({ map: activeTexture, toneMapped: false })
         : new MeshStandardMaterial({
-            map: texture,
+            map: activeTexture,
             toneMapped: !room,
             bumpMap: plaster || (room && wood) ? texture : null,
             bumpScale: 0.008,
             roughness,
             metalness,
           }),
-    [texture, roughness, metalness, plaster, room, wood],
+    [texture, activeTexture, roughness, metalness, plaster, room, wood],
   )
   const targetColor = useMemo(() => new Color(color), [color])
   const invalidate = useThree((state) => state.invalidate)
@@ -256,6 +261,8 @@ export function Front({
   plumbingCutout = false,
   softMirror = false,
   tintedGlass = false,
+  textureId,
+  bottomHinged = false,
 }: {
   x: number
   y: number
@@ -278,6 +285,8 @@ export function Front({
   plumbingCutout?: boolean
   softMirror?: boolean
   tintedGlass?: boolean
+  textureId?: string
+  bottomHinged?: boolean
 }) {
   const colors = useSceneColors()
   const ref = useRef<Group>(null)
@@ -287,6 +296,7 @@ export function Front({
   const material = useRef<MeshPhysicalMaterial>(null)
   const [initialColor] = useState(color)
   const isOpen = open || localOpen
+  const faceTexture = useCatalogTexture(type !== 'cam' && type !== 'ayna' ? textureId : undefined)
   const texture = useMemo(
     () =>
       type === 'ayna' && softMirror
@@ -327,27 +337,41 @@ export function Front({
           ? -1.15
           : -1.25
         : 0
-    const slide = isOpen
-      ? type === 'cekmece'
-        ? depth * 0.65
-        : options.acilim === 'surgulu'
-          ? 0
-          : options.acilim === 'katlanir'
-            ? depth * 0.3
-            : 0
-      : 0
-    const side = isOpen && options.acilim === 'surgulu' ? (slideOffset ?? w * 0.75) : 0
-    const rotationX = type === 'klapa' ? rotation : 0
-    const rotationY = type === 'klapa' ? 0 : rotation
+    const slide =
+      isOpen && !bottomHinged
+        ? type === 'cekmece'
+          ? depth * 0.65
+          : options.acilim === 'surgulu'
+            ? 0
+            : options.acilim === 'katlanir'
+              ? depth * 0.3
+              : 0
+        : 0
+    const side =
+      isOpen && !bottomHinged && options.acilim === 'surgulu' ? (slideOffset ?? w * 0.75) : 0
+    const rotationX = bottomHinged ? (isOpen ? Math.PI / 2 : 0) : type === 'klapa' ? rotation : 0
+    const rotationY = bottomHinged || type === 'klapa' ? 0 : rotation
     group.rotation.x += (rotationX - group.rotation.x) * speed
     group.rotation.y += (rotationY - group.rotation.y) * speed
-    group.position.z += (frontZ + slide - group.position.z) * speed
+    // The mesh is centred 12 mm in front of this group. Compensate its
+    // centre-based rotation so the dishwasher's lower hinge stays fixed.
+    const angle = group.rotation.x
+    const targetZ = bottomHinged
+      ? frontZ + (h / 2) * Math.sin(angle) + 0.012 * (1 - Math.cos(angle))
+      : frontZ + slide
+    if (bottomHinged) {
+      group.position.y = y - (h / 2) * (1 - Math.cos(angle)) + 0.012 * Math.sin(angle)
+      group.position.z = targetZ
+    } else {
+      group.position.y = y
+      group.position.z += (targetZ - group.position.z) * speed
+    }
     group.position.x += (x - w / 2 + side - group.position.x) * speed
     if (material.current) material.current.color.lerp(target, speed)
     if (
       Math.abs(group.rotation.x - rotationX) > 0.001 ||
       Math.abs(group.rotation.y - rotationY) > 0.001 ||
-      Math.abs(group.position.z - frontZ - slide) > 0.001 ||
+      Math.abs(group.position.z - targetZ) > 0.001 ||
       Math.abs(group.position.x - x + w / 2 - side) > 0.001 ||
       (material.current && material.current.color.getHex() !== target.getHex())
     )
@@ -365,7 +389,8 @@ export function Front({
   const mirror = type === 'ayna'
   const textured = !glass && !mirror && (options.km === 'fluted' || options.km === 'cizgili')
   const verticalHandle =
-    options.kulp === 'cubuk' || (longHandle && ['gomme', 'kenar-profil'].includes(options.kulp))
+    (options.kulp === 'cubuk' && type !== 'cekmece' && type !== 'klapa') ||
+    (longHandle && ['gomme', 'kenar-profil'].includes(options.kulp))
   const handleLength = verticalHandle
     ? longHandle
       ? options.kulp === 'kenar-profil'
@@ -373,13 +398,14 @@ export function Front({
         : Math.min(options.kulp === 'gomme' ? 0.32 : 0.8, h * 0.45)
       : Math.min(0.15, h * 0.45)
     : 0.012
-  const handleY = longHandle && verticalHandle
-    ? 0
-    : options.kulp === 'gola'
-      ? h / 2 - 0.018
-      : verticalHandle
-        ? Math.min(h / 2 - 0.05, h / 2 - handleLength / 2 - 0.02)
-        : h / 2 - 0.05
+  const handleY =
+    longHandle && verticalHandle
+      ? 0
+      : options.kulp === 'gola'
+        ? h / 2 - 0.018
+        : verticalHandle
+          ? Math.min(h / 2 - 0.05, h / 2 - handleLength / 2 - 0.02)
+          : h / 2 - 0.05
   return (
     <group ref={ref} position={[x - w / 2, y, frontZ]}>
       <mesh
@@ -387,6 +413,7 @@ export function Front({
         castShadow
         onClick={(e) => {
           e.stopPropagation()
+          if (e.delta > 4) return
           onSelect()
           onToggle()
         }}
@@ -443,7 +470,17 @@ export function Front({
           emissiveIntensity={mirror && softMirror ? 0.55 : 0.06}
         />
       </mesh>
-      {glass || (!mirror && options.km === 'cerceveli') ? (
+      {faceTexture ? (
+        <mesh position={[w / 2, 0, 0.0212]} raycast={() => undefined}>
+          <planeGeometry args={[w - 0.004, h - 0.004]} />
+          <meshStandardMaterial
+            map={faceTexture}
+            color={color}
+            roughness={options.yuzey === 'Parlak' ? 0.18 : 0.65}
+          />
+        </mesh>
+      ) : null}
+      {glass || (!mirror && !faceTexture && options.km === 'cerceveli') ? (
         <Boards
           metalness={glass ? 0.75 : 0}
           roughness={glass ? 0.35 : 0.7}
@@ -474,7 +511,7 @@ export function Front({
           }))}
         />
       ) : null}
-      {textured ? (
+      {textured && !faceTexture ? (
         <Boards
           color={color}
           items={Array.from({ length: Math.min(40, Math.floor(w / 0.025)) }, (_, i) => ({

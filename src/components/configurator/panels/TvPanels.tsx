@@ -1,9 +1,8 @@
 'use client'
 
-import { palette, redistribute, type Options } from '@/lib/configurator/config'
+import { redistribute, type Options } from '@/lib/configurator/config'
 import {
   applyTvPreset,
-  applyTvStyle,
   assertTvFits,
   normalizeTvSelection,
   setTvCount,
@@ -12,7 +11,6 @@ import {
   setTvOption,
   setTvWidth,
   tvGeometry,
-  tvStyles,
 } from '@/lib/configurator/tv'
 import {
   tvKindNames,
@@ -396,38 +394,10 @@ export function TvInteriorPanel(props: PanelProps) {
     </>
   )
 }
-export function TvStylePanel({ config: c, edit, onApply }: PanelProps & { onApply?: () => void }) {
+export function TvStylePanel({ config: c, edit }: PanelProps) {
   if (!c.tvUnit) return null
   return (
     <>
-      <FieldGroup title="Hazır TV ünitesi kombinasyonları">
-        <div className="dc-kitchen-styles">
-          {tvStyles.map((style) => (
-            <button
-              type="button"
-              key={style.id}
-              aria-pressed={
-                c.o.renk === style.options.renk &&
-                c.o.kulp === style.options.kulp &&
-                c.tvUnit?.backdrop === style.backdrop
-              }
-              onClick={() => {
-                edit((draft) => applyTvStyle(draft, style.id))
-                onApply?.()
-              }}
-            >
-              <span className="dc-kitchen-style-swatches" aria-hidden="true">
-                <i style={{ background: palette[style.options.renk ?? 'beyaz'].hex }} />
-                <i style={{ background: palette[style.options.renk2 ?? 'mese'].hex }} />
-              </span>
-              <span>
-                <strong>{style.name}</strong>
-                <small>{style.detail}</small>
-              </span>
-            </button>
-          ))}
-        </div>
-      </FieldGroup>
       {c.tvUnit.upper.t.includes('glass') ? (
         <FieldGroup title="Vitrin çerçevesi">
           <SelectField

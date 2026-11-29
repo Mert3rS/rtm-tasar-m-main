@@ -1,0 +1,302 @@
+[
+  {
+    "group": "Beyazlar",
+    "colors": [
+      {
+        "code": "9016",
+        "name": "Trafik beyazı",
+        "hex": "#f1f0ea"
+      },
+      {
+        "code": "9010",
+        "name": "Saf beyaz",
+        "hex": "#f1ede1"
+      },
+      {
+        "code": "9003",
+        "name": "Sinyal beyazı",
+        "hex": "#eeeeea"
+      },
+      {
+        "code": "9001",
+        "name": "Krem beyaz",
+        "hex": "#e9e0d2"
+      },
+      {
+        "code": "9002",
+        "name": "Gri beyaz",
+        "hex": "#d7d5cb"
+      },
+      {
+        "code": "9018",
+        "name": "Papirüs beyazı",
+        "hex": "#cdd2c9"
+      },
+      {
+        "code": "1013",
+        "name": "İstiridye beyazı",
+        "hex": "#e3d9c6"
+      }
+    ]
+  },
+  {
+    "group": "Krem ve bejler",
+    "colors": [
+      {
+        "code": "1015",
+        "name": "Açık fildişi",
+        "hex": "#e6d2b5"
+      },
+      {
+        "code": "1014",
+        "name": "Fildişi",
+        "hex": "#ddc49b"
+      },
+      {
+        "code": "1001",
+        "name": "Bej",
+        "hex": "#d0b084"
+      },
+      {
+        "code": "1019",
+        "name": "Gri bej",
+        "hex": "#a08f7d"
+      },
+      {
+        "code": "7044",
+        "name": "İpek gri",
+        "hex": "#bdbaab"
+      },
+      {
+        "code": "7032",
+        "name": "Çakıl gri",
+        "hex": "#b5b0a1"
+      },
+      {
+        "code": "7030",
+        "name": "Taş gri",
+        "hex": "#8f8e84"
+      }
+    ]
+  },
+  {
+    "group": "Griler",
+    "colors": [
+      {
+        "code": "7047",
+        "name": "Tele gri",
+        "hex": "#c8c8c7"
+      },
+      {
+        "code": "7035",
+        "name": "Açık gri",
+        "hex": "#c5c7c4"
+      },
+      {
+        "code": "7040",
+        "name": "Pencere gri",
+        "hex": "#9da3a6"
+      },
+      {
+        "code": "7004",
+        "name": "Sinyal gri",
+        "hex": "#969992"
+      },
+      {
+        "code": "7036",
+        "name": "Platin gri",
+        "hex": "#9a9697"
+      },
+      {
+        "code": "7037",
+        "name": "Toz gri",
+        "hex": "#7a7b7a"
+      },
+      {
+        "code": "7039",
+        "name": "Kuvars gri",
+        "hex": "#6b665e"
+      },
+      {
+        "code": "7015",
+        "name": "Arduvaz gri",
+        "hex": "#51565c"
+      },
+      {
+        "code": "7024",
+        "name": "Grafit gri",
+        "hex": "#474a50"
+      },
+      {
+        "code": "7016",
+        "name": "Antrasit gri",
+        "hex": "#383e42"
+      },
+      {
+        "code": "7022",
+        "name": "Umbra gri",
+        "hex": "#4b4a44"
+      },
+      {
+        "code": "7021",
+        "name": "Siyah gri",
+        "hex": "#2e3234"
+      }
+    ]
+  },
+  {
+    "group": "Yeşiller",
+    "colors": [
+      {
+        "code": "6019",
+        "name": "Pastel yeşil",
+        "hex": "#b5cfa9"
+      },
+      {
+        "code": "6021",
+        "name": "Soluk yeşil",
+        "hex": "#8a9f7b"
+      },
+      {
+        "code": "6011",
+        "name": "Rezeda yeşili",
+        "hex": "#6c7c59"
+      },
+      {
+        "code": "6013",
+        "name": "Kamış yeşili",
+        "hex": "#7c765a"
+      },
+      {
+        "code": "6003",
+        "name": "Zeytin yeşili",
+        "hex": "#50533c"
+      },
+      {
+        "code": "6028",
+        "name": "Çam yeşili",
+        "hex": "#2d5546"
+      },
+      {
+        "code": "6005",
+        "name": "Yosun yeşili",
+        "hex": "#114232"
+      },
+      {
+        "code": "6009",
+        "name": "Köknar yeşili",
+        "hex": "#27352a"
+      }
+    ]
+  },
+  {
+    "group": "Maviler",
+    "colors": [
+      {
+        "code": "5024",
+        "name": "Pastel mavi",
+        "hex": "#6093ac"
+      },
+      {
+        "code": "5014",
+        "name": "Güvercin mavisi",
+        "hex": "#637d96"
+      },
+      {
+        "code": "5023",
+        "name": "Uzak mavi",
+        "hex": "#4d668e"
+      },
+      {
+        "code": "5000",
+        "name": "Menekşe mavi",
+        "hex": "#354d73"
+      },
+      {
+        "code": "5003",
+        "name": "Safir mavi",
+        "hex": "#1f3855"
+      },
+      {
+        "code": "5008",
+        "name": "Gri mavi",
+        "hex": "#26313b"
+      },
+      {
+        "code": "5011",
+        "name": "Çelik mavi",
+        "hex": "#1b2b3e"
+      }
+    ]
+  },
+  {
+    "group": "Kırmızı ve kahveler",
+    "colors": [
+      {
+        "code": "3015",
+        "name": "Açık pembe",
+        "hex": "#d8a0a6"
+      },
+      {
+        "code": "4009",
+        "name": "Pastel menekşe",
+        "hex": "#9d8692"
+      },
+      {
+        "code": "3012",
+        "name": "Bej kırmızı",
+        "hex": "#c6846d"
+      },
+      {
+        "code": "8023",
+        "name": "Turuncu kahve",
+        "hex": "#a65e2f"
+      },
+      {
+        "code": "3009",
+        "name": "Oksit kırmızı",
+        "hex": "#6d342d"
+      },
+      {
+        "code": "3005",
+        "name": "Şarap kırmızı",
+        "hex": "#59191f"
+      },
+      {
+        "code": "8025",
+        "name": "Soluk kahve",
+        "hex": "#755c48"
+      },
+      {
+        "code": "8028",
+        "name": "Toprak kahve",
+        "hex": "#4e3b31"
+      },
+      {
+        "code": "8017",
+        "name": "Çikolata kahve",
+        "hex": "#45322e"
+      },
+      {
+        "code": "8019",
+        "name": "Gri kahve",
+        "hex": "#403a3a"
+      }
+    ]
+  },
+  {
+    "group": "Siyahlar",
+    "colors": [
+      {
+        "code": "9004",
+        "name": "Sinyal siyah",
+        "hex": "#2b2b2c"
+      },
+      {
+        "code": "9005",
+        "name": "Derin siyah",
+        "hex": "#0e0e10"
+      }
+    ]
+  }
+]

@@ -402,7 +402,7 @@ export function kitchenModuleDetails(c: Config): [string, string][] {
 /** Explicit visitor choice; never imports company/CMS content. */
 export function applyKitchenPreset(c: Config, preset: 'reference' | 'compact' | 'balanced') {
   if (c.m !== 'mutfak') return
-  c.k ??= kitchenDefaults()
+  c.k = kitchenDefaults()
   const widths =
     preset === 'reference'
       ? [50, 60, 50, 80, 60]
@@ -410,6 +410,10 @@ export function applyKitchenPreset(c: Config, preset: 'reference' | 'compact' | 
         ? [60, 60, 60, 60]
         : [60, 60, 60, 60, 60, 60]
   c.d.w = sum(widths)
+  c.d.h = 88
+  c.d.d = 60
+  c.o.baza = 'b10'
+  c.o.tezgah = 'kuvars'
   c.r.main = {
     w: widths,
     lk: widths.map(() => false),

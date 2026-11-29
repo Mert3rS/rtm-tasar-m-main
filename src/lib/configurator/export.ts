@@ -4,6 +4,7 @@ import {
   interiorNames,
   optionName,
   palette,
+  finishColorName,
   productNames,
   type Config,
 } from './config'
@@ -12,6 +13,7 @@ import { tvDetails } from './tv'
 import { bathroomDetails } from './bathroom'
 import { entrywayDetails } from './entryway'
 import { wardrobeDetails } from './wardrobe'
+import { workspaceDetails } from './workspaceDetails'
 
 export function downloadUrl(url: string, name: string) {
   const a = document.createElement('a')
@@ -51,9 +53,14 @@ async function svgPng(svg: SVGSVGElement) {
     URL.revokeObjectURL(url)
   }
 }
-export async function exportPdf(c: Config, svg: SVGSVGElement, shareUrl?: string) {
+export async function exportPdf(
+  c: Config,
+  svg: SVGSVGElement,
+  shareUrl?: string,
+  images?: { name: string; data: string }[],
+) {
   const [{ jsPDF }, qr] = await Promise.all([import('jspdf'), import('qrcode')])
-  const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
+  const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true })
   const url = shareUrl || designUrl(c)
   pdf.addImage(await svgPng(svg), 'PNG', 8, 8, 228, 142)
   // Canvas text preserves Turkish glyphs without fetching a third-party font.
@@ -69,9 +76,9 @@ export async function exportPdf(c: Config, svg: SVGSVGElement, shareUrl?: string
   ctx.font = '24px Arial'
   const lines = [
     `${productNames[c.m]}  /  ${c.d.w} × ${c.d.h} × ${c.d.d} cm`,
-    `${c.o.malz} · ${c.o.yuzey} · ${palette[c.o.renk].name} · ${optionName(c.o.km)}`,
+    `${c.o.malz} · ${c.o.yuzey} · ${finishColorName(c.o)} · ${optionName(c.o.km)}`,
     `Kulp: ${optionName(c.o.kulp)} / ${optionName(c.o.krenk)} · Baza: ${optionName(c.o.baza)} · LED: ${c.o.led.map(optionName).join(', ') || 'Yok'}`,
-    `Bölmeler: ${c.r.main.w.join(' / ')} cm · Gövde 18 mm · Arkalık 8 mm · Kapak aralığı 3 mm`,
+    `Bölmeler: ${c.r.main.w.join(' / ')} cm · Gövde 18 mm · Arkalık 8 mm · Ön yüz payı 4 mm`,
     `${new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'long' }).format(new Date())} · RTM Tasarım`,
     'Ön tasarımdır. Üretim öncesi ölçü ve donanım uyumluluğu kontrol edilmelidir.',
   ]
@@ -92,11 +99,24 @@ export async function exportPdf(c: Config, svg: SVGSVGElement, shareUrl?: string
   pdf.setFontSize(9)
   pdf.textWithLink('Tasarimi tarayicida ac', 242, 78, { url })
   pdf.text('RTM / TASARIM', 242, 12)
+  for (const image of images ?? []) {
+    pdf.addPage()
+    pdf.addImage(image.data, 'PNG', 8, 8, 281, 175.625)
+    pdf.setFontSize(10)
+    pdf.text(`RTM / ${image.name} / 1600 x 1000`, 8, 194)
+  }
   const details = [
     `RTM TASARIM / ÖLÇÜ VE DONANIM LİSTESİ`,
-    ...(c.tvUnit ? tvDetails(c).flatMap(([label, value]) => [label, ...value.split(' · ')]) : c.bathroom ? bathroomDetails(c).flatMap(([label, value]) => [label, ...value.split(' · ')]) : c.entryway ? entrywayDetails(c).flatMap(([label, value]) => [label, ...value.split(' · ')]) : c.wardrobe
-      ? wardrobeDetails(c).flatMap(([label, value]) => [label, ...value.split(' · ')])
-      : []),
+    ...workspaceDetails(c).flatMap(([label, value]) => [label, ...value.split('\n')]),
+    ...(c.tvUnit
+      ? tvDetails(c).flatMap(([label, value]) => [label, ...value.split(' · ')])
+      : c.bathroom
+        ? bathroomDetails(c).flatMap(([label, value]) => [label, ...value.split(' · ')])
+        : c.entryway
+          ? entrywayDetails(c).flatMap(([label, value]) => [label, ...value.split(' · ')])
+          : c.wardrobe
+            ? wardrobeDetails(c).flatMap(([label, value]) => [label, ...value.split(' · ')])
+            : []),
     ...(c.k
       ? [
           'MUTFAK PLANI',

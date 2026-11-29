@@ -1,12 +1,35 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, NumberFieldValidation, TextField } from 'payload'
 
 import { isAuthenticated } from '../access/isAuthenticated'
 import { slugField } from '../fields/slug'
 import { photoGuideField } from '../fields/photoGuide'
+import { assignProjectSlug } from '../hooks/assignProjectSlug'
+
+export const projectSlugField = {
+  ...slugField,
+  admin: {
+    ...slugField.admin,
+    hidden: true,
+  },
+} satisfies TextField
+
+function validateCoordinatePair(otherField: string): NumberFieldValidation {
+  return (value, { siblingData }) => {
+    const otherValue =
+      siblingData && typeof siblingData === 'object'
+        ? Reflect.get(siblingData, otherField)
+        : undefined
+    const hasValue = value !== null && value !== undefined
+    const hasOtherValue = otherValue !== null && otherValue !== undefined
+
+    return hasValue === hasOtherValue || 'Küre konumu için enlem ve boylamı birlikte girin.'
+  }
+}
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
   labels: { singular: 'Proje', plural: 'Projeler' },
+  hooks: { beforeValidate: [assignProjectSlug] },
   access: {
     create: isAuthenticated,
     delete: isAuthenticated,
@@ -35,7 +58,7 @@ export const Projects: CollectionConfig = {
       label: 'Proje adı',
       required: true,
     },
-    slugField,
+    projectSlugField,
     {
       name: 'shortDescription',
       type: 'textarea',
@@ -53,6 +76,71 @@ export const Projects: CollectionConfig = {
       label: 'Şehir',
       relationTo: 'cities',
       required: true,
+      admin: {
+        description:
+          'Ülke bilgisi seçilen şehirden gelir. Kürede proje için daha kesin bir nokta gerekiyorsa aşağıdaki Küre konumu alanını doldurun.',
+      },
+    },
+    {
+      type: 'collapsible',
+      label: 'Küre konumu',
+      admin: {
+        description:
+          'Ana sayfadaki işaretçinin kesin yerini belirler. İki alanı da doldurun; boş bırakırsanız seçilen şehrin koordinatları kullanılır.',
+        initCollapsed: false,
+      },
+      fields: [
+        {
+          name: 'globeLocationPicker',
+          type: 'ui',
+          admin: {
+            components: {
+              Field: {
+                path: '/components/admin/CoordinateGlobePicker#CoordinateGlobePicker',
+                clientProps: {
+                  allowClear: true,
+                  label: 'Projenin kesin konumunu dünya üzerinden seçin',
+                  description:
+                    'Projeyi ana sayfadaki kürede göstermek istediğiniz noktaya tıklayın. Özel konumu temizlerseniz seçili şehrin koordinatları kullanılır.',
+                  latitudePath: 'globeLatitude',
+                  longitudePath: 'globeLongitude',
+                },
+              },
+            },
+          },
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'globeLatitude',
+              type: 'number',
+              label: 'Enlem',
+              min: -90,
+              max: 90,
+              admin: {
+                description: 'Kuzey pozitif, güney negatif. Örn. 41.0082',
+                step: 0.000001,
+                width: '50%',
+              },
+              validate: validateCoordinatePair('globeLongitude'),
+            },
+            {
+              name: 'globeLongitude',
+              type: 'number',
+              label: 'Boylam',
+              min: -180,
+              max: 180,
+              admin: {
+                description: 'Doğu pozitif, batı negatif. Örn. 28.9784',
+                step: 0.000001,
+                width: '50%',
+              },
+              validate: validateCoordinatePair('globeLatitude'),
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'description',

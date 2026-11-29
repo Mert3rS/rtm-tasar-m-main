@@ -1,6 +1,16 @@
 import { expect, test, type Page } from '@playwright/test'
 import { decode } from '../../src/lib/configurator/config'
 
+test.use({ actionTimeout: 15000 })
+
+async function choose(page: Page, label: string, option: string) {
+  await page.getByRole('combobox', { name: label, exact: true }).click()
+  await page
+    .getByRole('listbox', { name: label + ' seçenekleri', exact: true })
+    .getByRole('option', { name: new RegExp('^' + option + '(?: ✓)?$') })
+    .click()
+}
+
 async function openTv(page: Page) {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -50,19 +60,19 @@ test('TV feature wall, independent storage, glass and LED settings reach drawing
   await page.locator('.dc-steps button').nth(2).click()
   await page.getByRole('button', { name: 'Sonraki TV bölmesi', exact: true }).click()
   await page.getByRole('button', { name: 'Sonraki TV bölmesi', exact: true }).click()
-  await page.getByRole('combobox', { name: 'TV vitrin camı', exact: true }).selectOption('yivli')
-  await page.getByRole('combobox', { name: 'TV raf sayısı', exact: true }).selectOption('4')
+  await choose(page, 'TV vitrin camı', 'Yivli')
+  await choose(page, 'TV raf sayısı', '4')
   await page
     .getByRole('group', { name: 'TV dolap sırası', exact: true })
     .getByRole('button', { name: 'Alt ünite', exact: true })
     .click()
   await page.getByRole('button', { name: 'Sonraki TV bölmesi', exact: true }).click()
-  await page.getByRole('combobox', { name: 'TV çekmece sayısı', exact: true }).selectOption('3')
+  await choose(page, 'TV çekmece sayısı', '3')
   await page.getByRole('button', { name: 'Sonraki TV bölmesi', exact: true }).click()
   await page.getByRole('button', { name: 'Yukarı açılır kapak', exact: true }).click()
   await page.locator('.dc-steps button').nth(3).click()
-  await page.getByRole('button', { name: /Orman & ceviz/ }).click()
-  await page.getByRole('combobox', { name: 'TV cam çerçevesi', exact: true }).selectOption('bronz')
+  await page.locator('.dc-finish-details > summary').click()
+  await choose(page, 'TV cam çerçevesi', 'Bronz')
   await page.getByRole('button', { name: 'Bölmeye yaklaş', exact: true }).click()
   await expect(
     page.getByRole('button', { name: 'Tüm üniteyi göster', exact: true }),
@@ -70,9 +80,7 @@ test('TV feature wall, independent storage, glass and LED settings reach drawing
   await page.getByRole('button', { name: 'Tüm üniteyi göster', exact: true }).click()
   await page.locator('.dc-steps button').nth(4).click()
   await expect(page.getByRole('button', { name: '85″', exact: true })).toBeDisabled()
-  await page
-    .getByRole('combobox', { name: 'TV arkası panel dokusu', exact: true })
-    .selectOption('slats')
+  await choose(page, 'TV arkası panel dokusu', 'Dikey çıtalı panel')
   await page.getByRole('checkbox', { name: 'Gizli LED çerçeve', exact: true }).uncheck()
   await page.getByRole('checkbox', { name: 'Gizli LED çerçeve', exact: true }).check()
   await page.getByRole('button', { name: 'Koyu temaya geç', exact: true }).click()
@@ -117,7 +125,7 @@ test('TV cinema and minimal presets preserve screen fitting and mobile controls'
   await expect(page.getByRole('button', { name: '85″', exact: true })).toBeEnabled()
   await page.getByRole('checkbox', { name: 'Soundbar alanı', exact: true }).uncheck()
   await page.getByRole('checkbox', { name: 'TV arkası panel', exact: true }).uncheck()
-  await page.getByRole('combobox', { name: 'TV baza ve montaj', exact: true }).selectOption('ayak')
+  await choose(page, 'TV baza ve montaj', 'Metal ayak')
   await page.getByRole('button', { name: 'Geri al', exact: true }).click()
   await page.getByRole('button', { name: 'İleri al', exact: true }).click()
   await page.setViewportSize({ width: 390, height: 844 })

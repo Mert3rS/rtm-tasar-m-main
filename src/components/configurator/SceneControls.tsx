@@ -166,7 +166,8 @@ export function SceneControls({
         Varsayılana dön
       </button>
       <p className="dc-hint">
-        Bu tercihler yalnızca bu tarayıcıda saklanır; tasarım bağlantısına eklenmez.
+        Ortamda seçilen boya ve seramikler bu görüntü renklerinin üzerinde gösterilir. Bu tercihler
+        yalnızca bu tarayıcıda saklanır; tasarım bağlantısına eklenmez.
       </p>
     </section>
   )

@@ -1772,15 +1772,13 @@ html[data-studio-focus] .site-header-shell {
 
 /* The preview fills the workspace; summary is only opened from the top toolbar. */
 .configurator-shell .dc-expanded .dc-stage-toolbar {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
+  overflow: visible;
 }
 .configurator-shell .dc-expanded .dc-view-tools {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   width: auto;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   margin: 0;
   padding: 0 0 0 var(--studio-space-sm);
   border-top: 0;

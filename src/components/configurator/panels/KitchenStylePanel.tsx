@@ -1,57 +1,11 @@
 'use client'
 
-import { palette, type Config, type Options } from '@/lib/configurator/config'
+import { type Options } from '@/lib/configurator/config'
 import { ensureKitchenModules, kitchenRow, setKitchenKind } from '@/lib/configurator/kitchen'
 import { kitchenRowNames } from '@/lib/configurator/kitchenSchema'
-import { applyKitchenStyle, kitchenStyles } from '@/lib/configurator/kitchenStyles'
 import { FieldGroup, SelectField } from './Fields'
 import type { PanelProps } from './DesignPanels'
 
-export function KitchenStylePresets({
-  config: c,
-  edit,
-  onApply,
-}: {
-  config: Config
-  edit: PanelProps['edit']
-  onApply?: () => void
-}) {
-  return (
-    <FieldGroup title="Hazır renk kombinasyonları">
-      <p className="dc-hint">
-        Bir başlangıç seçin; renkleri ve detayları sonra ayrı ayrı değiştirebilirsiniz.
-      </p>
-      <div className="dc-kitchen-styles">
-        {kitchenStyles.map((preset) => (
-          <button
-            key={preset.id}
-            type="button"
-            aria-pressed={
-              c.o.renk === preset.options.renk &&
-              c.o.renk2 === preset.options.renk2 &&
-              c.o.kulp === preset.options.kulp &&
-              c.o.iki === preset.options.iki
-            }
-            onClick={() => { edit((draft) => applyKitchenStyle(draft, preset.id)); onApply?.() }}
-          >
-            <span className="dc-kitchen-style-swatches" aria-hidden="true">
-              <i style={{ background: palette[preset.options.renk ?? 'beyaz'].hex }} />
-              <i
-                style={{
-                  background: palette[preset.options.renk2 ?? preset.options.renk ?? 'beyaz'].hex,
-                }}
-              />
-            </span>
-            <span>
-              <strong>{preset.name}</strong>
-              <small>{preset.detail}</small>
-            </span>
-          </button>
-        ))}
-      </div>
-    </FieldGroup>
-  )
-}
 export function KitchenGlassPanel(props: PanelProps) {
   const { config: c, edit, kitchenSelection, onKitchenSelect } = props
   const key =

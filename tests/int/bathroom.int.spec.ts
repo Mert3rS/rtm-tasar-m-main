@@ -33,7 +33,12 @@ describe('Advanced bathroom', () => {
     expect(g.totalWidth).toBe(162)
     expect(decode(encode(c))).toEqual(c)
     expect(designMessage(c, 'https://rtm.example/t/DEMO')).toContain('42 × 140 × 30 cm')
-    expect(configSchema.safeParse({ ...c, bathroom: { ...c.bathroom, sideCabinet: { width: 2, height: 140, depth: 30, gap: 20 } } }).success).toBe(false)
+    expect(
+      configSchema.safeParse({
+        ...c,
+        bathroom: { ...c.bathroom, sideCabinet: { width: 2, height: 140, depth: 30, gap: 20 } },
+      }).success,
+    ).toBe(false)
   })
   it.each(['reference', 'compact', 'double'] as const)(
     'validates the %s preset with consistent counter and wall geometry',
@@ -167,7 +172,7 @@ describe('Advanced bathroom', () => {
         inquiryType: 'quote',
         fullName: 'DEMO Test',
         email: 'demo@example.test',
-        phone: '+905551112233',
+        phone: '905551112233',
         projectCity: 'DEMO İl',
         message: 'Banyo ön tasarımı.',
         projectCategory: 'general',

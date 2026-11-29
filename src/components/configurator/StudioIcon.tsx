@@ -25,6 +25,12 @@ const paths = {
   keyboard: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M18 10h.01M7 14h.01M10 14h7',
   info: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.01',
   layers: 'm12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+  search: 'M21 21l-6-6M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0',
+  triangle: 'm12 3 10 17H2zM12 3v.01M2 20v.01M22 20v.01',
+  move: 'M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4',
+  up: 'M12 20V4m-6 6 6-6 6 6',
+  down: 'M12 4v16m-6-6 6 6 6-6',
+  ruler: 'm4 18 14-14 3 3L7 21zM14 8l2 2M10 12l2 2M6 16l2 2',
 } satisfies Record<string, string>
 
 export function StudioIcon({ name }: { name: keyof typeof paths }) {

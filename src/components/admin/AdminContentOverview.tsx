@@ -574,7 +574,7 @@ export async function AdminContentOverview({
         collectionSection(
           'Küre ve seçili işler',
           'projects',
-          '“Öne çıkar” işaretli yayınlanmış ilk dört projenin kapağı ve kısa açıklaması kullanılır. Küre ayrıca geçerli şehir / ülke koordinatları ister. Projenin kapağını değiştirmek o projenin diğer fotoğraf alanlarını da etkiler.',
+          '“Öne çıkar” işaretli yayınlanmış ilk dört projenin kapağı, kısa açıklaması ve proje ekranındaki Küre konumu kullanılır. Projede kesin koordinat boşsa seçilen şehrin koordinatına dönülür. Projenin kapağını değiştirmek o projenin diğer fotoğraf alanlarını da etkiler.',
           home.status === 'fulfilled' ? liveCards(home.value.projects, 'projects') : [],
           '/#one-cikan',
         ),

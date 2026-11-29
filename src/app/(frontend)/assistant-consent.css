@@ -1364,6 +1364,17 @@ html[data-consent-sheet] .assistant-dock {
     touch-action: none;
     cursor: grab;
   }
+  .assistant-header-actions {
+    gap: 2px;
+  }
+  .assistant-icon-button {
+    width: 48px;
+    height: 48px;
+  }
+  .assistant-icon-button svg {
+    width: 22px;
+    height: 22px;
+  }
   .assistant-grip {
     display: block;
     position: absolute;

@@ -1,16 +1,28 @@
 @import 'tailwindcss';
 @import './workshop.css';
 @import './assistant-consent.css';
+@import './studio-workspace.css';
+@import './room-plan.css';
+@import './kitchen-planning.css';
 
 /* Furniture studio: public theme tokens, isolated from Payload admin. */
 :root {
   --studio-ui-bg: #f6f3ee;
+  --studio-review-backdrop: #24272b;
+  --studio-plan-accent: #245bd7;
+  --studio-plan-floor: #f5f6fa;
+  --studio-plan-object: #f2f0e9;
+  --studio-plan-selection: #e4edff;
   --studio-ui-surface: #ffffff;
   --studio-ui-muted-surface: #eeeae3;
   --studio-ui-line: #dedbd4;
   --studio-ui-text: #18263b;
   --studio-ui-muted: #626873;
   --studio-ui-accent: #916b32;
+  --studio-measure-line: #65758a;
+  --studio-triangle-one: #21856c;
+  --studio-triangle-two: #b77420;
+  --studio-triangle-three: #3876b8;
   --studio-ui-bronze: #b88a44;
   --studio-ui-button: #0b1f44;
   --studio-ui-button-text: #ffffff;
@@ -37,6 +49,10 @@
   --studio-button-text: #f7f1e7;
 }
 [data-theme='dark'] {
+  --studio-plan-accent: #8cb5ff;
+  --studio-plan-floor: #202938;
+  --studio-plan-object: #303b4b;
+  --studio-plan-selection: #263f66;
   --studio-ui-bg: #0f1420;
   --studio-ui-surface: #171d2b;
   --studio-ui-muted-surface: #222b3b;
@@ -44,6 +60,10 @@
   --studio-ui-text: #edf0f5;
   --studio-ui-muted: #aab3c3;
   --studio-ui-accent: #d5b17a;
+  --studio-measure-line: #bdcde0;
+  --studio-triangle-one: #70d2b4;
+  --studio-triangle-two: #efc16f;
+  --studio-triangle-three: #8cbdf1;
   --studio-ui-bronze: #b88a44;
   --studio-ui-button: #bbcde8;
   --studio-ui-button-text: #0b1f44;
@@ -5692,6 +5712,12 @@ html[data-magicui-theme-vt='active']::view-transition {
   color: var(--foreground);
   border-left: 2px solid var(--accent);
   padding-left: 8px;
+}
+.inquiry-captcha-status .field-error {
+  max-width: 40rem;
+  margin: 24px 0;
+  font-size: 13px;
+  line-height: 1.6;
 }
 .inquiry-submit:disabled {
   cursor: wait;

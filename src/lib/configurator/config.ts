@@ -5,6 +5,9 @@ import { entrywaySchema, defaultEntryway, entrywayFitError } from './entrywaySch
 import { bathroomSchema, defaultBathroom, bathroomFitError } from './bathroomSchema'
 import { tvUnitSchema, defaultTvUnit, tvFitError } from './tvSchema'
 import { materialSchema, surfaceSchema, ralSchema } from './finishSchema'
+import { workspaceSchema } from './workspaceSchema'
+import roomColorData from './room-colors.json'
+const cabinetPaints = roomColorData.flatMap((group) => group.colors)
 
 const sizes = z.array(z.number().finite().min(5).max(600)).min(1).max(12)
 export const fronts = ['kapak', 'cekmece', 'acik', 'cam', 'klapa', 'ayna'] as const
@@ -39,6 +42,8 @@ export const configSchema = z
   .object({
     v: z.literal(2),
     m: z.enum(products),
+    // Optional: existing v2 links/share identifiers remain unchanged until the room is edited.
+    studio: workspaceSchema.optional(),
     // Optional so existing v2 links keep their original data and canonical share IDs.
     k: z
       .object({
@@ -115,6 +120,11 @@ export const configSchema = z
   })
   .strict()
   .superRefine((c, ctx) => {
+    if (new TextEncoder().encode(JSON.stringify(c)).byteLength > 21000)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Tasarım bağlantı sınırına ulaştı. Bazı mekân öğelerini kaldırın.',
+      })
     if (c.k && c.m !== 'mutfak')
       ctx.addIssue({
         code: 'custom',
@@ -133,19 +143,47 @@ export const configSchema = z
       })
     const r = c.r.main
     if (c.tvUnit) {
-      if (c.m !== 'tv' || c.o.acilim !== 'mentese') ctx.addIssue({ code: 'custom', message: 'TV yerleşimi yalnızca TV ünitesinde ve menteşeli sistemde kullanılabilir.' })
+      if (c.m !== 'tv' || c.o.acilim !== 'mentese')
+        ctx.addIssue({
+          code: 'custom',
+          message: 'TV yerleşimi yalnızca TV ünitesinde ve menteşeli sistemde kullanılabilir.',
+        })
       const error = tvFitError(c.tvUnit, r.w, c.d.h, c.d.d, baseHeight(c), c.o.tv)
       if (error) ctx.addIssue({ code: 'custom', message: error })
     }
     if (c.bathroom) {
-      if (c.m !== 'banyo' || c.o.acilim !== 'mentese' || !['asma', 'b0', 'b8', 'b10', 'b12', 'ayak'].includes(c.o.baza))
-        ctx.addIssue({ code: 'custom', message: 'Banyo yerleşimi yalnızca banyo dolabında ve menteşeli kapaklarda kullanılabilir.' })
-      const error = bathroomFitError(c.bathroom, r.w, c.d.h, c.d.d, baseHeight(c), c.o.baza === 'asma')
+      if (
+        c.m !== 'banyo' ||
+        c.o.acilim !== 'mentese' ||
+        !['asma', 'b0', 'b8', 'b10', 'b12', 'ayak'].includes(c.o.baza)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          message:
+            'Banyo yerleşimi yalnızca banyo dolabında ve menteşeli kapaklarda kullanılabilir.',
+        })
+      const error = bathroomFitError(
+        c.bathroom,
+        r.w,
+        c.d.h,
+        c.d.d,
+        baseHeight(c),
+        c.o.baza === 'asma',
+      )
       if (error) ctx.addIssue({ code: 'custom', message: error })
     }
     if (c.entryway) {
-      if (c.m !== 'portmanto' || c.entryway.layouts.length !== r.w.length || r.w.some((width) => width < 40) || c.o.acilim !== 'mentese')
-        ctx.addIssue({ code: 'custom', message: 'Vestiyer dizileri eşleşmeli; bölmeler en az 40 cm ve kapaklar menteşeli olmalı.' })
+      if (
+        c.m !== 'portmanto' ||
+        c.entryway.layouts.length !== r.w.length ||
+        r.w.some((width) => width < 40) ||
+        c.o.acilim !== 'mentese'
+      )
+        ctx.addIssue({
+          code: 'custom',
+          message:
+            'Vestiyer dizileri eşleşmeli; bölmeler en az 40 cm ve kapaklar menteşeli olmalı.',
+        })
       const error = entrywayFitError(c.entryway, c.d.h, baseHeight(c), c.d.d)
       if (error) ctx.addIssue({ code: 'custom', message: error })
     }
@@ -220,7 +258,10 @@ export const configSchema = z
       ctx.addIssue({ code: 'custom', message: 'Ölçü toplamları tutarsız.' })
     if (!Object.hasOwn(palette, c.o.renk) || !Object.hasOwn(palette, c.o.renk2))
       ctx.addIssue({ code: 'custom', message: 'Geçersiz renk.' })
-    if (c.bathroom?.sideCabinet?.finish && !Object.hasOwn(palette, c.bathroom.sideCabinet.finish.renk))
+    if (
+      c.bathroom?.sideCabinet?.finish &&
+      !Object.hasOwn(palette, c.bathroom.sideCabinet.finish.renk)
+    )
       ctx.addIssue({ code: 'custom', message: 'Geçersiz boy dolabı rengi.' })
     for (const key of ['w', 'h', 'd'] as const) {
       const [min, max] = limits[c.m][key]
@@ -407,19 +448,41 @@ export function defaultConfig(m: Config['m'] = 'ozel'): Config {
       },
     },
     o: {
-      malz: m === 'tv' ? 'Lake' : m === 'gardirop' || m === 'portmanto' || m === 'banyo' ? 'MDF-lam' : 'Akrilik',
+      malz:
+        m === 'tv'
+          ? 'Lake'
+          : m === 'gardirop' || m === 'portmanto' || m === 'banyo'
+            ? 'MDF-lam'
+            : 'Akrilik',
       yuzey: m === 'mutfak' ? 'Süper mat' : 'Mat',
       km: m === 'banyo' ? 'fluted' : 'duz',
-      renk: m === 'tv' ? 'kasmir' : m === 'banyo' ? 'acik-mese' : m === 'gardirop' || m === 'portmanto' ? 'fildisi' : 'antrasit',
+      renk:
+        m === 'tv'
+          ? 'kasmir'
+          : m === 'banyo'
+            ? 'acik-mese'
+            : m === 'gardirop' || m === 'portmanto'
+              ? 'fildisi'
+              : 'antrasit',
       iki: m === 'portmanto' || m === 'banyo' || m === 'tv',
       renk2: m === 'banyo' ? 'fildisi' : 'mese',
       ral: '',
       govde: m === 'gardirop' || m === 'portmanto' ? 'beyaz' : 'kapak',
       kulp: m === 'tv' ? 'bas-ac' : m === 'gardirop' || m === 'portmanto' ? 'cubuk' : 'gola',
-      krenk: m === 'mutfak' || m === 'gardirop' || m === 'portmanto' || m === 'banyo' ? 'siyah' : 'beyaz',
+      krenk:
+        m === 'mutfak' || m === 'gardirop' || m === 'portmanto' || m === 'banyo'
+          ? 'siyah'
+          : 'beyaz',
       baza: m === 'banyo' || m === 'tv' ? 'asma' : 'b12',
       tezgah: m === 'banyo' ? 'porselen' : m === 'mutfak' ? 'kuvars' : 'karar',
-      led: m === 'tv' ? ['alt', 'ic', 'raf'] : m === 'banyo' ? ['alt', 'ic'] : m === 'mutfak' ? ['alt'] : ['ic'],
+      led:
+        m === 'tv'
+          ? ['alt', 'ic', 'raf']
+          : m === 'banyo'
+            ? ['alt', 'ic']
+            : m === 'mutfak'
+              ? ['alt']
+              : ['ic'],
       acilim: 'mentese',
       ust: m === 'mutfak' || m === 'banyo' || m === 'tv',
       camc: 'siyah',
@@ -471,7 +534,8 @@ export function resize(c: Config, key: keyof Config['d'], value: number) {
     g.h = redistribute(g.h, g.lk.map(Boolean), c.d.h - baseHeight(c), 5)
   })
   syncKitchenRows(c)
-  if (c.bathroom) c.bathroom.upper.w = redistribute(c.bathroom.upper.w, c.bathroom.upper.lk, c.d.w, 30)
+  if (c.bathroom)
+    c.bathroom.upper.w = redistribute(c.bathroom.upper.w, c.bathroom.upper.lk, c.d.w, 30)
   if (c.tvUnit) c.tvUnit.upper.w = redistribute(c.tvUnit.upper.w, c.tvUnit.upper.lk, c.d.w, 30)
 }
 export function syncKitchenRows(c: Config) {
@@ -544,6 +608,7 @@ export const limits: Record<Config['m'], Record<keyof Config['d'], [number, numb
   ozel: { w: [30, 600], h: [40, 300], d: [20, 100] },
 }
 export const ralColors: Record<string, string> = {
+  ...Object.fromEntries(cabinetPaints.map((color) => [color.code, color.hex])),
   '9001': '#e9e0d2',
   '9003': '#ecece7',
   '9005': '#151619',
@@ -559,4 +624,12 @@ export function colorHex(o: Options) {
   return o.ral.startsWith('#')
     ? o.ral
     : ralColors[o.ral.replace(/RAL\s*/, '')] || palette[o.renk].hex
+}
+export function finishColorName(o: Options) {
+  if (!o.ral) return palette[o.renk].name
+  const code = o.ral.replace(/RAL\s*/, '')
+  const color = cabinetPaints.find((color) =>
+    o.ral.startsWith('#') ? color.hex.toLowerCase() === o.ral.toLowerCase() : color.code === code,
+  )
+  return color ? `RAL ${color.code} ${color.name}` : o.ral
 }

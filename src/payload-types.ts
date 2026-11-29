@@ -243,6 +243,8 @@ export interface Country {
   createdAt: string;
 }
 /**
+ * Şehir ve ülke bilgisini burada tanımlayın. Bir projede özel Küre konumu girilmezse işaretçi bu şehir koordinatlarını kullanır.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cities".
  */
@@ -251,7 +253,13 @@ export interface City {
   name: string;
   slug: string;
   country: number | Country;
+  /**
+   * Kuzey pozitif, güney negatif. Örn. 41.0082
+   */
   latitude: number;
+  /**
+   * Doğu pozitif, batı negatif. Örn. 28.9784
+   */
   longitude: number;
   updatedAt: string;
   createdAt: string;
@@ -290,7 +298,18 @@ export interface Project {
    * Proje arşivi ve ana sayfanın seçili proje kartlarındaki kısa metin. Detay sayfasının uzun anlatımı için Proje anlatımı alanını kullanın.
    */
   shortDescription: string;
+  /**
+   * Ülke bilgisi seçilen şehirden gelir. Kürede proje için daha kesin bir nokta gerekiyorsa aşağıdaki Küre konumu alanını doldurun.
+   */
   city: number | City;
+  /**
+   * Kuzey pozitif, güney negatif. Örn. 41.0082
+   */
+  globeLatitude?: number | null;
+  /**
+   * Doğu pozitif, batı negatif. Örn. 28.9784
+   */
+  globeLongitude?: number | null;
   /**
    * Yalnızca proje detayındaki uzun açıklama. Kartların kısa metnini değiştirmez.
    */
@@ -1124,6 +1143,8 @@ export interface ProjectsSelect<T extends boolean = true> {
   slug?: T;
   shortDescription?: T;
   city?: T;
+  globeLatitude?: T;
+  globeLongitude?: T;
   description?: T;
   categories?: T;
   coverImage?: T;
@@ -1531,17 +1552,21 @@ export interface SiteSetting {
      */
     heroButton?: string | null;
     /**
-     * Başlığın iki satırı hem animasyonun kapanışında hem hemen altındaki iletişim kartında kullanılır. Açıklama yalnızca iletişim kartında görünür.
+     * Ana sayfada açılıştan sonra yer alan atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.
      */
-    ctaHeading?: string | null;
+    studioHeading?: string | null;
     /**
-     * Başlığın iki satırı hem animasyonun kapanışında hem hemen altındaki iletişim kartında kullanılır. Açıklama yalnızca iletişim kartında görünür.
+     * Ana sayfada açılıştan sonra yer alan atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.
      */
-    ctaEmphasis?: string | null;
+    studioEmphasis?: string | null;
     /**
-     * Başlığın iki satırı hem animasyonun kapanışında hem hemen altındaki iletişim kartında kullanılır. Açıklama yalnızca iletişim kartında görünür.
+     * Ana sayfada açılıştan sonra yer alan atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.
      */
-    ctaDescription?: string | null;
+    studioDescription?: string | null;
+    /**
+     * Ana sayfada açılıştan sonra yer alan atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.
+     */
+    studioButton?: string | null;
     /**
      * Kürenin ve seçili proje kartının üstündeki bölüm başlığı. Kartın fotoğrafı ve açıklaması ilgili projede düzenlenir.
      */
@@ -1583,21 +1608,17 @@ export interface SiteSetting {
      */
     modelsEmphasis?: string | null;
     /**
-     * Ana sayfanın alt kısmındaki atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.
+     * Başlığın iki satırı hem animasyonun kapanışında hem ana sayfanın sonundaki iletişim kartında kullanılır. Açıklama yalnızca iletişim kartında görünür.
      */
-    studioHeading?: string | null;
+    ctaHeading?: string | null;
     /**
-     * Ana sayfanın alt kısmındaki atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.
+     * Başlığın iki satırı hem animasyonun kapanışında hem ana sayfanın sonundaki iletişim kartında kullanılır. Açıklama yalnızca iletişim kartında görünür.
      */
-    studioEmphasis?: string | null;
+    ctaEmphasis?: string | null;
     /**
-     * Ana sayfanın alt kısmındaki atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.
+     * Başlığın iki satırı hem animasyonun kapanışında hem ana sayfanın sonundaki iletişim kartında kullanılır. Açıklama yalnızca iletişim kartında görünür.
      */
-    studioDescription?: string | null;
-    /**
-     * Ana sayfanın alt kısmındaki atölye tanıtımı. Yanındaki hareketli çizim, uygulamanın sabit tanıtım animasyonudur; müşteri proje fotoğrafı değildir.
-     */
-    studioButton?: string | null;
+    ctaDescription?: string | null;
   };
   siteCopy?: {
     /**
@@ -1705,35 +1726,35 @@ export interface SiteSetting {
      */
     showroomDescription?: string | null;
     /**
-     * İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.
+     * İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.
      */
     contactEyebrow?: string | null;
     /**
-     * İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.
+     * İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.
      */
     contactTitle?: string | null;
     /**
-     * İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.
+     * İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.
      */
     contactTitleSecond?: string | null;
     /**
-     * İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.
+     * İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.
      */
     contactDescription?: string | null;
     /**
-     * İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.
+     * İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.
      */
     quoteEyebrow?: string | null;
     /**
-     * İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.
+     * İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.
      */
     quoteTitle?: string | null;
     /**
-     * İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.
+     * İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.
      */
     quoteTitleSecond?: string | null;
     /**
-     * İletişim ve teklif formu sayfalarının ziyaretçiye görünen giriş metinleri.
+     * İletişim alanları /iletisim sayfasının girişini, Teklif alanları aynı sayfadaki proje başvuru bölümünün başlık ve açıklamasını yönetir. Üst menüdeki Teklif bağlantısı bu bölüme gider.
      */
     quoteDescription?: string | null;
     /**
@@ -2035,9 +2056,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         heroEyebrow?: T;
         heroHeading?: T;
         heroButton?: T;
-        ctaHeading?: T;
-        ctaEmphasis?: T;
-        ctaDescription?: T;
+        studioHeading?: T;
+        studioEmphasis?: T;
+        studioDescription?: T;
+        studioButton?: T;
         atlasHeading?: T;
         atlasEmphasis?: T;
         atlasDescription?: T;
@@ -2048,10 +2070,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         servicesEmphasis?: T;
         modelsHeading?: T;
         modelsEmphasis?: T;
-        studioHeading?: T;
-        studioEmphasis?: T;
-        studioDescription?: T;
-        studioButton?: T;
+        ctaHeading?: T;
+        ctaEmphasis?: T;
+        ctaDescription?: T;
       };
   siteCopy?:
     | T

@@ -133,9 +133,9 @@ export function SiteHeader({
           <Link
             aria-current={isCurrent('/iletisim') ? 'page' : undefined}
             className="header-project-link"
-            href="/iletisim"
+            href="/iletisim#proje-basvurusu"
           >
-            {brand.siteCopy.navContact} <span aria-hidden="true">↗</span>
+            {brand.siteCopy.navQuote} <span aria-hidden="true">↗</span>
           </Link>
           <ThemeToggle />
           <button
@@ -179,8 +179,12 @@ export function SiteHeader({
         ))}
         {compact ? (
           <div className="mobile-studio-actions">
-            <Link className="header-project-link" href="/iletisim" onClick={() => setIsOpen(false)}>
-              {brand.siteCopy.navContact} <span aria-hidden="true">↗</span>
+            <Link
+              className="header-project-link"
+              href="/iletisim#proje-basvurusu"
+              onClick={() => setIsOpen(false)}
+            >
+              {brand.siteCopy.navQuote} <span aria-hidden="true">↗</span>
             </Link>
             <ThemeToggle />
           </div>

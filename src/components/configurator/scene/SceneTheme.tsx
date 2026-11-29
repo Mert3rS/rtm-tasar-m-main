@@ -5,6 +5,7 @@ import { useTheme } from '@/components/theme/ThemeProvider'
 
 export const sceneTokenNames = [
   'viewport',
+  'review-backdrop',
   'floor',
   'wall',
   'bath-wall',
@@ -25,6 +26,10 @@ export const sceneTokenNames = [
   'human',
   'gold',
   'bronze',
+  'measure-line',
+  'triangle-one',
+  'triangle-two',
+  'triangle-three',
 ] as const
 type SceneColors = Record<(typeof sceneTokenNames)[number], string>
 export const SceneThemeContext = createContext<SceneColors | null>(null)
@@ -46,6 +51,7 @@ export function useSceneTheme() {
       styles.getPropertyValue(`--studio-${name}`).trim()
     return {
       viewport: read('viewport'),
+      'review-backdrop': read('review-backdrop'),
       floor: read('floor'),
       wall: read('wall'),
       'bath-wall': read('bath-wall'),
@@ -66,6 +72,10 @@ export function useSceneTheme() {
       human: read('human'),
       gold: styles.getPropertyValue('--material-altin').trim(),
       bronze: styles.getPropertyValue('--material-bronz').trim(),
+      'measure-line': read('measure-line'),
+      'triangle-one': read('triangle-one'),
+      'triangle-two': read('triangle-two'),
+      'triangle-three': read('triangle-three'),
     }
   }, [theme])
 }

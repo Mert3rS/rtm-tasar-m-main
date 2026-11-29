@@ -28,7 +28,7 @@ import { NumberField, SelectField, Toggle, FieldGroup } from './Fields'
 import { StudioSuggestion } from '../StudioSuggestion'
 import { KitchenPanel } from './KitchenPanel'
 import { KitchenSectionsPanel, KitchenInteriorPanel } from './KitchenModulePanels'
-import { KitchenStylePresets, KitchenGlassPanel } from './KitchenStylePanel'
+import { KitchenGlassPanel } from './KitchenStylePanel'
 import type { KitchenSelection } from '@/lib/configurator/kitchenSchema'
 import { WardrobeStartPanel, WardrobeSectionsPanel, WardrobeInteriorPanel, WardrobeStylePanel, WardrobeDetailsPanel } from './WardrobePanels'
 import { assertWardrobeFits } from '@/lib/configurator/wardrobe'
@@ -433,10 +433,10 @@ export function InteriorPanel(props: PanelProps) {
     </>
   )
 }
-function Colors({ value, onChange }: { value: string; onChange: (s: string) => void }) {
+function Colors({ value, onChange, woodOnly = false }: { value: string; onChange: (s: string) => void; woodOnly?: boolean }) {
   return (
     <div className="dc-swatches">
-      {Object.entries(palette).map(([key, color]) => (
+      {Object.entries(palette).filter(([, color]) => !woodOnly || color.wood).map(([key, color]) => (
         <button
           key={key}
           title={color.name}
@@ -467,11 +467,10 @@ export function FinishPanel(props: PanelProps) {
   return (
     <>
       {c.bathroom ? <BathroomRowPicker {...props} /> : null}
-      {c.k ? <KitchenStylePresets config={c} edit={edit} onApply={() => { setRalDraft(null); setError('') }} /> : null}
-      {c.wardrobe ? <WardrobeStylePanel {...props} onApply={() => { setRalDraft(null); setError('') }} /> : null}
-      {c.entryway ? <EntrywayStylePanel {...props} onApply={() => { setRalDraft(null); setError('') }} /> : null}
-      {c.bathroom ? <BathroomStylePanel {...props} onApply={() => { setRalDraft(null); setError('') }} /> : null}
-      {c.tvUnit ? <TvStylePanel {...props} onApply={() => { setRalDraft(null); setError('') }} /> : null}
+      {c.wardrobe ? <WardrobeStylePanel {...props} /> : null}
+      {c.entryway ? <EntrywayStylePanel {...props} /> : null}
+      {c.bathroom ? <BathroomStylePanel {...props} /> : null}
+      {c.tvUnit ? <TvStylePanel {...props} /> : null}
       {!c.k && !c.wardrobe && !c.entryway && !c.bathroom && !c.tvUnit ? <FieldGroup title="Kapak düzeni">
         <CellPicker {...props} />
         <SelectField
@@ -529,8 +528,9 @@ export function FinishPanel(props: PanelProps) {
           ))}
         </div>
       </FieldGroup>
-      <FieldGroup title="Renk paleti" id="design-color-palette">
+      <FieldGroup title="Ahşap ve gövde ayrıntıları">
         <Colors
+          woodOnly
           value={o.renk}
           onChange={(v) =>
             edit((d) => {

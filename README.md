@@ -1,5 +1,7 @@
 # RTM Tasarım
 
+Tasarım atölyesinin katalog, 3B mekân yerleşimi ve dosya çıktıları: [Katalog ve mekân rehberi](docs/studio-workspace.md). `/tasarim-olustur` altında **Katalog ve mekân** ve **Çıktılar** araçlarından açılır; mevcut altı adım korunur.
+
 Sitedeki bütün aktif görsel alanlarının CMS kaynakları ve kullanım açıklamaları: [Fotoğraf yerleşim haritası](docs/photo-placement-map.md). Admin → Site içeriği ekranında sayfa/kayıt seçerek kapak, galeri, ekip portresi, panorama ve paylaşım görsellerine doğrudan ulaşabilirsiniz.
 
 Ana sayfanın sinematik açılışı `/admin?page=home` ekranında **İlk açılış → Mekân → Malzeme → Detay → Kapanış** olarak gösterilir. **Site ayarları → Ana sayfa açılışı** sekmesi yedek görseli, **Ana sayfa metinleri** sekmesi açılış ve kapanış metinlerini yönetir. Animasyon kareleri uygulama dosyalarından gelir. Önceki dokuzlu kolaj seçimleri silinmez; yalnızca merkez seçim yedek görsel olarak kullanılır. Ayrıntılar: [Admin içerik stüdyosu](docs/admin-content-studio.md). Bu revizyon veritabanı şemasını değiştirmez.
@@ -78,6 +80,19 @@ Payload yönetim paneli: [http://localhost:3000/admin](http://localhost:3000/adm
 | `SITE_URL` | Gerçek HTTPS production kökü; canonical ve sosyal paylaşım URL'leri için önceliklidir. Yerelde boş bırakın. |
 
 `.env` Git tarafından yok sayılır. Gerçek sırları `.env.example` dosyasına yazmayın.
+
+Production tesliminde `.env.production.example` dosyasını kopyalayıp gerçek değerleri hosting
+platformunun secret/environment yönetiminde tanımlayın. Doldurulmuş dosyayı repoya veya normal
+e-postaya eklemeyin. Teslim env dosyasını secret değerlerini ekrana yazdırmadan kontrol etmek için:
+
+```bash
+pnpm env:check:production -- /güvenli/yol/.env.production
+```
+
+`NEXT_PUBLIC_SERVER_URL` ve `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` tarayıcı paketine build sırasında
+yazıldığından `pnpm build` öncesinde tanımlı olmalıdır. Kontrol komutu değerlerin biçim ve
+tutarlılığını denetler; PostgreSQL/SMTP ağ erişimini, reCAPTCHA domain kaydını veya kalıcı medya
+diskini uzaktan doğrulamaz.
 
 ## Geliştirme komutları
 
@@ -320,7 +335,7 @@ Referans doğrulama/silme hook'ları bütünlük kontrolü için **`overrideAcce
 1. `/admin` → Media'da kullanım türünü **360° Panorama** seçin, açıklayıcı alt metin girin ve gerçek equirectangular dosyayı yükleyin. Normal mekân fotoğrafını panorama olarak kullanmayın.
 2. Showrooms'ta başlık, benzersiz slug ve kısa açıklama girin. İsteğe bağlı normal kapak, uzun açıklama, SEO ve onaylı mevcut proje ilişkisini seçin. `featured` ana sayfa teaser görseli için, `displayOrder` sıralama için kullanılır.
 3. Showroom Scenes'te parent showroom'u seçip her oda için ayrı sahne oluşturun. `sceneKey` aynı showroom içinde benzersiz olmalıdır. Panorama seçin; başlangıç yönü ve FOV ile ilk kadrajı ayarlayın. Küçük önizleme için ayrı normal thumbnail yükleyebilirsiniz.
-4. Önce hedef sahneleri oluşturun; sonra Hotspots satırlarında `Geçiş` ve aynı showroom içindeki hedefi seçin. Bilgi noktalarında açıklama girin. Konumlar panorama koordinatlarıdır: yaw yatay, pitch düşey açıdır; viewer'da deneyerek ince ayar yapın.
+4. Önce hedef sahneleri oluşturun. Ardından **360° Görsel Nokta Editörü** içinde “Geçiş noktası” veya “Bilgi noktası” aracını seçip panoramada istediğiniz yere tıklayın; yaw/pitch sistem tarafından doldurulur. Oluşan Hotspot satırında erişilebilir etiketi, geçiş için aynı showroom'daki hedef sahneyi veya bilgi metnini tamamlayın. Mevcut bir işaretçiyi seçip “Seçili noktayı taşı” ile yeniden konumlandırabilirsiniz.
 5. Ziyaretçiye açılacak sahneleri ve showroom'u native **Publish** ile yayınlayın. Sıralamada ilk sahne turun başlangıcıdır. Proje bağlantısı iki yönde otomatik görünür; ayrıca frontend kodu değişmez.
 6. `/showroom/[slug]` üzerinde masaüstü, dokunmatik, iki tema ve hotspot'ları kontrol edin. Tamamen taslak showroom 404 verir. Sahne yoksa açıklama ve “360° turu yakında” durumu gösterilir, boş WebGL açılmaz.
 
@@ -849,9 +864,7 @@ Paylaşılabilir yerel çıktılar `.tools/phase8.3-qa/` altında korunmuştur: 
 - Node.js sunucusu ve erişilebilir bir PostgreSQL servisi gerekir.
 - `DATABASE_URI`, `PAYLOAD_SECRET` ve `NEXT_PUBLIC_SERVER_URL` platformun secret/environment yönetiminde tanımlanmalıdır.
 - Production öncesi migration'lar çalıştırılmalıdır.
-- Public medya için native Payload Vercel Blob adapteri yapılandırılmıştır. `BLOB_READ_WRITE_TOKEN` mevcut sahip olunan Blob deposuna ait olmalıdır; token yokken yalnızca yerel `media/` kullanılır. Özel başvuru ekleri public Blob deposuna bağlanmaz.
-- Vercel'de medya yüklemeleri multipart payı için 4 MiB ile sınırlıdır; daha düşük `MEDIA_MAX_UPLOAD_MB` korunur. `clientUploads` kapalıdır: panorama dahil gerçek byte doğrulaması sunucuda Sharp ile sürer. Daha büyük yükleme için doğrulamalı ayrı bir akış gerekir.
-- Mevcut dosyaların kurtarılması ve kontrollü release adımı: [Medya kurtarma notları](docs/media-recovery.md).
+- `/media` yerel dosya sistemi yerine kalıcı, S3 uyumlu bir obje depolamaya taşınmalıdır.
 - HTTPS kullanılmalı; veritabanı ve yönetim sırları repoya eklenmemelidir.
 
 ### Admin teslim merkezi ve yönetilebilir arayüz metinleri

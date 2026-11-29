@@ -72,7 +72,7 @@ describe('Furniture configuration invariants', () => {
       inquiryType: 'quote',
       fullName: 'DEMO Test',
       email: 'demo@example.test',
-      phone: '+905551112233',
+      phone: '905551112233',
       message: 'Özel ölçü mobilya tasarımı.',
       projectCategory: 'general',
       projectCity: 'İstanbul',

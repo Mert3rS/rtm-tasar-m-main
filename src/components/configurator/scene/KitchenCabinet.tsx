@@ -11,6 +11,7 @@ import { SelectionOutline } from './SelectionOutline'
 import { Countertop, KitchenHob, KitchenHood, KitchenOven, KitchenSink } from './KitchenFixtures'
 import { useSceneColors } from './SceneTheme'
 import type { SceneProps } from './CabinetScene'
+import { environmentFor, kelvinColors } from '@/lib/configurator/roomEnvironment'
 
 const RepresentativeProps = lazy(() => import('./RepresentativeProps'))
 type KitchenSceneProps = SceneProps & { propsReady: boolean; lowQuality: boolean }
@@ -40,8 +41,16 @@ function Unit({
 }) {
   const colors = useSceneColors(),
     c = props.config
-  const [localOpen, setLocalOpen] = useState(false),
+  const [doorOverride, setDoorOverride] = useState<{
+      open: boolean
+      global: boolean
+      command?: number
+    } | null>(null),
     [hover, setHover] = useState(false)
+  const localOpen =
+    doorOverride?.global === props.open && doorOverride.command === props.doorCommand
+      ? doorOverride.open
+      : props.open
   const width = unit.width / 100,
     upper = unit.row === 'upper' || unit.row === 'returnUpper'
   const g = kitchenGeometry(c)
@@ -50,8 +59,9 @@ function Unit({
   const isDishwasher = g.dishwasher?.row === unit.row && g.dishwasher.section === unit.section
   const hood = upper && unit.kind === 'hood' && width >= 0.5
   const selection = props.kitchenSelection ?? { row: 'lower', index: props.selected }
-  const selected = selection.row === unit.row && selection.index === unit.section
-  const showInterior = props.open || localOpen || unit.kind === 'open'
+  const selected =
+    !props.presentation && selection.row === unit.row && selection.index === unit.section
+  const showInterior = localOpen || unit.kind === 'open'
   const cabinetBottom = hood ? bottom + height * 0.52 : bottom
   const cabinetHeight = hood ? height * 0.48 : height
   const boards = frame(width, cabinetBottom, cabinetHeight, depth)
@@ -79,29 +89,65 @@ function Unit({
     if (!props.onKitchenSelect && unit.row === 'lower') props.onSelect(unit.section, 0)
   }
   const items: PropPlacement[] = []
-  if (props.preferences.props && props.propsReady && width > 0.12 &&
-    (showInterior || unit.kind === 'glass') && !isSink && !isOven && !isDishwasher) {
+  if (
+    props.preferences.props &&
+    props.propsReady &&
+    width > 0.12 &&
+    (showInterior || unit.kind === 'glass') &&
+    !isSink &&
+    !isOven &&
+    !isDishwasher
+  ) {
     if (unit.kind === 'drawers') {
       let floor = cabinetBottom
       for (const [index, drawerHeight] of heights.entries()) {
-        items.push(...fitProps(productPropSets.mutfak.drawer, {
-          x: 0, width: width - 0.08, bottom: floor + 0.04,
-          height: drawerHeight - 0.08, depth: depth * 0.7 - 0.04,
-          cell: `kitchen-drawer-${unit.row}-${unit.section}-${index}`, zone: 'drawer',
-        }, props.lowQuality).map((item): PropPlacement => ({ ...item, position: [item.position[0], item.position[1], depth * 0.8] })))
+        items.push(
+          ...fitProps(
+            productPropSets.mutfak.drawer,
+            {
+              x: 0,
+              width: width - 0.08,
+              bottom: floor + 0.04,
+              height: drawerHeight - 0.08,
+              depth: depth * 0.7 - 0.04,
+              cell: `kitchen-drawer-${unit.row}-${unit.section}-${index}`,
+              zone: 'drawer',
+            },
+            props.lowQuality,
+          ).map((item): PropPlacement => ({
+            ...item,
+            position: [item.position[0], item.position[1], depth * 0.8],
+          })),
+        )
         floor += drawerHeight
       }
-    } else for (let level = 0; level <= shelfCount; level++) {
-      const kinds = upper
-        ? level === 0 ? ['plates', 'bowls'] as const : level === 1 ? ['glass', 'mug'] as const : ['jar', 'glass'] as const
-        : level === 0 ? productPropSets.mutfak.bottom : productPropSets.mutfak.top
-      items.push(...fitProps([...kinds], {
-        x: 0, width: width - 0.036,
-        bottom: cabinetBottom + cabinetHeight * level / (shelfCount + 1) + 0.018,
-        height: cabinetHeight / (shelfCount + 1) - 0.04, depth: depth - 0.04,
-        cell: `kitchen-${unit.row}-${unit.section}-${level}`, zone: upper ? 'top' : 'middle',
-      }, props.lowQuality))
-    }
+    } else
+      for (let level = 0; level <= shelfCount; level++) {
+        const kinds = upper
+          ? level === 0
+            ? (['plates', 'bowls'] as const)
+            : level === 1
+              ? (['glass', 'mug'] as const)
+              : (['jar', 'glass'] as const)
+          : level === 0
+            ? productPropSets.mutfak.bottom
+            : productPropSets.mutfak.top
+        items.push(
+          ...fitProps(
+            [...kinds],
+            {
+              x: 0,
+              width: width - 0.036,
+              bottom: cabinetBottom + (cabinetHeight * level) / (shelfCount + 1) + 0.018,
+              height: cabinetHeight / (shelfCount + 1) - 0.04,
+              depth: depth - 0.04,
+              cell: `kitchen-${unit.row}-${unit.section}-${level}`,
+              zone: upper ? 'top' : 'middle',
+            },
+            props.lowQuality,
+          ),
+        )
+      }
   }
   return (
     <group
@@ -109,6 +155,7 @@ function Unit({
       name={`kitchen-${unit.row}-${unit.section}`}
       onClick={(event) => {
         event.stopPropagation()
+        if (event.delta > 4) return
         select()
       }}
       onPointerOver={(event) => {
@@ -123,7 +170,7 @@ function Unit({
         props.onHover('')
       }}
     >
-      <Boards color={body} wood={c.o.govde === 'ahsap'} items={boards} />
+      {!hood ? <Boards color={body} wood={c.o.govde === 'ahsap'} items={boards} /> : null}
       <Suspense fallback={null}>
         {items.length ? <RepresentativeProps placements={items} /> : null}
       </Suspense>
@@ -135,7 +182,7 @@ function Unit({
           depth={depth}
           onSelect={select}
         />
-      ) : width >= 0.05 && unit.kind !== 'open' ? (
+      ) : width >= 0.05 && unit.kind !== 'open' && !hood ? (
         heights.map((height, index) => {
           const center = y + height / 2
           y += height
@@ -154,6 +201,8 @@ function Unit({
                   scale={[leaves === 2 && leaf === 1 ? -1 : 1, 1, 1]}
                 >
                   <Front
+                    textureId={c.studio?.front}
+                    bottomHinged={isDishwasher}
                     x={0}
                     y={center}
                     w={width / leaves}
@@ -172,11 +221,18 @@ function Unit({
                     color={doorColor}
                     options={options}
                     handleEdge={upper ? 'bottom' : 'top'}
-                    open={props.open}
+                    open={false}
                     selected={selected}
                     localOpen={localOpen}
                     onSelect={select}
-                    onToggle={() => setLocalOpen((value) => !value)}
+                    onToggle={() => {
+                      if (!props.editing)
+                        setDoorOverride({
+                          open: !localOpen,
+                          global: props.open,
+                          command: props.doorCommand,
+                        })
+                    }}
                     onHover={(active) => setHover(active)}
                   />
                 </group>
@@ -198,7 +254,7 @@ function Unit({
         />
       ) : null}
       {hood ? <KitchenHood width={width} height={height} bottom={bottom} depth={depth} /> : null}
-      {selected || hover ? (
+      {selected || (hover && !props.presentation) ? (
         <SelectionOutline
           width={Math.max(0.01, width - 0.01)}
           height={height}
@@ -324,6 +380,7 @@ function KitchenRun({
           height={height}
           sink={sink}
           material={c.o.tezgah}
+          catalogId={c.studio?.countertop}
         />
       ) : null}
       {sink ? <KitchenSink unit={sink} height={top} depth={depth} /> : null}
@@ -331,30 +388,33 @@ function KitchenRun({
       {c.o.ust ? (
         <Boards
           color={colors.counter}
+          textureId={c.studio?.backsplash}
+          repeat={[length, gap]}
           stone
           items={[{ p: [0, top + gap / 2, -depth / 2 + 0.012], s: [length, gap, 0.015] }]}
         />
       ) : null}
-      {c.o.ust && c.o.led.includes('alt') ? (
+      {c.o.ust &&
+      (c.o.led.includes('alt') || environmentFor(c).fixtures.includes('underCabinet')) ? (
         <>
           <mesh position={[0, upperY - 0.008, -depth / 2 + upperDepth - 0.035]}>
             <boxGeometry args={[length, 0.008, 0.018]} />
             <meshStandardMaterial
-              color={colors.led}
-              emissive={colors['led-emission']}
+              color={kelvinColors[environmentFor(c).kelvin]}
+              emissive={kelvinColors[environmentFor(c).kelvin]}
               emissiveIntensity={4}
             />
           </mesh>
           <pointLight
             position={[-length * 0.25, upperY - 0.03, -depth / 2 + upperDepth]}
-            color={colors.led}
-            intensity={0.18}
+            color={kelvinColors[environmentFor(c).kelvin]}
+            intensity={environmentFor(c).light === 'night' ? 0.6 : 0.18}
             distance={1.6}
           />
           <pointLight
             position={[length * 0.25, upperY - 0.03, -depth / 2 + upperDepth]}
-            color={colors.led}
-            intensity={0.18}
+            color={kelvinColors[environmentFor(c).kelvin]}
+            intensity={environmentFor(c).light === 'night' ? 0.6 : 0.18}
             distance={1.6}
           />
         </>

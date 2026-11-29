@@ -81,7 +81,9 @@ test.describe('Admin Panel', () => {
   test('shows native home copy fields and remains usable on mobile', async () => {
     await page.goto('http://localhost:3000/admin/globals/site-settings')
     await page.getByRole('button', { name: 'Ana sayfa metinleri', exact: true }).click()
-    await expect(page.getByLabel('Fotoğrafın üzerindeki ana başlık', { exact: true })).toBeVisible()
+    await expect(
+      page.getByLabel('Animasyonun üzerindeki ana başlık ve açıklama', { exact: true }),
+    ).toBeVisible()
     await expect(page.getByLabel('Atölye tanıtım açıklaması', { exact: true })).toBeVisible()
     await page.goto('http://localhost:3000/admin')
     await mkdir('.tools/admin-content-qa', { recursive: true })
@@ -133,7 +135,9 @@ test.describe('Admin Panel', () => {
       await preview.locator('#hero-heading').click()
       const editor = page.frameLocator('iframe[title="İçerik düzenleme formu"]')
       await expect(page.getByRole('dialog')).toBeVisible()
-      await editor.getByLabel('Fotoğrafın üzerindeki ana başlık', { exact: true }).fill(marker)
+      await editor
+        .getByLabel('Animasyonun üzerindeki ana başlık ve açıklama', { exact: true })
+        .fill(marker)
       await editor.getByRole('button', { name: 'Kaydet', exact: true }).click()
       await expect
         .poll(

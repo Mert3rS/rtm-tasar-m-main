@@ -1,7 +1,34 @@
 import { configSchema, type Config } from './configurator/config'
 
 export function validEmail(value: string) {
-  return value.length <= 254 && /^[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+$/.test(value)
+  if (value.length > 254 || value.includes('..')) return false
+  const parts = value.split('@')
+  if (parts.length !== 2) return false
+  const [local, domain] = parts
+  if (
+    !local ||
+    local.length > 64 ||
+    local.startsWith('.') ||
+    local.endsWith('.') ||
+    !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)
+  )
+    return false
+  const labels = domain.split('.')
+  return (
+    labels.length >= 2 &&
+    labels.every((label) =>
+      /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label),
+    ) &&
+    /^[A-Za-z]{2,63}$/.test(labels.at(-1) || '')
+  )
+}
+
+export function validFullName(value: string) {
+  return /^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)+$/u.test(value)
+}
+
+export function validInquiryPhone(value: string) {
+  return /^\d{10,15}$/.test(value)
 }
 
 export function safeHttpsUrl(value: string | null | undefined) {
@@ -76,6 +103,8 @@ export function validateInquiry(
     'token',
     'idempotencyKey',
     'website',
+    'contactFax',
+    'recaptchaToken',
     'designConfig',
     'designPreview',
     'designConsent',
@@ -133,7 +162,8 @@ export function validateInquiry(
       return ''
     }
     const result = typeof raw === 'string' ? raw.normalize('NFC').trim() : ''
-    if (result.length < min) errors[key] = 'Bu alanı doldurun.'
+    if (result.length < min)
+      errors[key] = result.length ? `En az ${min} karakter girin.` : 'Bu alanı doldurun.'
     else if (result.length > max) errors[key] = `En fazla ${max} karakter girin.`
     else if (
       (multiline ? /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/ : /[\u0000-\u001f\u007f]/).test(
@@ -149,11 +179,14 @@ export function validateInquiry(
   if (input.projectContact !== undefined && !projectContact)
     errors.form = 'İletişim formu türü geçersiz.'
   const fullName = text('fullName', 120, 2)
+  if (fullName.length >= 2 && !validFullName(fullName))
+    errors.fullName = 'Adınızı ve soyadınızı yalnızca harf kullanarak girin.'
   const email = text('email', 254, designQuote ? 0 : 3).toLowerCase()
   if ((!designQuote || email) && !validEmail(email))
     errors.email = 'Geçerli bir e-posta adresi girin.'
-  const phone = text('phone', 35, inquiryType === 'quote' || projectContact ? 7 : 0)
-  if (phone && !phoneHref(phone)) errors.phone = 'Geçerli bir telefon numarası girin.'
+  const phone = text('phone', 15, inquiryType === 'quote' || projectContact ? 10 : 0)
+  if (phone && !validInquiryPhone(phone))
+    errors.phone = 'Telefon numarası yalnızca 10–15 rakamdan oluşmalıdır.'
   const subject = projectContact
     ? 'Proje başvurusu'
     : inquiryType === 'contact'

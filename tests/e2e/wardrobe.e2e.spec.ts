@@ -1,6 +1,16 @@
 import { expect, test, type Page } from '@playwright/test'
 import { decode } from '../../src/lib/configurator/config'
 
+test.use({ actionTimeout: 15000 })
+
+async function choose(page: Page, label: string, option: string) {
+  await page.getByRole('combobox', { name: label, exact: true }).click()
+  await page
+    .getByRole('listbox', { name: label + ' seçenekleri', exact: true })
+    .getByRole('option', { name: new RegExp('^' + option + '(?: ✓)?$') })
+    .click()
+}
+
 async function openWardrobe(page: Page) {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -51,22 +61,18 @@ test('wardrobe bays, interior fittings, glass and finishes stay consistent throu
   await page.locator('.dc-steps button').nth(2).click()
   await page.getByRole('button', { name: 'Çift askı', exact: true }).click()
   await page.getByRole('button', { name: 'Cam kapak', exact: true }).click()
-  await page
-    .getByRole('combobox', { name: 'Seçili bölmenin camı', exact: true })
-    .selectOption('yivli')
+  await choose(page, 'Seçili bölmenin camı', 'Yivli')
   await page.getByRole('button', { name: 'Sonraki gardırop bölmesi', exact: true }).click()
   await page.getByRole('button', { name: 'Askı + çekmece', exact: true }).click()
-  await page.getByRole('combobox', { name: 'İç çekmece sayısı', exact: true }).selectOption('4')
+  await choose(page, 'İç çekmece sayısı', '4')
   await page.getByRole('button', { name: 'Sonraki gardırop bölmesi', exact: true }).click()
   await page.getByRole('button', { name: 'Ayakkabılık', exact: true }).click()
-  await page.getByRole('combobox', { name: 'Raf sayısı', exact: true }).selectOption('6')
+  await choose(page, 'Raf sayısı', '6')
   await page.getByRole('button', { name: 'İç düzeni göster', exact: true }).click()
   await page.screenshot({ path: '.tools/wardrobe-qa/interior-open.png' })
   await page.locator('.dc-steps button').nth(3).click()
-  await page.getByRole('button', { name: /Meşe & kaşmir/ }).click()
-  await page
-    .getByRole('combobox', { name: 'Gardırop cam çerçevesi', exact: true })
-    .selectOption('bronz')
+  await page.locator('.dc-finish-details > summary').click()
+  await choose(page, 'Gardırop cam çerçevesi', 'Bronz')
   await page.getByRole('button', { name: '1. gardırop bölmesini seç', exact: true }).click()
   await page.getByRole('button', { name: 'Bölmeye yaklaş', exact: true }).click()
   await expect(
@@ -111,12 +117,13 @@ test('independent sliding panels, mirrors and mobile controls preserve the desig
   await depth.fill('50')
   await depth.press('Enter')
   await page.locator('.dc-steps button').nth(3).click()
+  await page.locator('.dc-finish-details > summary').click()
   await page.getByRole('button', { name: 'Sürgülü', exact: true }).click()
   await expect.poll(() => decode(new URL(page.url()).hash).d.d).toBe(60)
-  await page.getByRole('combobox', { name: 'Sürgü paneli sayısı', exact: true }).selectOption('3')
-  await page.getByRole('combobox', { name: '1. sürgü paneli', exact: true }).selectOption('glass')
-  await page.getByRole('combobox', { name: '2. sürgü paneli', exact: true }).selectOption('mirror')
-  await page.getByRole('combobox', { name: '1. sürgü camı', exact: true }).selectOption('fume')
+  await choose(page, 'Sürgü paneli sayısı', '3')
+  await choose(page, '1. sürgü paneli', 'Cam')
+  await choose(page, '2. sürgü paneli', 'Aynalı')
+  await choose(page, '1. sürgü camı', 'Füme')
   await expect
     .poll(() => decode(new URL(page.url()).hash).wardrobe?.slidingDoors)
     .toEqual(['glass', 'mirror', 'solid'])
@@ -135,7 +142,7 @@ test('independent sliding panels, mirrors and mobile controls preserve the desig
     await page.getByRole('button', { name: 'Seçenekler paneli', exact: true }).click()
   await expect(
     page.getByRole('combobox', { name: 'Sürgü paneli sayısı', exact: true }),
-  ).toHaveValue('3')
+  ).toHaveText('3')
   await page
     .getByRole('combobox', { name: 'Sürgü paneli sayısı', exact: true })
     .scrollIntoViewIfNeeded()

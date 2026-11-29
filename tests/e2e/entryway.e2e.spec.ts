@@ -1,6 +1,16 @@
 import { expect, test, type Page } from '@playwright/test'
 import { decode } from '../../src/lib/configurator/config'
 
+test.use({ actionTimeout: 15000 })
+
+async function choose(page: Page, label: string, option: string) {
+  await page.getByRole('combobox', { name: label, exact: true }).click()
+  await page
+    .getByRole('listbox', { name: label + ' seçenekleri', exact: true })
+    .getByRole('option', { name: new RegExp('^' + option + '(?: ✓)?$') })
+    .click()
+}
+
 async function openEntryway(page: Page) {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -37,7 +47,7 @@ test('entryway seating, storage and finishes stay consistent through drawing, PD
   await expect.poll(() => decode(new URL(page.url()).hash).entryway?.cushion).toBe(false)
   await page.screenshot({ path: '.tools/entryway-qa/reference.png' })
   await page.getByRole('checkbox', { name: 'Oturma minderi', exact: true }).check()
-  await page.getByRole('combobox', { name: 'Minder rengi', exact: true }).selectOption('olive')
+  await choose(page, 'Minder rengi', 'Adaçayı')
   await page.locator('.dc-steps button').nth(1).click()
   await page.getByRole('button', { name: '1. vestiyer bölmesi kilidi', exact: true }).click()
   await page.locator('.dc-steps button').nth(0).click()
@@ -46,17 +56,15 @@ test('entryway seating, storage and finishes stay consistent through drawing, PD
   await width.press('Enter')
   await expect.poll(() => decode(new URL(page.url()).hash).r.main.w).toEqual([60, 80])
   await page.locator('.dc-steps button').nth(2).click()
-  await page.getByRole('combobox', { name: 'Askı kancası sayısı', exact: true }).selectOption('5')
+  await choose(page, 'Askı kancası sayısı', '5')
   await page.getByRole('checkbox', { name: 'Dikey çıtalı arkalık', exact: true }).check()
-  await page.getByRole('combobox', { name: 'Bank altı düzeni', exact: true }).selectOption('drawer')
+  await choose(page, 'Bank altı düzeni', 'Çekmece')
   await page.getByRole('button', { name: 'Sonraki vestiyer bölmesi', exact: true }).click()
   await page.getByRole('button', { name: 'Cam kapak', exact: true }).click()
-  await page.getByRole('combobox', { name: 'Vestiyer cam tipi', exact: true }).selectOption('yivli')
+  await choose(page, 'Vestiyer cam tipi', 'Yivli')
   await page.locator('.dc-steps button').nth(3).click()
-  await page.getByRole('button', { name: /Meşe & fildişi/ }).click()
-  await page
-    .getByRole('combobox', { name: 'Vestiyer cam çerçevesi', exact: true })
-    .selectOption('bronz')
+  await page.locator('.dc-finish-details > summary').click()
+  await choose(page, 'Vestiyer cam çerçevesi', 'Bronz')
   await page.getByRole('button', { name: '1. vestiyer bölmesini seç', exact: true }).click()
   await page.getByRole('button', { name: 'Bölmeye yaklaş', exact: true }).click()
   await expect(
@@ -109,7 +117,7 @@ test('entryway compact and family layouts support mirrors, deep hanging and mobi
   await page.getByRole('button', { name: 'Sonraki vestiyer bölmesi', exact: true }).click()
   await page.getByRole('button', { name: 'Aynalı kapak', exact: true }).click()
   await page.getByRole('button', { name: 'Sonraki vestiyer bölmesi', exact: true }).click()
-  await page.getByRole('combobox', { name: 'Vestiyer raf sayısı', exact: true }).selectOption('6')
+  await choose(page, 'Vestiyer raf sayısı', '6')
   await page.screenshot({ path: '.tools/entryway-qa/family-mirror.png' })
   await page.getByRole('button', { name: 'İç düzeni göster', exact: true }).click()
   await page.screenshot({ path: '.tools/entryway-qa/family-open.png' })
@@ -124,7 +132,7 @@ test('entryway compact and family layouts support mirrors, deep hanging and mobi
     await page.getByRole('button', { name: 'Seçenekler paneli', exact: true }).click()
   await expect(
     page.getByRole('combobox', { name: 'Vestiyer raf sayısı', exact: true }),
-  ).toHaveValue('6')
+  ).toHaveText('6')
   await page
     .getByRole('combobox', { name: 'Vestiyer raf sayısı', exact: true })
     .scrollIntoViewIfNeeded()

@@ -9,6 +9,14 @@ import { prepareInquiryToken } from '@/lib/inquiryClient'
 import { QuoteCategoryHint } from './QuoteCategoryHint'
 import { SiteDropdown } from '@/components/site/SiteDropdown'
 import { toast } from 'sonner'
+import { createRecaptchaToken, RecaptchaV3 } from './RecaptchaV3'
+
+const recaptchaSiteKey =
+  process.env.NODE_ENV === 'development'
+    ? ''
+    : process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim() || ''
+
+type SubmissionResult = FormResult & { retryRecaptcha: boolean; retryToken: boolean }
 
 type Props = {
   type: 'contact' | 'quote'
@@ -26,9 +34,12 @@ type FieldProps = {
   name: string
   label: string
   required?: boolean
+  minLength?: number
   maxLength?: number
   type?: string
   autoComplete?: string
+  inputMode?: 'email' | 'numeric' | 'search' | 'tel' | 'text' | 'url'
+  digitsOnly?: boolean
   multiline?: boolean
   error?: string
   options?: { value: string; label: string }[]
@@ -36,7 +47,17 @@ type FieldProps = {
   placeholder?: string
 }
 
-function Field({ name, label, required, error, multiline, options, hint, ...rest }: FieldProps) {
+function Field({
+  name,
+  label,
+  required,
+  error,
+  multiline,
+  options,
+  hint,
+  digitsOnly,
+  ...rest
+}: FieldProps) {
   const props = {
     ...rest,
     id: `inquiry-${name}`,
@@ -69,7 +90,16 @@ function Field({ name, label, required, error, multiline, options, hint, ...rest
       ) : multiline ? (
         <textarea {...props} rows={5} />
       ) : (
-        <input {...props} />
+        <input
+          {...props}
+          onInput={
+            digitsOnly
+              ? (event) => {
+                  event.currentTarget.value = event.currentTarget.value.replace(/\D/g, '')
+                }
+              : undefined
+          }
+        />
       )}
       {hint ? (
         <p className="field-hint" id={`hint-${name}`}>
@@ -85,7 +115,7 @@ function Field({ name, label, required, error, multiline, options, hint, ...rest
   )
 }
 
-function responseResult(value: unknown): FormResult {
+function responseResult(value: unknown): SubmissionResult {
   if (
     !value ||
     typeof value !== 'object' ||
@@ -99,7 +129,17 @@ function responseResult(value: unknown): FormResult {
   if ('errors' in value && value.errors && typeof value.errors === 'object')
     for (const [key, message] of Object.entries(value.errors))
       if (typeof message === 'string') errors[key] = message
-  return { success: value.success, message: value.message, errors }
+  return {
+    success: value.success,
+    message: value.message,
+    errors,
+    retryRecaptcha:
+      'retryRecaptcha' in value && typeof value.retryRecaptcha === 'boolean'
+        ? value.retryRecaptcha
+        : false,
+    retryToken:
+      'retryToken' in value && typeof value.retryToken === 'boolean' ? value.retryToken : false,
+  }
 }
 
 export function InquiryForm({
@@ -120,6 +160,7 @@ export function InquiryForm({
   const [submissionKey, setSubmissionKey] = useState('')
   const [token, setToken] = useState('')
   const [tokenError, setTokenError] = useState(false)
+  const [recaptchaReady, setRecaptchaReady] = useState(!recaptchaSiteKey)
   const [pending, setPending] = useState(false)
   const [result, setResult] = useState<FormResult | null>(null)
   const busy = useRef(false)
@@ -167,14 +208,14 @@ export function InquiryForm({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (previewOnly) return
-    if (busy.current || uploading || !token) return
+    if (busy.current || uploading || !token || !recaptchaReady) return
     const fields = Object.fromEntries(new FormData(event.currentTarget))
     if (designConfig && fields.designConsent !== 'on') {
       setResult({ success: false, message: 'Lütfen aydınlatma metnini okuduğunuzu belirtin.' })
       return
     }
     delete fields.designConsent
-    const input = {
+    const input: Record<string, unknown> = {
       ...fields,
       inquiryType: type,
       ...(projectContact ? { projectContact: true, subject: 'Proje başvurusu' } : {}),
@@ -199,28 +240,92 @@ export function InquiryForm({
       })
       return
     }
-    let submission = JSON.stringify(input)
-    if (new TextEncoder().encode(submission).byteLength > 24 * 1024 && designConfig) {
-      submission = JSON.stringify({ ...input, designPreview: undefined })
-    }
-    if (new TextEncoder().encode(submission).byteLength > 24 * 1024) {
-      setResult({
-        success: false,
-        message: 'Başvuru boyutu aşılıyor. Tasarım etiketlerini veya mesajınızı kısaltın.',
-      })
-      return
-    }
     busy.current = true
     setPending(true)
     setResult(null)
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: submission,
-      })
-      const body: unknown = await response.json()
-      setResult(responseResult(body))
+      let recaptchaRetries = recaptchaSiteKey ? 1 : 0
+      let tokenRetries = 1
+      let requestInput = input
+      while (true) {
+        let protectedInput = requestInput
+        if (recaptchaSiteKey) {
+          try {
+            const recaptchaToken = await createRecaptchaToken(recaptchaSiteKey)
+            protectedInput = { ...requestInput, recaptchaToken }
+          } catch {
+            setResult({
+              success: false,
+              message: 'Güvenlik doğrulaması tamamlanamadı. Sayfayı yenileyip tekrar deneyin.',
+            })
+            return
+          }
+        }
+        let submission = JSON.stringify(protectedInput)
+        if (new TextEncoder().encode(submission).byteLength > 24 * 1024 && designConfig) {
+          submission = JSON.stringify({ ...protectedInput, designPreview: undefined })
+        }
+        if (new TextEncoder().encode(submission).byteLength > 24 * 1024) {
+          setResult({
+            success: false,
+            message: 'Başvuru boyutu aşılıyor. Tasarım etiketlerini veya mesajınızı kısaltın.',
+          })
+          return
+        }
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: submission,
+        })
+        const body: unknown = await response.json()
+        const nextResult = responseResult(body)
+        if (nextResult.retryToken && tokenRetries > 0) {
+          tokenRetries -= 1
+          try {
+            const refreshedToken = await prepareInquiryToken()
+            const refreshedKey = crypto.randomUUID()
+            key.current = refreshedKey
+            setSubmissionKey(refreshedKey)
+            setToken(refreshedToken)
+            requestInput = {
+              ...input,
+              token: refreshedToken,
+              idempotencyKey: refreshedKey,
+            }
+            continue
+          } catch {
+            setTokenError(true)
+            setResult({
+              success: false,
+              message: 'Form oturumu yenilenemedi. Sayfayı yenileyip tekrar deneyin.',
+            })
+            return
+          }
+        }
+        if (nextResult.retryToken) {
+          setTokenError(true)
+          setResult({
+            success: false,
+            message:
+              'Form güvenlik oturumu oluşturulamadı. Tarayıcınızda zorunlu çerezlere izin verip sayfayı yenileyin.',
+          })
+          return
+        }
+        if (nextResult.retryRecaptcha && recaptchaRetries > 0) {
+          recaptchaRetries -= 1
+          continue
+        }
+        setResult(
+          nextResult.retryRecaptcha
+            ? {
+                ...nextResult,
+                message:
+                  'Güvenlik doğrulaması tamamlanamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+              }
+            : nextResult,
+        )
+        break
+      }
     } catch {
       setResult({
         success: false,
@@ -291,8 +396,17 @@ export function InquiryForm({
         </p>
       ) : null}
       <div className="inquiry-honeypot" aria-hidden="true">
-        <label htmlFor="inquiry-website">Web sitesi</label>
-        <input autoComplete="off" id="inquiry-website" name="website" tabIndex={-1} type="text" />
+        <label htmlFor="inquiry-contact-fax">Faks numarası</label>
+        <input
+          autoComplete="off"
+          data-1p-ignore="true"
+          data-bwignore="true"
+          data-lpignore="true"
+          id="inquiry-contact-fax"
+          name="contactFax"
+          tabIndex={-1}
+          type="text"
+        />
       </div>
       <fieldset disabled={pending}>
         <legend>
@@ -303,6 +417,7 @@ export function InquiryForm({
             name="fullName"
             label="Ad soyad"
             required
+            minLength={3}
             maxLength={120}
             autoComplete="name"
             error={errors.fullName}
@@ -312,6 +427,8 @@ export function InquiryForm({
             label="E-posta"
             required={!designQuote}
             type="email"
+            inputMode="email"
+            minLength={3}
             maxLength={254}
             autoComplete="email"
             error={errors.email}
@@ -321,7 +438,10 @@ export function InquiryForm({
             label="Telefon"
             required={type === 'quote' || projectContact}
             type="tel"
-            maxLength={35}
+            inputMode="numeric"
+            minLength={10}
+            maxLength={15}
+            digitsOnly
             autoComplete="tel"
             error={errors.phone}
           />
@@ -418,6 +538,7 @@ export function InquiryForm({
             }
             multiline
             required={!designQuote}
+            minLength={designQuote ? undefined : 10}
             maxLength={designQuote ? 2000 : projectContact ? 500 : 5000}
             placeholder={
               designQuote
@@ -429,8 +550,8 @@ export function InquiryForm({
               designQuote
                 ? `Pencere, kolon, tesisat noktaları, cihaz ölçüleri veya özel istekleriniz. ${note.length}/2000`
                 : projectContact
-                  ? `İhtiyaçlarınızı kısaca paylaşın; hassas kişisel bilgi göndermeyin. ${note.length}/500`
-                : 'İlk değerlendirme için ihtiyaçlarınızı paylaşın; hassas kişisel bilgi göndermeyin.'
+                  ? `En az 10 karakter girin. Hassas kişisel bilgi göndermeyin. ${note.length}/500`
+                  : 'En az 10 karakterle ihtiyaçlarınızı paylaşın; hassas kişisel bilgi göndermeyin.'
             }
           />
         </div>
@@ -461,10 +582,13 @@ export function InquiryForm({
           <span>Aydınlatma metnini okudum.</span>
         </label>
       ) : null}
+      {!previewOnly && recaptchaSiteKey ? (
+        <RecaptchaV3 onReady={setRecaptchaReady} siteKey={recaptchaSiteKey} />
+      ) : null}
       <button
         type="submit"
         className="button-primary inquiry-submit"
-        disabled={previewOnly || pending || uploading || !token}
+        disabled={previewOnly || pending || uploading || !token || !recaptchaReady}
       >
         {previewOnly
           ? 'Gönderim henüz açık değil'

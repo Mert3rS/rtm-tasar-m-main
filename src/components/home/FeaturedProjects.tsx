@@ -22,7 +22,7 @@ export function FeaturedProjects({
       <div className="site-shell">
         <EditableRegion as="div" className="section-heading" data-rtm-edit="site-settings" data-rtm-field="homepage__projectsHeading" data-rtm-label="Seçili işler başlık ve açıklaması">
           <div>
-            <p className="eyebrow">02 / SEÇİLİ İŞLER</p>
+            <p className="eyebrow">03 / SEÇİLİ İŞLER</p>
             <h2 id="projects-heading">
               <TextAnimate animation="slideUp" as="span" by="word" duration={0.52}>
                 {copy.projectsHeading}
