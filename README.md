@@ -94,6 +94,14 @@ yazıldığından `pnpm build` öncesinde tanımlı olmalıdır. Kontrol komutu 
 tutarlılığını denetler; PostgreSQL/SMTP ağ erişimini, reCAPTCHA domain kaydını veya kalıcı medya
 diskini uzaktan doğrulamaz.
 
+Vercel yayını mevcut sahip olunan Blob deposunu ve hosting secret yönetimindeki
+`BLOB_READ_WRITE_TOKEN` değerini kullanır. `vercel.json`, build öncesinde `pnpm check:vercel`
+çalıştırır. Bu kontrol yalnızca proje/yayın taslağı koordinat kolonları ve medya depolama
+kolonlarını salt okunur bir transaction içinde doğrular; migration, şema push veya içerik
+yazımı yapmaz. Eksik şemada build durur ve mevcut canlı deployment korunur. Yeniden denemeden
+önce production şemasını inceleyip yalnızca eksik, incelenmiş migration'ları kontrollü release
+adımında uygulayın; dolu veritabanına baseline zincirini körlemesine çalıştırmayın.
+
 ## Geliştirme komutları
 
 Müşteri panelinin soldan sayfa seçimi, gerçek site önizlemesi, yan panelde native düzenleme, içerik haritası ve ayrıntılı geliştirme promptu: [Admin içerik stüdyosu](docs/admin-content-studio.md).
